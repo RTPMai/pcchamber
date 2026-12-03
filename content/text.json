@@ -17,7 +17,7 @@
       "page": "Home",
       "label": "Heading over the About summary",
       "help": "The text under it is the first sentence and second paragraph of the About page, so it stays in step with that page.",
-      "text": "What the chamber is for"
+      "text": "\nThe Polk City Area Chamber of Commerce exists to help local businesses succeed.\n\nThat means advocating for business-friendly policies, providing educational resources, connecting business owners to opportunities and one another, and helping members stay informed about issues that affect their businesses. While we do promote our members, the Chamber is much more than a marketing organization. We are a resource, an advocate, and a partner for businesses throughout the Polk City area.\n"
     },
     {
       "id": "about.lede",
@@ -51,7 +51,7 @@
       "page": "About",
       "label": "Get in touch",
       "help": "The email, mailing address and phone are added under it automatically.",
-      "text": "Email is the fastest way to reach a person."
+      "text": "Have a question or need assistance? Email is the fastest and most reliable way to reach the Chamber. Whether you're interested in membership, sponsorship opportunities, upcoming events, or local business resources, we're happy to help and point you in the right direction."
     },
     {
       "id": "membership.intro",
@@ -128,7 +128,7 @@
       "page": "Privacy",
       "label": "Last updated",
       "help": "Change this whenever the policy changes, for example November 2026.",
-      "text": "November 2026"
+      "text": "December 2026"
     },
     {
       "id": "privacy.intro",
