@@ -17,14 +17,14 @@
       "page": "Home",
       "label": "Heading over the About summary",
       "help": "The text under it is the first sentence and second paragraph of the About page, so it stays in step with that page.",
-      "text": "\nThe Polk City Area Chamber of Commerce exists to help local businesses succeed.\n\nThat means advocating for business-friendly policies, providing educational resources, connecting business owners to opportunities and one another, and helping members stay informed about issues that affect their businesses. While we do promote our members, the Chamber is much more than a marketing organization. We are a resource, an advocate, and a partner for businesses throughout the Polk City area.\n"
+      "text": "What the Chamber is for?\n"
     },
     {
       "id": "about.lede",
       "page": "About",
       "label": "Opening sentence",
       "help": "Also shows on the home page.",
-      "text": "The Polk City Area Chamber of Commerce is a nonprofit organization led by local business owners and community leaders. Our mission is simple: to make it easier to start, run, and grow a business in the Polk City area.\n"
+      "text": "\nThe Polk City Area Chamber of Commerce exists to help local businesses succeed.\n\nThat means advocating for business-friendly policies, providing educational resources, connecting business owners to opportunities and one another, and helping members stay informed about issues that affect their businesses. While we do promote our members, the Chamber is much more than a marketing organization. We are a resource, an advocate, and a partner for businesses throughout the Polk City area.\n\n"
     },
     {
       "id": "about.body",
