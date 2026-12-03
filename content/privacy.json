@@ -1,56 +1,8 @@
 {
   "privacy": [
     {
-      "title": "What this website collects",
-      "body": "Page view counts through privacy-friendly analytics. No cookies are set for advertising, and no personal profile is built. The chamber can see that a page was viewed and roughly where from, not who viewed it."
-    },
-    {
-      "title": "What you give us on purpose",
-      "body": "If you email the chamber, apply for membership, or register for an event, the chamber keeps what you sent so it can respond and keep records. Membership records include business contact details and payment history."
-    },
-    {
-      "title": "Signing in",
-      "body": "Members and chamber admins who sign in get one cookie that keeps them signed in. It does nothing else and is not used for tracking or advertising. Signing out or closing the session ends it."
-    },
-    {
-      "title": "Listing stats",
-      "body": "Member directory pages count how often they are viewed and how often someone taps to call, email, visit the website or get directions, so members can see what their listing does for them. Only the totals are kept. To avoid counting one person twice, a scrambled code made from your connection and the date is kept for one day and then deleted. No cookies are involved."
-    },
-    {
-      "title": "The newsletter",
-      "body": "If you sign up, the chamber keeps your email address and the date you confirmed, and uses it only to send chamber news. Every newsletter has a one-click unsubscribe link, and unsubscribing deletes your address from the list."
-    },
-    {
-      "title": "Who else sees it",
-      "body": "Your directory listing is public by design, because being found is the point. Nothing else is shared, sold, or rented. Event registration handled by a venue is subject to that venue’s own policy."
-    },
-    {
-      "title": "Services that run the site",
-      "body": "A few outside companies handle parts of the work and only see what they need to do it: Stripe processes online payments, Resend delivers email, and Vercel hosts the site. Card numbers go straight to Stripe and never reach the chamber. Each company has its own privacy policy."
-    },
-    {
-      "title": "Keeping it safe",
-      "body": "The whole site runs over an encrypted connection. Member and admin areas need a sign in, and only the board members and volunteers who need records for chamber work can see them."
-    },
-    {
-      "title": "How long it is kept",
-      "body": "Membership and financial records are kept as long as the chamber is required to keep them for accounting and nonprofit reporting. Email is kept until it is no longer useful."
-    },
-    {
-      "title": "Changing or removing your information",
-      "body": "Email the chamber at admin@polkcitychamber.com and it gets changed. A member who leaves can ask for their directory page to come down, and it will."
-    },
-    {
-      "title": "Links to other sites",
-      "body": "This site links to a lot of other organizations, from state agencies to member websites. Once you leave, their privacy practices apply, not the chamber’s."
-    },
-    {
-      "title": "Children",
-      "body": "This site is meant for adults and businesses. The chamber does not knowingly collect information from children under 13."
-    },
-    {
-      "title": "Changes to this policy",
-      "body": "If this policy changes, the new version goes on this page with a new date at the top."
+      "title": "Privacy Policy",
+      "body": "The Polk City Area Chamber of Commerce (“the Chamber,” “we,” “our,” or “us”) is committed to protecting the privacy of our members, website visitors, and community. This Privacy Policy explains how we collect, use, and safeguard information when you visit our website or interact with our online services.\n\n\n\n1. Information We Collect\nWe may collect the following types of information:\n\nPersonal Information you voluntarily provide, such as your name, business name, email address, phone number, and membership details\nPayment Information when you register for events or pay membership dues (processed securely through trusted third‑party providers)\nWebsite Usage Data, including IP address, browser type, device information, and pages visited\nDirectory Information you choose to provide for public visibility in our Member Directory\nWe do not collect sensitive personal information unless you choose to provide it.\n\n2. How We Use Your Information\nWe use collected information to:\n\nMaintain accurate membership and event records\nCommunicate Chamber updates, newsletters, and opportunities\nPromote member businesses through our directory and marketing initiatives\nImprove website functionality and user experience\nProcess payments and registrations\nSupport Chamber operations and community engagement\nWe do not sell your personal information to third parties.\n\n3. Cookies & Tracking Technologies\nOur website may use cookies or similar technologies to:\n\nImprove site performance\nAnalyze visitor behavior\nPersonalize your browsing experience\nYou may disable cookies through your browser settings, though some features may not function fully.\n\n4. Member Directory\nBusiness members may be listed in our public Member Directory. Community Members are listed only if they opt in. You may request updates or removal at any time.\n\n5. Third‑Party Services\nWe may use trusted third‑party providers for:\n\nPayment processing\nEvent registration\nEmail communications\nWebsite analytics\nThese providers maintain their own privacy and security practices. We encourage you to review their policies when interacting with their services.\n\n6. Data Protection\nWe take reasonable administrative, technical, and physical measures to safeguard your information. Access is limited to authorized personnel who require it to perform Chamber operations.\n\n7. Email Communications\nBy providing your email address, you may receive:\n\nChamber news and announcements\nEvent invitations\nMembership updates\nCommunity information\nYou may update your preferences or unsubscribe from non‑essential emails at any time.\n\n8. Links to External Websites\nOur website may contain links to third‑party sites. We are not responsible for the content or privacy practices of those sites.\n\n9. Children’s Privacy\nOur website is not intended for children under 13, and we do not knowingly collect information from children.\n\n10. Your Rights & Choices\nYou may request to:\n\nReview the information we have on file\nUpdate or correct your information\nOpt out of certain communications\nRemove or modify your Member Directory listing\nContact us using the information below to make a request.\n\n11. Updates to This Policy\nWe may update this Privacy Policy periodically. Changes will be posted on this page with an updated revision date.\n\n12. Contact Us\nFor questions about this Privacy Policy or your personal information, please contact:\n\nPolk City Area Chamber of Commerce   \nadmin@polkcitychamber.com"
     }
   ]
 }
