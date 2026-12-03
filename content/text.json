@@ -57,65 +57,65 @@
       "id": "membership.intro",
       "page": "Membership",
       "label": "Sentence under the page title",
-      "text": "What each level of chamber membership costs and what comes with it."
+      "text": "See what each Chamber membership level costs, what's included, and which option is the best fit for you. From individual and business memberships to partnership opportunities, every level is designed to help you build connections, increase visibility, access valuable resources, and support a stronger local business community."
     },
     {
       "id": "membership.why.title",
       "page": "Membership",
       "label": "Heading over the reasons to join",
       "help": "The reasons themselves are under Reasons to join.",
-      "text": "Why businesses here pay for this"
+      "text": "Why businesses join the Chamber"
     },
     {
       "id": "membership.notsure.title",
       "page": "Membership",
       "label": "Heading near the bottom",
-      "text": "Not sure which level fits?"
+      "text": "Not sure which membership level fits?"
     },
     {
       "id": "membership.notsure.text",
       "page": "Membership",
       "label": "Text under that heading",
-      "text": "Tell us about the business and we will say which level makes sense. No pressure and no salesperson."
+      "text": "Tell us a little about your business, and we'll help you determine which membership level makes the most sense for your goals and budget.\n\nThere's no pressure, no sales pitch, and no obligation. We'll simply explain your options and let you decide what works best for you.\n"
     },
     {
       "id": "membership.faq.title",
       "page": "Membership",
       "label": "Heading over the questions",
       "help": "The questions themselves are under Questions and answers.",
-      "text": "Before you ask"
+      "text": "Frequently Asked Questions"
     },
     {
       "id": "resources.intro",
       "page": "Resources",
       "label": "Sentence under the page title",
-      "text": "Sorted by the problem you are trying to solve rather than by who runs the program."
+      "text": "Find the help you need without sorting through a maze of agencies, programs, and websites. Our business resources are organized by the problem you're trying to solve, not by who happens to run the program."
     },
     {
       "id": "resources.policy",
       "page": "Resources",
       "label": "Business Policy Center text",
       "help": "Leave a blank line between paragraphs.",
-      "text": "The pages above are the official ones, written for people who already know the jargon. The chamber keeps its own separate resource that says what changed, who it applies to, and whether you should care, in plain language, with every claim linked to its source.\n\nIt is a member benefit and sits behind the member passcode. Every level of membership includes it."
+      "text": "The websites above are the official sources, but they're often written for people who already know the terminology, agencies, and process.\n\nThe Chamber's Business Policy Center translates that information into plain language. We explain what changed, who it affects, and whether it matters to your business, with every update linked back to the original source so you can verify it yourself.\n\nAccess to the Business Policy Center is included with every Chamber membership level and is available exclusively to members through the member portal.\n"
     },
     {
       "id": "involved.lede",
       "page": "Get involved",
       "label": "Sentence under the page title",
-      "text": "Membership pays for the chamber. Volunteers are what make it do anything."
+      "text": "Membership pays for the Chamber. Volunteers are what make it work.\n\nWhether you have a few hours to help at an event, want to serve as a Chamber Ambassador, or are interested in a leadership role, there are many ways to support the Chamber's mission and strengthen the local business community.\n"
     },
     {
       "id": "involved.intro",
       "page": "Get involved",
       "label": "Opening paragraph",
-      "text": "There is no full-time staff. Every event, every ribbon cutting, and every page of this website exists because somebody with a business to run decided to spend an evening on it. Here is where the help is actually needed."
+      "text": "\nThere is no full-time staff. Every event, every ribbon cutting, and every page of this website exists because somebody with a business to run decided to spend time making it happen.\n\nThe Chamber is only as strong as the people who show up and help. Here are some of the places where volunteers can make the biggest impact.\n"
     },
     {
       "id": "involved.board",
       "page": "Get involved",
       "label": "Text over the board list",
       "help": "The board members themselves are under Board.",
-      "text": "Directors are elected by the membership and serve as volunteers. They set the budget, approve programs, and decide what the chamber says on behalf of local business."
+      "text": "The Board is made up of local business owners and community leaders who serve as volunteers.\nThey set the budget, approve programs, and decide what the Chamber says on behalf of local business.\n"
     },
     {
       "id": "involved.seats",
