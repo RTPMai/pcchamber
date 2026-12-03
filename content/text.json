@@ -188,40 +188,30 @@
   ],
   "ways": [
     {
-      "season": "sun",
-      "title": "Join a committee",
-      "body": "Committees do the work between board meetings. Events, membership, and communications each meet about once a month and each could use two more people.",
-      "ask": "A couple of hours a month.",
-      "action": {
-        "label": "Ask which committee needs people",
-        "href": "mailto:{EMAIL}?subject=Committee%20interest"
-      }
-    },
-    {
       "season": "spring",
-      "title": "Help at an event",
-      "body": "The golf tournament needs about fifteen people for one morning. The luncheon needs one person to run the sign-in table. Neither requires a commitment beyond the day.",
-      "ask": "One morning.",
+      "title": "Join a committee or volunteer at an event",
+      "ask": " A willingness to lend a hand, share your talents, and support the Chamber's mission is all that's required. Volunteer opportunities are flexible and can fit a variety of schedules and interests.",
       "action": {
-        "label": "Put your name down",
+        "label": "Contact us for more information",
         "href": "mailto:{EMAIL}?subject=Event%20volunteer"
-      }
+      },
+      "body": "\nNot everyone has the time to serve on the Board, but many members make a meaningful impact by helping with Chamber events and initiatives throughout the year. Whether you can contribute a few hours or take on a larger role, volunteers help make our programs successful and strengthen our business community.\n\nWhether it's serving as a Chamber Ambassador, helping with the Golf Tournament, supporting Trunk or Treat on the Square, or assisting with Small Business Saturday, there are opportunities to get involved that fit a variety of interests, skills, and schedules.\n"
     },
     {
       "season": "autumn",
-      "title": "Sponsor something",
-      "body": "Sponsorship is how the chamber funds programs without raising dues. The golf tournament has hole sponsorships. Luncheons have a speaker slot. New programs need a first backer.",
-      "ask": "Money, and your logo in front of the local business community.",
+      "title": "Sponsorship Opportunities",
+      "ask": "Being a sponsor is easy. Simply choose a sponsorship opportunity, provide your logo, and we'll handle the rest.",
       "action": {
         "label": "See what is available",
         "href": "mailto:{EMAIL}?subject=Sponsorship"
-      }
+      },
+      "body": "Sponsorships play a vital role in helping the Chamber fund programs, events, and initiatives without increasing membership dues. By becoming a sponsor, you're not only gaining valuable visibility for your business within the community, but you're also demonstrating your commitment to supporting local businesses and strengthening the Polk City area.\n\nExplore our sponsorship opportunities to find a level of involvement that aligns with your goals and showcases the impact of your support.\n"
     },
     {
       "season": "winter",
-      "title": "Run for the board",
-      "body": "Board seats come open at the annual meeting. Directors set the budget, approve programs, and decide what the chamber says on behalf of local business.",
-      "ask": "A monthly meeting and a real say in what happens.",
+      "title": "Interested in serving on the Chamber Board of Directors?",
+      "body": "Are you passionate about the future of Polk City and dedicated to supporting local businesses? If so, we encourage you to consider serving on the Polk City Area Chamber of Commerce Board of Directors.\n\nBoard positions may become available annually, though openings typically occur every two years as terms rotate. Serving on the Board is an opportunity to help shape the Chamber's direction, support the local business community, and make a meaningful impact in the region. \n\nMinimum Expectations of Board Members\n- Be a current Chamber member in good standing.\n- Attend monthly Board of Directors meetings.\n- Serve as a Chamber ambassador by promoting membership and Chamber activities within your network.\n- Volunteer at Chamber events and initiatives throughout the year.\n- Act as a resource, advisor, and advocate for the Chamber when opportunities arise.\n- Provide input on strategic planning, priorities, programs, and budgeting.\n- Support the Executive Director and the Chamber's mission in a positive, professional, and collaborative manner.\n\nBoard service is a rewarding way to build relationships, strengthen the business community, and help guide the future of the Chamber.\n\n\n",
+      "ask": " Being a Board member means serving as an advocate, ambassador, and leader for the Chamber and the business community it supports.",
       "action": {
         "label": "Ask about open seats",
         "href": "mailto:{EMAIL}?subject=Board%20interest"
