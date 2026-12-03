@@ -24,14 +24,14 @@
       "page": "About",
       "label": "Opening sentence",
       "help": "Also shows on the home page.",
-      "text": "The chamber is a nonprofit run by local business owners. It exists to make it easier to start, run, and grow a business in the Polk City area."
+      "text": "The Polk City Area Chamber of Commerce is a nonprofit organization led by local business owners and community leaders. Our mission is simple: to make it easier to start, run, and grow a business in the Polk City area.\n"
     },
     {
       "id": "about.body",
       "page": "About",
       "label": "Main text",
       "help": "Leave a blank line between paragraphs. The second paragraph also shows on the home page.",
-      "text": "Polk City is one of the faster growing communities in Iowa, and growth cuts both ways for a small business. More rooftops mean more customers, and they also mean more competition, higher rents, and a city government making decisions that land directly on your operation.\n\nThe chamber is how local businesses keep track of that together. It runs the monthly luncheon, the golf tournament, and the ribbon cuttings. It maintains the member directory. It watches what the legislature and the county are doing and translates it. And it speaks for local business when the city is deciding something that affects them.\n\nIt is not part of city government and it does not endorse candidates."
+      "text": "Polk City is one of Iowa's fastest-growing communities, and growth brings both opportunities and challenges for local businesses. More residents can mean more customers, but it can also mean increased competition, changing regulations, workforce challenges, and decisions by local government that directly affect your business.\n\nThe Chamber helps businesses navigate that growth together. We connect business owners through networking events, monthly luncheons, ribbon cuttings, educational programs, and community initiatives. We maintain a local business directory, provide resources and policy updates through our Business Policy Center, and advocate for a strong business environment at the local and county levels.\n\nThe Chamber is not part of city government, and it does not endorse political candidates or political parties. Instead, we serve as a resource, connector, and advocate for the businesses and organizations that help our community thrive.\n"
     },
     {
       "id": "about.faq.title",
