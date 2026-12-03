@@ -121,7 +121,7 @@
       "id": "involved.seats",
       "page": "Get involved",
       "label": "Line under the board list",
-      "text": "Seats come open at the annual meeting. If you want one, say so before then rather than after."
+      "text": "Board positions may become available each year as terms expire, with openings typically occurring every two years. If you're interested in serving, let us know before the annual meeting so we can discuss the opportunity with you."
     },
     {
       "id": "privacy.updated",
@@ -135,7 +135,7 @@
       "page": "Privacy",
       "label": "Opening sentence",
       "help": "The sections are under Privacy policy.",
-      "text": "Short version: the chamber collects almost nothing, does not sell anything to anyone, and does not run advertising trackers on this site."
+      "text": "Short version: We collect only the information we need to operate the Chamber, we do not sell your information, and we do not use advertising trackers on this website."
     }
   ],
   "doors": [
