@@ -1203,11 +1203,20 @@
         "phone": "515-855-6121",
         "email": "service@thatconciergegirl.com",
         "web": "https://www.thatconciergegirl.com",
-        "address": "Ankeny, IA"
+        "address": "Ankeny, IA",
+        "person": "Crystal Harrison"
       },
       "logo": "/assets/members/that-concierge-girl.webp",
       "access": [
         "service@thatconciergegirl.com"
+      ],
+      "size": "small",
+      "serves": [
+        "personal assistant",
+        "virtual assistant",
+        "business support",
+        "outsource",
+        "women owned business"
       ]
     },
     {
