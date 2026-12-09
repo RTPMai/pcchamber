@@ -129,7 +129,7 @@ export const TIER_LIST = [
     name: 'Community Champion',
     price: '$6,000',
     per: 'a year',
-    flag: 'Invitation only, capped at 3 members',
+    flag: 'Limited availability',
     who: 'The top level, deliberately scarce. Influence over chamber priorities and access to the people making local decisions.',
     builds: 'Community Sponsor',
     includes: [

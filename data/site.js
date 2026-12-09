@@ -8,7 +8,7 @@
 export const SITE = {
   name: 'Polk City Area Chamber of Commerce',
   shortName: 'Polk City Area Chamber',
-  tagline: 'The business network for Polk City, Alleman, Elkhart and Sheldahl.',
+  tagline: 'Connecting Businesses Across Polk City, Alleman, Elkhart, Sheldahl, and Beyond.',
 
   // The address the site lives at. Used for canonical links, the sitemap,
   // the social share card, and every link in the emails the site sends.
@@ -19,7 +19,7 @@ export const SITE = {
   url: ((typeof process !== 'undefined' && process.env && process.env.SITE_URL) || 'https://pcchamber.vercel.app').replace(/\/+$/, ''),
 
   email: 'admin@polkcitychamber.com',
-  phone: '515-229-0812',
+  phone: '', // The chamber has no phone. Put a number here to show it again.
   mail: 'PO Box 226, Polk City, IA 50226',
 
   social: {

@@ -314,7 +314,7 @@ const TIERS = [
     id: 'champion',
     name: 'Community Champion',
     price: '$6,000',
-    limited: 'Invitation only, capped at 3 members',
+    limited: 'Limited availability',
     inherits: 'Community Sponsor',
     forWhom: 'The top level, deliberately scarce. Influence over chamber priorities and access to the people making local decisions.',
     benefits: [

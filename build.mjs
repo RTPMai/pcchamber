@@ -578,7 +578,7 @@ function homePage() {
     name: SITE.name,
     url: SITE.url,
     email: SITE.email,
-    telephone: SITE.phone,
+    ...(SITE.phone ? { telephone: SITE.phone } : {}),
     address: { '@type': 'PostalAddress', streetAddress: 'PO Box 226', addressLocality: 'Polk City', addressRegion: 'IA', postalCode: '50226', addressCountry: 'US' },
     sameAs: Object.values(SITE.social)
   };
@@ -1548,7 +1548,7 @@ function aboutPage() {
 <div class="wrap band"><div class="col">
   <h2>Get in touch</h2>
   ${prose(t('about.contact'))}
-  <p><a href="mailto:${SITE.email}">${SITE.email}</a><br>${esc(SITE.mail)}<br>${esc(SITE.phone)}</p>
+  <p><a href="mailto:${SITE.email}">${SITE.email}</a><br>${esc(SITE.mail)}${SITE.phone ? `<br>${esc(SITE.phone)}` : ''}</p>
 </div></div>`;
 
   return page({
@@ -1707,7 +1707,7 @@ function newsIndex() {
 <div class="band warm">
   <div class="wrap"><div class="col">
     <h2>Want a spotlight?</h2>
-    <p>Pro and Premier members get one a year, written by the chamber and posted across social and the member email. It is included, so ask for it.</p>
+    <p>Community Investor, Sponsor and Champion members get spotlights as part of their membership, written by the chamber and posted across social and the member email. It is included, so ask for it.</p>
     <div class="btnrow"><a class="btn sun" href="mailto:${SITE.email}?subject=Member%20spotlight">Ask for a spotlight</a></div>
   </div></div>
 </div>`;

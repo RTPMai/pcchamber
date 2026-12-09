@@ -4,7 +4,7 @@
    Two things share this file because they are the same shape: something the
    chamber wrote, on a date, with its own page.
 
-   A spotlight is the benefit Pro and Premier members are promised. If this
+   A spotlight is the benefit Investor, Sponsor and Champion members are promised. If this
    list is empty a year from now, that benefit is not being delivered, and
    the emptiness of this page is the evidence.
 
