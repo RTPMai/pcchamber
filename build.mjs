@@ -1606,7 +1606,10 @@ function involvedPage() {
   <h3>${esc(w.title)}</h3>
   ${prose(w.body)}
   <p class="cost">What it takes: ${esc(w.ask)}</p>
-  <div class="btnrow"><a class="btn" href="${esc(w.action.href.replace('{EMAIL}', SITE.email))}">${esc(w.action.label)}</a></div>
+  <div class="btnrow">${w.action.href
+    ? `<a class="btn" href="${esc(w.action.href.replace('{EMAIL}', SITE.email))}">${esc(w.action.label)}</a>`
+    /* No link set: show the label as a greyed-out button that does nothing. */
+    : `<span class="btn is-off" aria-disabled="true">${esc(w.action.label)}</span>`}</div>
 </article>`).join('');
 
   const board = INVOLVED.board.map(b => {

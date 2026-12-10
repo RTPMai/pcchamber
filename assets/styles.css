@@ -1185,3 +1185,4 @@ h2.h4, .group h2.h4, .deals-on-page h2.h4{
 }
 .foot h2.h4{ font-size:.85rem; letter-spacing:.03em; }
 h2.h3{ font-size:1.22rem; padding-bottom:0; border-bottom:0; }
+.btn.is-off{ opacity:.55; cursor:default; pointer-events:none; }

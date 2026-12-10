@@ -109,13 +109,15 @@
       "contact": {
         "phone": "712-326-8808",
         "email": "post232treasurer@gmail.com",
-        "address": "114 W Broadway St., Polk City, IA, 50226"
+        "address": "114 W Broadway St., Polk City, IA, 50226",
+        "web": "https://post232.blog/"
       },
       "logo": "/assets/members/american-legion-post-232.webp",
       "access": [
         "post232treasurer@gmail.com",
         "barmanager232@gmail.com"
-      ]
+      ],
+      "about": "Polk City's American Legion post, chartered in 1946, supporting veterans and the community. The post puts together holiday gift bags for veterans and care facilities, Holiday for Heroes Thanksgiving meals, and Boys State sponsorship. It partners with the city on the Memorial Day program and the Four Seasons Festival, and donates to veteran causes across central Iowa."
     },
     {
       "slug": "anytime-fitness-polk-city",
@@ -127,13 +129,15 @@
       "contact": {
         "phone": "515-528-1262",
         "email": "polkcityia@anytimefitness.com",
-        "address": "407 W Bridge Road, Suite 6, Polk City, IA, 50226"
+        "address": "407 W Bridge Road, Suite 6, Polk City, IA, 50226",
+        "web": "https://www.anytimefitness.com/locations/polk-city-iowa-5114"
       },
       "logo": "/assets/members/anytime-fitness-polk-city.webp",
       "access": [
         "polkcityia@anytimefitness.com",
         "ringo.kienitz@anytimefitness.com"
-      ]
+      ],
+      "about": "A locally owned, 24/7 gym in Polk City with cardio and strength equipment and personalized coaching. Members can use more than 5,000 Anytime Fitness gyms worldwide, and student and family memberships are available."
     },
     {
       "slug": "arcadia",
@@ -183,13 +187,15 @@
       "summary": "Polk City historical society operating a Big Creek area history museum in the historic City Hall and preserving local landmarks.",
       "contact": {
         "email": "info@polkcityhistory.org",
-        "address": "116 S. 3rd Street, Polk City, IA, 50226"
+        "address": "116 S. 3rd Street, Polk City, IA, 50226",
+        "web": "https://www.polkcityhistory.org"
       },
       "logo": "/assets/members/big-creek-historical-society.webp",
       "access": [
         "info@polkcityhistory.org",
         "mail2grams@yahoo.com"
-      ]
+      ],
+      "about": "Founded in 1993, the society runs a museum of Big Creek area history in the 1863 Big Creek Schoolhouse, Polk City's historic City Hall on the square. It led the building's restoration, keeps pioneer family histories and local records, and stages local history through the Big Creek Players. The museum is open by appointment."
     },
     {
       "slug": "big-green-umbrella-media",
@@ -242,13 +248,15 @@
         "person": "Corey Hoodjer",
         "phone": "515-420-6160",
         "email": "corey.hoodjer@fbfs.com",
-        "address": "212 W Van Dorn St., Suite B, Polk City, IA, 50226"
+        "address": "212 W Van Dorn St., Suite B, Polk City, IA, 50226",
+        "web": "https://www.fbfs.com/find-an-agent/coreyhoodjer"
       },
       "logo": "/assets/members/corey-hoodjer-farm-bureau-financial-services.webp",
       "access": [
         "corey.hoodjer@fbfs.com",
         "alysia.olson@fbfs.com"
-      ]
+      ],
+      "about": "A Farm Bureau Financial Services agent with an office on Van Dorn Street in Polk City, serving Polk City and the surrounding area. He offers auto, home, farm, business, and life insurance, along with financial services."
     },
     {
       "slug": "cullen-and-associates-insurance-services",
@@ -280,12 +288,14 @@
         "person": "Rob",
         "phone": "515-984-9090",
         "email": "rob@cuppinsurance.com",
-        "address": "213 W Broadway, PO Box 37, Polk City, IA, 50226"
+        "address": "213 W Broadway, PO Box 37, Polk City, IA, 50226",
+        "web": "https://www.cuppinsurance.com"
       },
       "logo": "/assets/members/cupp-insurance.webp",
       "access": [
         "rob@cuppinsurance.com"
-      ]
+      ],
+      "about": "A family-owned independent insurance agency that works with Nationwide. It writes auto, home, condo, renters, farm, agriculture, powersports, and commercial coverage for families and local businesses."
     },
     {
       "slug": "dr-horton-iowa",
@@ -295,13 +305,15 @@
       "city": "",
       "summary": "Homebuilder offering new single-family homes in communities across the Des Moines metro, including Polk City.",
       "contact": {
-        "email": "iowamarketing@drhorton.com"
+        "email": "iowamarketing@drhorton.com",
+        "web": "https://www.drhorton.com/iowa"
       },
       "access": [
         "iowamarketing@drhorton.com",
         "iowainfo@drhorton.com",
         "djott@drhorton.com"
-      ]
+      ],
+      "about": "The Iowa division of D.R. Horton, one of the country's largest homebuilders. It builds new single-family homes in communities across the Des Moines metro, including Polk City, with homes available at every stage, from floor plans to move-in ready."
     },
     {
       "slug": "elite-construction",
@@ -420,12 +432,14 @@
         "person": "Alex",
         "phone": "712-249-7677",
         "email": "alex@hbu-dev.com",
-        "address": "540 Creekview Avenue, Polk City, IA, 50226"
+        "address": "540 Creekview Avenue, Polk City, IA, 50226",
+        "web": "https://www.hbu-dev.com"
       },
       "logo": "/assets/members/hbu-development.webp",
       "access": [
         "alex@hbu-dev.com"
-      ]
+      ],
+      "about": "A founder-led development company based in Polk City. The name stands for Highest and Best Use. It handles site selection, negotiation, entitlements, construction, and delivery, so business owners can get a project built without managing every step themselves."
     },
     {
       "slug": "home-state-bank",
@@ -476,12 +490,14 @@
         "person": "Tammy Verbrugge",
         "phone": "515-208-0190",
         "email": "tammy.verbrugge@hrapproach.com",
-        "address": "P.O. Box 513, Polk City, IA, 50226"
+        "address": "P.O. Box 513, Polk City, IA, 50226",
+        "web": "https://hrapproach.com/"
       },
       "logo": "/assets/members/hr-approach.webp",
       "access": [
         "tammy.verbrugge@hrapproach.com"
-      ]
+      ],
+      "about": "A Polk City human resources consulting firm. It helps businesses with hiring, training, pay and salary structures, and employee relations, for companies without a full HR department of their own."
     },
     {
       "slug": "jacquelyn-duke-realty-one-group-impact",
@@ -494,12 +510,14 @@
         "person": "Jacquelyn Duke",
         "phone": "515-240-7483",
         "email": "jacquelyn@sellingcentraliowa.com",
-        "address": "617 SW 3rd St #101, Ankeny, IA, 50023"
+        "address": "617 SW 3rd St #101, Ankeny, IA, 50023",
+        "web": "https://www.sellingcentraliowa.com"
       },
       "logo": "/assets/members/jacquelyn-duke-realty-one-group-impact.webp",
       "access": [
         "jacquelyn@sellingcentraliowa.com"
-      ]
+      ],
+      "about": "A Realtor with Realty ONE Group Impact helping buyers and sellers in Polk City, Ankeny, and across central Iowa. Her site, SellingCentralIowa.com, includes a property search and a free first-time homebuyer guide."
     },
     {
       "slug": "jayne-hall",
@@ -579,12 +597,14 @@
         "person": "Kyle Matzen",
         "phone": "515-984-6073",
         "email": "kyle.matzen@edwardjones.com",
-        "address": "407 West Bridge Road, Suite 7, Polk City, IA, 50226"
+        "address": "407 West Bridge Road, Suite 7, Polk City, IA, 50226",
+        "web": "https://www.edwardjones.com/us-en/financial-advisor/kyle-matzen"
       },
       "logo": "/assets/members/kyle-matzen-edward-jones.webp",
       "access": [
         "kyle.matzen@edwardjones.com"
-      ]
+      ],
+      "about": "An Edward Jones financial advisor with an office on West Bridge Road in Polk City. He holds the AAMS (Accredited Asset Management Specialist) designation and works with individuals, families, and business owners on retirement, investing, and long-term planning."
     },
     {
       "slug": "lakeside-fellowship",
@@ -596,12 +616,14 @@
       "contact": {
         "phone": "515-984-6910",
         "email": "office@lakesidefellowship.com",
-        "address": "1121 W Bridge Rd., Polk City, IA, 50226"
+        "address": "1121 W Bridge Rd., Polk City, IA, 50226",
+        "web": "https://lakesidefellowship.com"
       },
       "logo": "/assets/members/lakeside-fellowship.webp",
       "access": [
         "office@lakesidefellowship.com"
-      ]
+      ],
+      "about": "A church on West Bridge Road in Polk City with the motto \"Come as you are. Leave different.\" Sunday worship is at 8:30 and 10:30 am, and newcomers are welcome."
     },
     {
       "slug": "laramie-sandquist",
@@ -753,13 +775,15 @@
       "summary": "Public school district serving Alleman, Elkhart, Polk City, Sheldahl, and northern Ankeny, with five schools from preschool through 12th grade.",
       "contact": {
         "phone": "515-984-3400",
-        "address": "13930 NE 6th St., Alleman, IA, 50007"
+        "address": "13930 NE 6th St., Alleman, IA, 50007",
+        "web": "https://www.northpolk.org"
       },
       "logo": "/assets/members/north-polk-community-school-district.webp",
       "access": [
         "accounts.payable@northpolk.org",
         "michael.kline@northpolk.org"
-      ]
+      ],
+      "about": "The public school district for Alleman, Elkhart, Polk City, and Sheldahl, headquartered in Alleman. It runs elementary schools, including North Polk West in Polk City, plus a middle school and a high school."
     },
     {
       "slug": "north-polk-family-medicine",
@@ -771,12 +795,14 @@
       "contact": {
         "phone": "515-984-6426",
         "email": "laytonda@gmail.com",
-        "address": "1010 S 3rd St., Polk City, IA, 50226"
+        "address": "1010 S 3rd St., Polk City, IA, 50226",
+        "web": "https://www.northpolkfamilymedicine.com/"
       },
       "logo": "/assets/members/north-polk-family-medicine.webp",
       "access": [
         "laytonda@gmail.com"
-      ]
+      ],
+      "about": "A family practice at 1010 S. 3rd St. in Polk City, led by Dr. Douglas Layton. It is accepting new patients, offers same-day appointments, and has a patient portal. Open Monday through Friday, 7:30 am to 5 pm."
     },
     {
       "slug": "nova-med-spa",
@@ -828,13 +854,15 @@
         "person": "Madison Rollefson",
         "phone": "515-289-9600",
         "email": "madison.rollefson@onwithlife.org",
-        "address": "715 SW Ankeny Rd., Ankeny, IA, 50023"
+        "address": "715 SW Ankeny Rd., Ankeny, IA, 50023",
+        "web": "https://www.onwithlife.org"
       },
       "logo": "/assets/members/on-with-life.webp",
       "access": [
         "madison.rollefson@onwithlife.org",
         "lindsay.drake@onwithlife.org"
-      ]
+      ],
+      "about": "An Ankeny-based nonprofit providing neuro rehabilitation for people living with brain injury, stroke, and other neurological conditions. Services include post-acute inpatient rehabilitation, with certified brain injury specialists on staff."
     },
     {
       "slug": "p-and-m-apparel",
@@ -877,12 +905,14 @@
         "person": "Shawn Comer",
         "phone": "515-250-3119",
         "email": "shawn@papas-pizzeria.com",
-        "address": "214 W Van Dorn St., Polk City, IA, 50226"
+        "address": "214 W Van Dorn St., Polk City, IA, 50226",
+        "web": "http://papas-pizzeria.com/"
       },
       "logo": "/assets/members/papas-pizzeria.webp",
       "access": [
         "0011comer@gmail.com"
-      ]
+      ],
+      "about": "A Polk City restaurant since February 1998, owned and run by the Shawn and Sandi Comer family. Pizza is made from homemade recipes with fresh ingredients, and it's a regular stop for locals and for boaters and campers visiting Saylorville Lake and Big Creek. Open every day, 11 am to 9 pm."
     },
     {
       "slug": "pedal-pushers-vintage-shop",
@@ -912,13 +942,15 @@
         "person": "Stacy Boyer",
         "phone": "712-830-9294",
         "email": "stacyboyer4@gmail.com",
-        "address": "945 South 3rd Street, Polk City, IA, 50226"
+        "address": "945 South 3rd Street, Polk City, IA, 50226",
+        "web": "https://www.acehardware.com/store-details/19104"
       },
       "logo": "/assets/members/polk-city-ace-hardware.webp",
       "access": [
         "stacyboyer4@gmail.com",
         "polkcityacehardware@gmail.com"
-      ]
+      ],
+      "about": "Polk City's hometown hardware store on South 3rd Street. It carries tools, hardware, plumbing, electrical, paint, lawn and garden, grills, and outdoor living, including Traeger, Big Green Egg, and YETI. Open seven days a week, and it takes Ace Rewards."
     },
     {
       "slug": "polk-city-chiropractic",
@@ -930,12 +962,14 @@
       "contact": {
         "phone": "515-984-6300",
         "email": "polkcitychiro@gmail.com",
-        "address": "201 N 3rd St Suite J, Polk City, IA, 50226"
+        "address": "201 N 3rd St Suite J, Polk City, IA, 50226",
+        "web": "https://www.polkcitychiropractic.com"
       },
       "logo": "/assets/members/polk-city-chiropractic.webp",
       "access": [
         "polkcitychiro@gmail.com"
-      ]
+      ],
+      "about": "A chiropractic clinic on North 3rd Street in Polk City, run by Dr. Christopher Tigges. It is accepting new patients, offers online booking, and accepts most major insurance plans."
     },
     {
       "slug": "polk-city-police-officers-association",
@@ -947,13 +981,15 @@
       "contact": {
         "phone": "515-205-9229",
         "email": "adelaney@polkcityia.gov",
-        "address": "309 W Van Dorn St., PO Box 381, Polk City, IA, 50226"
+        "address": "309 W Van Dorn St., PO Box 381, Polk City, IA, 50226",
+        "web": "https://www.polkcityia.gov/267/Polk-City-Police-Officers-Association"
       },
       "logo": "/assets/members/polk-city-police-officers-association.webp",
       "access": [
         "adelaney@polkcityia.gov",
         "jsiepker@polkcityia.gov"
-      ]
+      ],
+      "about": "An independent 501(c)(3) nonprofit formed in 2017 by officers of the Polk City Police Department. Its mission is to donate, educate, promote, and engage, keeping up the long-standing bond between the department's officers and the community."
     },
     {
       "slug": "polk-city-united-methodist-church",
@@ -965,12 +1001,14 @@
       "contact": {
         "phone": "515-865-3277",
         "email": "office@polkcityumc.org",
-        "address": "1421 W Broadway, Polk City, IA"
+        "address": "1421 W Broadway, Polk City, IA",
+        "web": "https://www.polkcityumc.org"
       },
       "logo": "/assets/members/polk-city-united-methodist-church.webp",
       "access": [
         "office@polkcityumc.org"
-      ]
+      ],
+      "about": "A United Methodist congregation on West Broadway in Polk City, built around three words: Belong, Become, Bless. It offers worship, service projects, and fellowship events throughout the year."
     },
     {
       "slug": "polk-county-board-of-supervisors",
@@ -1000,12 +1038,14 @@
         "person": "Tony Thompson",
         "phone": "515-367-0110",
         "email": "tony@prudentproduce.net",
-        "address": "12850 NE 64th Street, Elkhart, IA, 50073"
+        "address": "12850 NE 64th Street, Elkhart, IA, 50073",
+        "web": "https://www.prudentproduce.net"
       },
       "logo": "/assets/members/prudent-produce.webp",
       "access": [
         "tony@prudentproduce.net"
-      ]
+      ],
+      "about": "An Elkhart-based local food delivery service bringing produce, eggs, dairy, meat, baked goods, honey, and more to doorsteps across central Iowa, sourced from small Iowa producers when possible and always free of synthetic chemicals. Customers choose a box and a schedule and can skip or add deliveries in the app."
     },
     {
       "slug": "qube-hotel",
@@ -1018,13 +1058,15 @@
         "person": "Dipak",
         "phone": "515-984-3092",
         "email": "dipak.qubehotel@gmail.com",
-        "address": "300 Boulder Pointe, Polk City, IA, 50226"
+        "address": "300 Boulder Pointe, Polk City, IA, 50226",
+        "web": "http://www.qubehotelpolkcity.com/"
       },
       "logo": "/assets/members/qube-hotel.webp",
       "access": [
         "mbqubehotel@gmail.com",
         "dipak.qubehotel@gmail.com"
-      ]
+      ],
+      "about": "A hotel next to the Tournament Club of Iowa, with modern rooms overlooking the 17th and 18th holes. It is minutes from Saylorville Lake and Big Creek, and rooms have a microwave, refrigerator, and flat-screen TV, plus a fitness room, business center, and free Wi-Fi."
     },
     {
       "slug": "raising-readers-in-the-heartland",
@@ -1150,12 +1192,14 @@
         "person": "Ryan Snaadt",
         "phone": "319-470-6877",
         "email": "ryan@snaadtmedia.com",
-        "address": "203 N. 3rd St. Suite H, Polk City, IA, 50226"
+        "address": "203 N. 3rd St. Suite H, Polk City, IA, 50226",
+        "web": "https://www.snaadtmedia.com"
       },
       "logo": "/assets/members/snaadt-media-group.webp",
       "access": [
         "ryan@snaadtmedia.com"
-      ]
+      ],
+      "about": "A Polk City video production and marketing company. Snaadt rhymes with odd. It films and edits video for businesses, then helps plan where to share it and how to measure what it brings in."
     },
     {
       "slug": "snyder-and-associates",
@@ -1186,12 +1230,14 @@
         "person": "Susie Sheldahl",
         "phone": "515-419-1620",
         "email": "susie@susiesheldahl.com",
-        "address": "113 W Broadway, Polk City, IA, 50226"
+        "address": "113 W Broadway, Polk City, IA, 50226",
+        "web": "https://susiesheldahl.myrealtyonegroup.com/"
       },
       "logo": "/assets/members/susie-sheldahl-realty-one-group-impact.webp",
       "access": [
         "susie@susiesheldahl.com"
-      ]
+      ],
+      "about": "A Realtor and team leader with Realty ONE Group Impact, with an office at 113 W Broadway in Polk City. She has sold homes in Polk City, Ankeny, and the Des Moines area for more than 13 years, and serves on the Polk City Foundation committee and the Friends of the Polk City Library board."
     },
     {
       "slug": "teresa-harold-good-trip-travel",
@@ -1307,13 +1353,15 @@
       "summary": "Central Texas-style barbecue restaurant and bar in Luther serving Iowa craft beer, with catering for events.",
       "contact": {
         "email": "whatchasmokin21@gmail.com",
-        "address": "403 Iowa Avenue, Luther, IA, 50152"
+        "address": "403 Iowa Avenue, Luther, IA, 50152",
+        "web": "https://www.whatchasmokinbbq.com"
       },
       "logo": "/assets/members/whatcha-smokin-bbq-brew.webp",
       "access": [
         "whatchasmokinluther@whatchasmokinbbq.com",
         "marketing@whatchasmokinbbq.com"
-      ]
+      ],
+      "about": "A barbecue restaurant and bar in Luther serving Central Texas-style smoked meats and Iowa craft beer. It also caters events and brings its catering truck to local breweries."
     },
     {
       "slug": "whitney-parker",
