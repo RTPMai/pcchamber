@@ -2,68 +2,63 @@
   "faq": [
     {
       "page": "about",
-      "q": "What is the mission of the Polk City Area Chamber of Commerce?",
-      "a": "The mission of Polk City Area Chamber of Commerce is to promote economic growth and development in the local community by supporting and advocating for businesses."
-    },
-    {
-      "page": "about",
-      "q": "What services does the Polk City Area Chamber of Commerce offer?",
-      "a": "Polk City Area Chamber of Commerce offers a variety of services to our members, including networking opportunities, marketing support, and business resources."
+      "q": "What does the Polk City Area Chamber of Commerce do?",
+      "a": "We help businesses in Polk City, Alleman, Elkhart, and Sheldahl get found, get referred, and get connected.\n\nIn practice that means a member directory with a page for every business, a referral list the chamber actually uses when people call asking who to hire, a monthly luncheon and a monthly coffee, ribbon cuttings, and the Business Policy Center, which tracks grants, tax changes, and new laws that affect local businesses."
     },
     {
       "page": "about",
       "q": "Is the Chamber part of the city government?",
-      "a": "No. The Chamber is an independent organization that works alongside the City and other community partners to support local businesses, strengthen the local economy, and enhance the quality of life in our community. For more information regarding city updates and events visit www.polkcityia.gov"
+      "a": "No. The chamber is an independent nonprofit funded by member dues. We work closely with the City of Polk City, but we are not part of it.\n\nFor permits, utilities, and city services, go to [polkcityia.gov](https://www.polkcityia.gov)."
     },
     {
       "page": "about",
-      "q": "Do I need to be a member to attend Chamber events?",
-      "a": "Many events are open to the public, while some networking and educational opportunities are reserved for members or offered at discounted member rates."
+      "q": "Do I need to be a member to come to Chamber events?",
+      "a": "No. The monthly luncheon and Coffee and Connections are both open to the public.\n\nThe luncheon is the second Wednesday of the month at 11:30 am at the Tournament Club of Iowa. Members pay $20 for lunch, tax and gratuity included. Guests pay $30, which is lunch plus a $10 chamber guest fee. Coffee and Connections is one Thursday morning a month at Rising Sun Cafe, and it is free. Buy your own coffee.\n\nRibbon cuttings are a member benefit. Details for everything are on the [events page](/events/)."
     },
     {
       "page": "about",
-      "q": "What types of businesses does the Polk City Area Chamber of Commerce support?",
-      "a": "We support all types of businesses, including small businesses, startups, and established companies."
+      "q": "Who is the Chamber for?",
+      "a": "Any business, nonprofit, or person with a stake in the Polk City area. Members range from one-person shops to banks, restaurants, contractors, the city itself, and residents who join as individuals.\n\nYou do not have to be located in Polk City. Plenty of members are in Ankeny, Johnston, and the rest of the metro and do business here."
     },
     {
       "page": "about",
       "q": "Does the Chamber take political positions?",
-      "a": "\nNo. The Chamber does not endorse political candidates or political parties. The Chamber advocates on issues and policies that affect the local business community and economic vitality of our area. Our role is to educate and inform members about legislation, regulations, and policy issues that may impact businesses.\n\nThrough our Business Policy Center, we provide updates and analysis on policy issues and their potential effects on businesses and the community. We do not tell members how to vote or support specific candidates. Our goal is to help business leaders stay informed so they can make their own decisions.\n"
+      "a": "The chamber does not endorse candidates or parties, and it does not tell members how to vote.\n\nIt does keep members informed. The Business Policy Center explains new laws, tax changes, grant programs, and ballot questions in plain language, with what each one means for a local business. Community Partner members and up are also invited to the chamber's legislator coffee."
     },
     {
       "page": "about",
-      "q": "How do I put something on the Chamber's Community Calendar?",
-      "a": "\nTo have your community or business event added to the Chamber's Community Calendar, please email your event details to admin@polkcitychamber.com.\n\nFor additional visibility, we also recommend creating a Facebook event for your business or organization. This allows the event to be shared more broadly through social media channels and helps increase engagement within the community.\n\nIf you need assistance creating a Facebook event, we're happy to help! Just let us know, and we can walk you through the process.\n"
+      "q": "How do I get something on the Chamber's community calendar?",
+      "a": "Use the [add an event form](/events/add/), or email the details to [admin@polkcitychamber.com](mailto:admin@polkcitychamber.com). Include the name, date and time, location, a sentence about it, and a link if there is one. Most events are posted within a day.\n\nIf you also make a Facebook event, send that link too. It gets shared further."
     },
     {
       "page": "about",
-      "q": "Who runs the Polk City Area Chamber of Commerce?",
-      "a": "\nThe Polk City Area Chamber of Commerce is a nonprofit civic organization led by a dedicated team of volunteers who are passionate about supporting local businesses and strengthening our community.\n\nThe Chamber is operated by an Executive Director, a Board of Directors, and committee members who work together to plan programs, support local businesses, organize events, and advocate for a thriving business community. Their leadership and volunteer efforts help advance the Chamber's mission and serve the Polk City area.\n"
+      "q": "Who runs the Chamber?",
+      "a": "A volunteer board of directors made up of local business owners and community members, and Executive Director Crystal Harrison, who handles day-to-day operations.\n\nThe full board, with each person's business, is on the [Get involved page](/get-involved/). For anything chamber related, the fastest way to reach someone is [admin@polkcitychamber.com](mailto:admin@polkcitychamber.com)."
     },
     {
       "page": "membership",
-      "q": "Do I have to live in Polk City to be a part of the Chamber?",
-      "a": "\nNo. While the Polk City Area Chamber of Commerce is focused on supporting businesses and strengthening communities in and around the Polk City area, membership is not limited to Polk City residents or businesses.\n\nWe proudly welcome business owners, organizations, and community members from Polk City and surrounding communities, including Alleman, Elkhart, Sheldahl, and beyond. Our Chamber is built on collaboration, advocacy, and supporting one another to create a stronger regional business community.\n\nWhether you're located in Polk City or a neighboring community, we invite you to join us in building connections, promoting local business, and making a positive impact throughout the area.\n"
+      "q": "Do I have to be in Polk City to join?",
+      "a": "No. The chamber serves Polk City, Alleman, Elkhart, and Sheldahl, but membership is open to anyone who does business in the area or wants to support it, wherever the business is based."
     },
     {
       "page": "membership",
-      "q": "How is Basic Business Membership tier priced?",
-      "a": "\nThe Basic Business Membership is priced based on the number of employees in your organization. This allows membership dues to scale fairly, so a one-person business is not paying the same rate as a business with thirty employees.\n\nNonprofit organizations receive a simplified membership rate of $150 per year, regardless of the size of their organization.\n"
+      "q": "How is Basic Business membership priced?",
+      "a": "By number of employees, so a one-person shop is not paying what a thirty-person employer pays.\n\nUnder 5 employees is $200 a year, 5 to 15 is $400, and 16 or more is $600. Nonprofits of any size pay $150."
     },
     {
       "page": "membership",
       "q": "What does referral exclusivity actually mean?",
-      "a": "\nReferral exclusivity means that when someone contacts the Chamber looking for a business that provides a specific product or service, your business is the name we refer.\n\nThis is one of the most valuable benefits of Chamber membership and something larger chambers often cannot replicate. It works because our business community is intentionally relationship-focused and not overcrowded with competing businesses in the same category.\n\nWhen members, residents, visitors, or other businesses ask, \"Who should I call for this?\" your business becomes the trusted recommendation, helping you stand out and gain meaningful local connections and referrals.\n"
+      "a": "When someone contacts the chamber asking who to call for something, a plumber, an accountant, a caterer, your business is the name we give.\n\nIt works because the chamber is small enough to keep the list short. A bigger chamber hands out five names. We hand out one, or a few at most, and they are all members.\n\nYou can see the current list on the [Who to call page](/resources/who-to-call/)."
     },
     {
       "page": "membership",
-      "q": "Can I attend a Chamber luncheon or networking event before I join?",
-      "a": "\nAbsolutely. We encourage prospective members to attend a Chamber luncheon, networking event, or other Chamber activity before joining.\n\nGuests are welcome to attend at the guest rate, giving you the opportunity to experience the Chamber, meet local business and community leaders, and see if membership is a good fit for you.\n\nCome check us out before you spend anything. We'd love to meet you and answer any questions you may have about becoming a member.\n"
+      "q": "Can I come to a luncheon before I join?",
+      "a": "Yes, and you should. Come as a guest, meet people, and decide whether it is worth the dues before you spend anything on membership.\n\nGuests pay $30 for the luncheon, which is lunch plus a $10 chamber guest fee. Coffee and Connections is free for everybody."
     },
     {
       "page": "membership",
-      "q": "What happens after I apply for Chamber membership?",
-      "a": "\nAfter your membership application is submitted, you'll receive an invoice and a short form asking how you'd like your business listed in the Chamber's online directory.\n\nOnce we receive the necessary information, your business profile will typically be live within one week. At that point, you'll have access to your member portal, where you can update your business information, contact details, directory listing, and other profile information as needed.\n\nTo help avoid processing fees for both you and the Chamber, we encourage payment by check whenever possible. If you prefer to pay by credit card or bank account, we offer secure online payment through Stripe. Please note that applicable processing fees may apply to electronic payments.\n"
+      "q": "What happens after I apply?",
+      "a": "You get an invoice and a short follow-up asking how you want your directory listing written. Your listing is usually live within a week.\n\nAfter that you can sign in to the member area to update your listing, contact details, and logo yourself, any time.\n\nYou can pay by check or online through Stripe. Online payments may carry a processing fee, so check is easiest for both of us."
     }
   ]
 }

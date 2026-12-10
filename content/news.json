@@ -1,6 +1,49 @@
 {
   "posts": [
     {
+      "slug": "the-new-chamber-website-is-live",
+      "date": "2026-12-10",
+      "kind": "news",
+      "title": "The new chamber website is live",
+      "summary": "Every member gets a page of their own, the referral list is public, and members can update their own listings.",
+      "body": [
+        "polkcitychamber.com now runs on the chamber's new website. The old address works, old bookmarks redirect to the right place, and nothing that was on the old site has gone missing.",
+        "The biggest change is the directory. Every member business has its own page, with contact details, a map link, and a description, and search engines can read all of it. The old directory loaded its listings in a way Google could not see, so members were effectively invisible to anyone searching for what they do.",
+        "Also new: the Who to call page, which lists the members the chamber refers people to, sorted by need. A business resources section covering grants, permits, and hiring help. A jobs board and member deals page that members can post to for free. An events calendar you can subscribe to on your phone, so new chamber events show up on their own.",
+        "Members will get an email in the coming weeks with sign-in details. Once you are in, you can edit your own listing, add a description and logo, post jobs and deals, and open the Business Policy Center. Changes go live right away.",
+        "If something looks wrong on your listing, or you can't find something that used to be there, email admin@polkcitychamber.com."
+      ]
+    },
+    {
+      "slug": "crystal-harrison-named-executive-director",
+      "date": "2026-12-10",
+      "kind": "news",
+      "title": "Crystal Harrison named executive director",
+      "summary": "The board appointed Crystal Harrison executive director at its November meeting.",
+      "body": [
+        "At its November meeting, the chamber board named Crystal Harrison executive director.",
+        "Crystal will run the chamber's day-to-day work: membership, events, the directory, and being the person who answers when a member or a resident gets in touch. She also owns That Concierge Girl in Ankeny, so she knows firsthand what running a small local business takes.",
+        "The board still sets direction and votes on priorities. Crystal is the one who makes it happen between meetings.",
+        "Reach her at admin@polkcitychamber.com."
+      ]
+    },
+    {
+      "slug": "whats-new-in-2027-membership",
+      "date": "2026-12-10",
+      "kind": "news",
+      "title": "What is new in 2027 membership",
+      "summary": "Lower prices at most levels, a referral program with teeth, and benefits that do not depend on the chamber running more events.",
+      "body": [
+        "The board approved a new membership structure for 2027. The short version: most levels cost less, and each one comes with things you can actually use.",
+        "Prices came down at most levels. Community Partner went from $1,300 to $750. Community Investor went from $2,500 to $1,750. Community Sponsor went from $5,000 to $3,500. Basic Business is now $200, $400, or $600 depending on employee count, and nonprofits of any size pay $150. Individual membership is $125.",
+        "There is a new top level, Community Champion, at $6,000. It is invitation only and capped, and comes with a seat at the Chamber Priorities roundtable and naming rights on a signature event.",
+        "Every business member now gets referral exclusivity. When someone asks the chamber who to call, members are the names we give, and the list is public on the website. Refer a business that joins and you earn a credit toward your own next renewal. Refer enough and your membership pays for itself.",
+        "Every member also gets the Business Policy Center, a plain-language guide to grants, tax changes, and new laws that affect local businesses, kept current through the year.",
+        "Higher levels add luncheon tickets, sponsorship credits to put toward chamber events, social media spotlights, and, starting at Community Sponsor, an impact report showing what the membership returned.",
+        "Every level and benefit is on the membership page, with the price next to it. Applications for 2027 opened December 1."
+      ]
+    },
+    {
       "slug": "why-the-chamber-rebuilt-its-website",
       "date": "2026-09-02",
       "kind": "news",

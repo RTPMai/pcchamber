@@ -281,6 +281,7 @@ function dealsPage() {
     <button type="button" data-for="everyone" aria-pressed="false">For everyone</button>
     <button type="button" data-for="members" aria-pressed="false">For members</button>
   </div>
+  <h2 class="visually-hidden">Deals</h2>
   <div class="deals" id="deals">${deals.map(d => dealCard(d)).join('')}</div>`
   : `<p class="lede">No deals posted yet.</p>`}
   <div class="band">
@@ -361,7 +362,9 @@ const WORDMARK = (colour = 'white') =>
   `<img class="wordmark" src="/assets/wordmark-${colour}.svg" alt="Polk City Area Chamber of Commerce" width="180" height="32">`;
 
 function head({ title, description, canonical, season = 'navy', noindex = false }) {
-  const full = `${title} | ${SITE.shortName}`;
+  /* Google cuts titles off around 60 characters. Long member and post
+     names drop the chamber suffix rather than get cut mid-word. */
+  const full = (title + ' | ' + SITE.shortName).length > 60 ? title : `${title} | ${SITE.shortName}`;
   return `<!doctype html>
 <html lang="en" data-season="${season}">
 <head>
@@ -453,7 +456,7 @@ function footer() {
         <p><a href="mailto:${SITE.email}">${SITE.email}</a><br>${esc(SITE.mail)}</p>
       </div>
       <div>
-        <h4>Around the site</h4>
+        <h2 class="h4">Around the site</h2>
         <ul>
           ${SITE.nav.filter(n => n.href !== '/').map(n => `<li><a href="${n.href}">${esc(n.label)}</a></li>`).join('')}
           <li><a href="/jobs/">Jobs</a></li>
@@ -467,14 +470,14 @@ function footer() {
         </ul>
       </div>
       <div>
-        <h4>Chamber news by email</h4>
+        <h2 class="h4">Chamber news by email</h2>
         <form class="foot-nl" data-nl>
           <label class="skip" for="foot-nl-email">Your email</label>
           <input type="email" id="foot-nl-email" placeholder="you@example.com" required autocomplete="email">
           <button type="submit" class="btn sun">Sign up</button>
           <p class="foot-nl-msg" role="status"></p>
         </form>
-        <h4 style="margin-top:22px">Follow along</h4>
+        <h2 class="h4" style="margin-top:22px">Follow along</h2>
         <ul>
           <li><a href="${s.facebook}">Facebook</a></li>
           <li><a href="${s.instagram}">Instagram</a></li>
@@ -632,6 +635,7 @@ function homePage() {
 ${strip}
 <section class="doors">
   <div class="wrap">
+    <h2 class="visually-hidden">Start here</h2>
     ${doors}
   </div>
 </section>
@@ -729,6 +733,7 @@ function directoryIndex() {
   </div>
   <div class="chips" id="chips">${chips}</div>
   <p class="count" id="count">${sorted.length} members</p>
+  <h2 class="visually-hidden">Members</h2>
   <div id="rows">${rows}</div>
   <div class="empty" id="empty" hidden>
     <p>Nothing matches that. Try a plainer word, or email <a href="mailto:${SITE.email}">${SITE.email}</a> and we will point you at someone.</p>
@@ -839,7 +844,7 @@ function memberPage(m) {
     .filter(o => o.category === m.category && o.slug !== m.slug)
     .slice(0, 4);
   const related = siblings.length ? `<div class="related">
-  <h4>Others in ${esc(catLabel(m.category).toLowerCase())}</h4>
+  <h2 class="h4">Others in ${esc(catLabel(m.category).toLowerCase())}</h2>
   <ul>${siblings.map(o => `<li><a href="/directory/${o.slug}/">${esc(o.name)}</a> <span>${esc(o.summary)}</span></li>`).join('')}</ul>
 </div>` : '';
 
@@ -879,7 +884,7 @@ function memberPage(m) {
       <a class="back" href="/directory/">Back to the directory</a>
     </div>
     <aside class="card">
-      <h4>Get in touch</h4>
+      <h2 class="h4">Get in touch</h2>
       <dl>${dl}</dl>
       <div class="btnrow">${reach}</div>
       <p class="crumb" style="margin:16px 0 0">${esc(TIERS[m.tier].label)} of the Polk City Area Chamber.</p>
@@ -1053,6 +1058,7 @@ function eventsPage() {
   </div>
 </div>
 <div class="wrap band">
+  <h2 class="visually-hidden">Calendar</h2>
   <div class="viewswitch" id="viewswitch" hidden>
     <button type="button" data-view="list" aria-pressed="true">List</button>
     <button type="button" data-view="cal" aria-pressed="false">Calendar</button>
@@ -1378,6 +1384,7 @@ function membershipPage() {
 </div>
 <div class="wrap band">
   ${draft}
+  <h2 class="visually-hidden">Levels</h2>
   ${tiers}
 </div>
 <div class="band warm">
@@ -1429,6 +1436,7 @@ function resourcesPage() {
   </div>
 </div>
 <div class="wrap band">
+  <h2 class="visually-hidden">Sections</h2>
   ${cards}
   <a class="door" href="/resources/who-to-call/" data-season="spring">
     <h3>Who to call</h3>
@@ -1633,6 +1641,7 @@ function involvedPage() {
   ${prose(INVOLVED.intro, 'lede')}
 </div></div>
 <div class="wrap band">
+  <h2 class="visually-hidden">Ways to help</h2>
   ${ways}
 </div>
 <div class="band warm">
@@ -1655,7 +1664,7 @@ function involvedPage() {
 }
 
 function privacyPage() {
-  const secs = PRIVACY.sections.map(s => `<h3>${esc(s.title)}</h3>
+  const secs = PRIVACY.sections.map(s => `<h2 class="h3">${esc(s.title)}</h2>
 ${prose(s.body)}`).join('');
 
   const body = `
@@ -1668,7 +1677,7 @@ ${prose(s.body)}`).join('');
 <div class="wrap band"><div class="col">
   ${prose(PRIVACY.intro, 'lede')}
   ${secs}
-  <h3>Questions</h3>
+  <h2 class="h3">Questions</h2>
   <p>Email <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
 </div></div>`;
 
@@ -1735,6 +1744,7 @@ function newsIndex() {
   </div>
 </div>
 <div class="wrap band">
+  <h2 class="visually-hidden">Posts</h2>
   ${rows || '<div class="empty"><p>Nothing posted yet.</p></div>'}
 </div>
 <div class="band warm">
@@ -1758,11 +1768,11 @@ function postPage(p) {
   const m = p.member ? MEMBERS.find(x => x.slug === p.member) : null;
 
   const aside = m ? `<aside class="card">
-  <h4>About ${esc(m.name)}</h4>
+  <h2 class="h4">About ${esc(m.name)}</h2>
   <p style="font-size:.95rem;margin:0 0 14px">${esc(m.summary)}</p>
   <div class="btnrow"><a class="btn" href="/directory/${m.slug}/">See their listing</a></div>
 </aside>` : `<aside class="card">
-  <h4>Get this in your inbox</h4>
+  <h2 class="h4">Get this in your inbox</h2>
   <p style="font-size:.95rem;margin:0 0 14px">The chamber sends one email a month. No more than that.</p>
   <div class="btnrow"><a class="btn" href="mailto:${SITE.email}?subject=Add%20me%20to%20the%20chamber%20email">Ask to be added</a></div>
 </aside>`;
@@ -2041,7 +2051,7 @@ function formPage(form, { canonical, season, aside }) {
         <p class="help">We use what you send here to reply and nothing else. See the <a href="/privacy/">privacy page</a>.</p>
       </form>
       <div class="done" id="done" hidden>
-        <h3>${esc(form.after)}</h3>
+        <h2 class="h3">${esc(form.after)}</h2>
         <p><a href="/">Back to the home page</a></p>
       </div>
     </div>
@@ -2192,6 +2202,7 @@ function nominationsPage() {
   <p class="lede"><strong>Deadline: ${esc(NOMINATIONS.closesText)}.</strong> Anyone can nominate. You do not have to be a chamber member.</p>
 </div></div>
 <div class="wrap band">
+  <h2 class="visually-hidden">The awards</h2>
   ${awards}
 </div>
 <div class="band warm">
@@ -2218,7 +2229,7 @@ function nominationFormPage(a) {
     }, nominationsClosedBody());
   }
   const aside = `<aside class="card">
-  <h4>Good to know</h4>
+  <h2 class="h4">Good to know</h2>
   <ul style="margin:0;padding-left:1.1em;font-size:.95rem">
     <li style="margin-bottom:8px">Deadline is ${esc(NOMINATIONS.closesText)}.</li>
     <li style="margin-bottom:8px">Supporting letters or documents can be emailed to <a href="mailto:${SITE.email}">${SITE.email}</a>.</li>
@@ -2265,7 +2276,7 @@ function joinPage() {
   const closed = applicationsClosed();
   if (closed) return joinClosedPage(closed);
   const aside = `<aside class="card">
-  <h4>What happens next</h4>
+  <h2 class="h4">What happens next</h2>
   <ol style="margin:0;padding-left:1.1em;font-size:.95rem">
     <li style="margin-bottom:8px">We read it and reply within two working days.</li>
     <li style="margin-bottom:8px">You get an invoice for the level that fits.</li>
@@ -2279,7 +2290,7 @@ function joinPage() {
 
 function eventFormPage() {
   const aside = `<aside class="card">
-  <h4>What gets listed</h4>
+  <h2 class="h4">What gets listed</h2>
   <p style="font-size:.95rem;margin:0 0 12px">Anything happening in the Polk City area that a local business or resident would want to know about. Member or not.</p>
   <p style="font-size:.95rem;margin:0">Events come off the site on their own the day after they happen, so nothing has to be tidied up later.</p>
 </aside>`;
@@ -2342,7 +2353,7 @@ function policyCenterPage() {
       </div>
     </div>
     <aside class="card" id="gateaside">
-      <h4>What is in here</h4>
+      <h2 class="h4">What is in here</h2>
       <ul style="margin:0;padding-left:1.1em;font-size:.95rem">
         <li style="margin-bottom:7px">Grants you can actually apply for, with the eligibility rules the state pages bury</li>
         <li style="margin-bottom:7px">What changed in Iowa law and whether it affects you</li>
@@ -2559,7 +2570,7 @@ function membersPage() {
       </div>
     </div>
     <aside class="card">
-      <h4>About your password</h4>
+      <h2 class="h4">About your password</h2>
       <p style="font-size:.95rem;margin:0 0 12px">You choose it, and nobody at the chamber can see it. If you forget it, the chamber cannot tell you what it was, only send you a link to set a new one.</p>
       <p style="font-size:.95rem;margin:0">Twelve characters minimum. Three or four unrelated words is the easiest way to get there and the easiest to remember.</p>
     </aside>
@@ -2865,7 +2876,7 @@ function passwordPage() {
       </div>
     </div>
     <aside class="card">
-      <h4>If this page says the link expired</h4>
+      <h2 class="h4">If this page says the link expired</h2>
       <p style="font-size:.95rem;margin:0">Password reset links last 30 minutes and invites last 7 days, so an old email will not work. Go back to <a href="/members/">member sign in</a> and ask for another.</p>
     </aside>
   </div>
@@ -2994,7 +3005,7 @@ function startersPage() {
       </details>
     </div>
     <aside class="card">
-      <h4>Good to know</h4>
+      <h2 class="h4">Good to know</h2>
       <p style="font-size:.95rem">Passwords are made in this browser and only their hashes are stored. Nobody, including the admin, can see them again after the download. Nothing goes in GitHub.</p>
       <p style="font-size:.95rem">Anybody who has picked their own password is never touched.</p>
       <p style="font-size:.95rem;margin:0">The download is every starter in plain text. Hand them out, then delete it.</p>
@@ -3313,7 +3324,7 @@ function myDealsPage() {
       </div>
     </div>
     <aside class="card">
-      <h4>What works</h4>
+      <h2 class="h4">What works</h2>
       <p style="font-size:.94rem;margin:0 0 10px">Something specific. "15% off" beats "great savings".</p>
       <p style="font-size:.94rem;margin:0 0 10px">A members-only deal is still public. It tells every business reading the page that joining the chamber pays for itself.</p>
       <p style="font-size:.94rem;margin:0">Up to three at once.</p>
@@ -3533,7 +3544,7 @@ function listingPage() {
     </div>
 
     <aside class="card">
-      <h4>Three things you cannot change here</h4>
+      <h2 class="h4">Three things you cannot change here</h2>
       <p style="font-size:.94rem;margin:0 0 10px"><strong>Your web address.</strong> Changing it would break every link and search result pointing at your page.</p>
       <p style="font-size:.94rem;margin:0 0 10px"><strong>Your membership level.</strong> That is a billing matter. <a href="mailto:${SITE.email}?subject=Membership%20level">Email the chamber</a>.</p>
       <p style="font-size:.94rem;margin:0"><strong>Who can sign in as you.</strong> Also the chamber, so that nobody who got into one account could add themselves permanently.</p>
