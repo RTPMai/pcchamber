@@ -76,5 +76,5 @@ show('Starter already waiting, skipped (use --force to replace)', out.alreadySee
 show('Too short, skipped', out.tooShort);
 
 console.log(write
-  ? `\nDone. Starters expire in ${STARTER_DAYS} days. Delete ${file} now.`
+  ? `\nDone. Starters expire in ${out.days} days. Delete ${file} now.`
   : '\nDry run. Nothing was written. Add --write to save.');

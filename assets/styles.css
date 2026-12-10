@@ -123,6 +123,9 @@ a:hover{ color:var(--tint-ink); }
   white-space:nowrap;
 }
 .alertbar a:hover{ text-decoration:none; }
+/* Gold version, for good news with a deadline (awards nominations). */
+.alertbar.sun{ background:var(--sun, #f19d30); color:var(--navy, #062734); }
+.alertbar.sun a{ color:var(--navy, #062734); }
 
 /* ---------- Demo banner ---------------------------------------------- */
 

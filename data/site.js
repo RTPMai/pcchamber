@@ -43,7 +43,7 @@ export const SITE = {
      label  the link text
      until  YYYY-MM-DD. The last day it shows. */
   alert: {
-    active: true,
+    active: false,
     title: 'Storm and flood recovery:',
     text: 'SBA damage loans for the July flooding reopened until November 20, and working capital loans stay open into 2027.',
     href: '/resources/disaster-help/',

@@ -33,7 +33,7 @@ import { REFERRALS } from './data/referrals.js';
 import { DEALS } from './data/deals.js';
 import { NEWCOMERS } from './data/newcomers.js';
 import { ALBUMS, coverOf } from './data/gallery.js';
-import { JOIN_FORM, EVENT_FORM } from './data/forms.js';
+import { JOIN_FORM, EVENT_FORM, NOMINATIONS, BUSINESS_NOMINATION, CITIZEN_NOMINATION } from './data/forms.js';
 import { SIZES } from './data/dues.js';
 import { scopeCss } from './tools/scope-policy-css.mjs';
 import { externalLinks } from './tools/external-links.mjs';
@@ -388,14 +388,25 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : ''}
 
 function alertBar() {
   /* Red strip above everything. Expires on its own after SITE.alert.until,
-     so an out of date notice cannot outlive the thing it is about. */
+     so an out of date notice cannot outlive the thing it is about.
+     A second, gold strip carries the awards nominations while they are
+     open. It comes from NOMINATIONS in data/forms.js and goes away by
+     itself the day after the deadline. */
+  const today = todayISO();
+  const bars = [];
   const a = SITE.alert;
-  if (!a || !a.active || !a.text) return '';
-  if (a.until && new Date().toISOString().slice(0, 10) > a.until) return '';
-  const link = a.href && a.label
-    ? ` <a href="${esc(a.href)}">${esc(a.label)}</a>`
-    : '';
-  return `<div class="alertbar"><div class="wrap"><p>${a.title ? `<strong>${esc(a.title)}</strong> ` : ''}${esc(a.text)}${link}</p></div></div>`;
+  if (a && a.active && a.text && !(a.until && today > a.until)) bars.push({ ...a, tone: '' });
+  if (nominationsOpen() && NOMINATIONS.banner !== false) bars.push({
+    tone: ' sun',
+    title: `${NOMINATIONS.year} Chamber Awards:`,
+    text: `Nominations for Business of the Year and Citizen of the Year are open through ${NOMINATIONS.closesText.replace(/, \d{4}$/, '')}.`,
+    href: '/nominations/',
+    label: 'Nominate someone'
+  });
+  return bars.map(b => {
+    const link = b.href && b.label ? ` <a href="${esc(b.href)}">${esc(b.label)}</a>` : '';
+    return `<div class="alertbar${b.tone}"><div class="wrap"><p>${b.title ? `<strong>${esc(b.title)}</strong> ` : ''}${esc(b.text)}${link}</p></div></div>`;
+  }).join('');
 }
 
 function banner() {
@@ -2088,6 +2099,115 @@ function formPage(form, { canonical, season, aside }) {
   }, body);
 }
 
+/* ---------- Chamber awards nominations ----------------------------------- */
+
+function nominationsOpen() {
+  return Boolean(NOMINATIONS.closes) && todayISO() <= NOMINATIONS.closes;
+}
+
+const NOMINATION_AWARDS = [
+  {
+    form: BUSINESS_NOMINATION,
+    slug: 'business',
+    name: 'Business of the Year',
+    season: 'sun',
+    blurb: 'For a business that had a standout year and gave back to the community while doing it.',
+    asks: ['Business achievements', 'Community involvement and corporate citizenship'],
+    pdf: '/assets/docs/business-of-the-year-nomination.pdf'
+  },
+  {
+    form: CITIZEN_NOMINATION,
+    slug: 'citizen',
+    name: 'Citizen of the Year',
+    season: 'spring',
+    blurb: 'For a person whose time and effort made the Polk City area a better place to live.',
+    asks: ['Community involvement', 'Citizen impact'],
+    pdf: '/assets/docs/citizen-of-the-year-nomination.pdf'
+  }
+];
+
+function nominationsClosedBody() {
+  return `
+<div class="pagehead" data-season="sun">
+  <div class="wrap">
+    <h1>${NOMINATIONS.year} Chamber Awards</h1>
+    <p>Nominations closed on ${esc(NOMINATIONS.closesText)}. Thank you to everyone who sent one in.</p>
+  </div>
+</div>
+<div class="wrap band"><div class="col">
+  <p>Winners are announced by the chamber. Follow along in the <a href="/news/">news</a> or on <a href="${esc(SITE.social.facebook)}">Facebook</a>.</p>
+  <div class="btnrow"><a class="btn" href="/">Back to the home page</a></div>
+</div></div>`;
+}
+
+function nominationsPage() {
+  const meta = {
+    title: `${NOMINATIONS.year} Chamber Awards nominations`,
+    description: `Nominate a Business of the Year or Citizen of the Year for the ${NOMINATIONS.year} Polk City Area Chamber Awards. Deadline ${NOMINATIONS.closesText}.`,
+    canonical: '/nominations/',
+    season: 'sun'
+  };
+  if (!nominationsOpen()) return page(meta, nominationsClosedBody());
+
+  const awards = NOMINATION_AWARDS.map(a => `<article class="event" data-season="${a.season}">
+  <h3>${esc(a.name)}</h3>
+  <p>${esc(a.blurb)}</p>
+  <p class="cost">The form asks about: ${a.asks.map(esc).join(' and ')}.</p>
+  <div class="btnrow">
+    <a class="btn sun" href="/nominations/${a.slug}/">Nominate online</a>
+    <a class="btn ghost" href="${a.pdf}" download>Printable form (PDF)</a>
+  </div>
+</article>`).join('');
+
+  const body = `
+<div class="pagehead" data-season="sun">
+  <div class="wrap">
+    <h1>${NOMINATIONS.year} Chamber Awards</h1>
+    <p>Help us recognize the people and businesses that make Polk City a great place to live, work, and do business.</p>
+  </div>
+</div>
+<div class="wrap band"><div class="col">
+  <p class="lede"><strong>Deadline: ${esc(NOMINATIONS.closesText)}.</strong> Anyone can nominate. You do not have to be a chamber member.</p>
+</div></div>
+<div class="wrap band">
+  ${awards}
+</div>
+<div class="band warm">
+  <div class="wrap"><div class="col">
+    <h2>Three ways to send a nomination</h2>
+    <ul>
+      <li><strong>Online.</strong> Use the Nominate online button above. It goes straight to the chamber.</li>
+      <li><strong>Email.</strong> Fill in the printable form and send it to <a href="mailto:${SITE.email}?subject=${encodeURIComponent(NOMINATIONS.year + ' Chamber Awards nomination')}">${SITE.email}</a>.</li>
+      <li><strong>Drop off.</strong> Leave a printed form at ${esc(NOMINATIONS.dropOff)}.</li>
+    </ul>
+    <p>Letters of recommendation and other supporting documents are welcome. Email them to <a href="mailto:${SITE.email}">${SITE.email}</a> with the nominee's name in the subject line.</p>
+  </div></div>
+</div>`;
+  return page(meta, body);
+}
+
+function nominationFormPage(a) {
+  if (!nominationsOpen()) {
+    return page({
+      title: a.form.title,
+      description: a.form.lede,
+      canonical: `/nominations/${a.slug}/`,
+      season: a.season
+    }, nominationsClosedBody());
+  }
+  const aside = `<aside class="card">
+  <h4>Good to know</h4>
+  <ul style="margin:0;padding-left:1.1em;font-size:.95rem">
+    <li style="margin-bottom:8px">Deadline is ${esc(NOMINATIONS.closesText)}.</li>
+    <li style="margin-bottom:8px">Supporting letters or documents can be emailed to <a href="mailto:${SITE.email}">${SITE.email}</a>.</li>
+    <li style="margin-bottom:8px">Rather do it on paper? <a href="${a.pdf}" download>Download the printable form</a> and drop it at ${esc(NOMINATIONS.dropOff)}.</li>
+    <li>Nominating more than one? Send this form once for each.</li>
+  </ul>
+  <p style="font-size:.93rem;margin:16px 0 0"><a href="/nominations/">All award categories</a></p>
+</aside>`;
+  return formPage(a.form, { canonical: `/nominations/${a.slug}/`, season: a.season, aside });
+}
+
 /* Applications can be held until a date, set in the admin under Website
    wording. Until then /join/ explains when they open instead of showing
    the form. The site rebuilds every morning, so the form comes back on
@@ -2790,50 +2910,84 @@ function startersPage() {
   const body = `
 <div class="pagehead" data-season="spring">
   <div class="wrap">
-    <h1>Starter passwords</h1>
-    <p>Load the starter password sheet so members can sign in. Each person is made to pick their own password the first time.</p>
+    <h1>Member sign in</h1>
+    <p>Who can sign in, who has picked their own password, and starter passwords for everybody else. Each person is made to pick their own password the first time they sign in.</p>
   </div>
 </div>
 <div class="wrap band" data-season="spring">
   <div class="cols">
     <div>
-      <form class="form" id="stform" style="max-width:28rem">
-        <div class="field">
-          <label for="stfile">Starter CSV</label>
-          <span class="help">Two columns with a header row: email, password.</span>
-          <input type="file" id="stfile" accept=".csv,text/csv" required>
+      <p class="help" id="stmsg" role="status" aria-live="polite">Loading the member list</p>
+
+      <div id="stnow" hidden>
+        <h2>Where things stand</h2>
+        <ul id="stcounts"></ul>
+        <div class="btnrow">
+          <button type="button" class="btn ghost" id="stlist">Download member list</button>
         </div>
-        <div class="btnrow"><button type="submit" class="btn">Check it</button></div>
-        <p class="help" id="stmsg" role="status" aria-live="polite"></p>
-      </form>
-      <div id="stresult" hidden>
-        <h2 id="sthead"></h2>
-        <div id="stlists"></div>
-        <div class="btnrow" id="stgo" hidden>
-          <button type="button" class="btn sun" id="stwrite">Load them</button>
+
+        <h2 style="margin-top:2rem">New starter passwords</h2>
+        <p id="stwho"></p>
+        <form class="form" id="stmake" style="max-width:28rem">
+          <div class="field">
+            <label for="stdays">Starters stop working after</label>
+            <select id="stdays">
+              <option value="14">14 days</option>
+              <option value="30" selected>30 days</option>
+              <option value="60">60 days</option>
+              <option value="90">90 days</option>
+            </select>
+          </div>
+          <div class="field" id="streplacewrap" hidden>
+            <label style="display:flex;gap:.5rem;align-items:flex-start;font-weight:400">
+              <input type="checkbox" id="streplace" style="margin-top:.35rem;width:auto;flex:none">
+              <span id="streplacelabel"></span>
+            </label>
+          </div>
+          <div class="btnrow"><button type="submit" class="btn sun" id="stgo">Make new starters</button></div>
+        </form>
+        <div id="stdone" hidden>
+          <p id="stdonetext"></p>
+          <div class="btnrow"><button type="button" class="btn" id="stagain">Download the passwords again</button></div>
         </div>
       </div>
+
+      <details style="margin-top:2.5rem">
+        <summary>Load a CSV you already have</summary>
+        <form class="form" id="stform" style="max-width:28rem;margin-top:1rem">
+          <div class="field">
+            <label for="stfile">Starter CSV</label>
+            <span class="help">Two columns with a header row: email, password.</span>
+            <input type="file" id="stfile" accept=".csv,text/csv" required>
+          </div>
+          <div class="btnrow"><button type="submit" class="btn">Check it</button></div>
+        </form>
+        <div id="stresult" hidden>
+          <h3 id="sthead"></h3>
+          <div id="stlists"></div>
+          <div class="btnrow" id="stload" hidden>
+            <button type="button" class="btn sun" id="stwrite">Load them</button>
+          </div>
+        </div>
+      </details>
     </div>
     <aside class="card">
       <h4>Good to know</h4>
-      <p style="font-size:.95rem">Checking writes nothing. Only the hashes are stored, never the passwords, and nothing goes in GitHub.</p>
-      <p style="font-size:.95rem">Loading again is safe. Anybody who already has a starter or has picked their own password is skipped.</p>
-      <p style="font-size:.95rem;margin:0">Starters stop working after 14 days. When you are done here, delete the CSV from your computer.</p>
+      <p style="font-size:.95rem">Passwords are made in this browser and only their hashes are stored. Nobody, including the admin, can see them again after the download. Nothing goes in GitHub.</p>
+      <p style="font-size:.95rem">Anybody who has picked their own password is never touched.</p>
+      <p style="font-size:.95rem;margin:0">The download is every starter in plain text. Hand them out, then delete it.</p>
     </aside>
   </div>
 </div>
 <script>
 (function(){
-  var form=document.getElementById('stform'), msg=document.getElementById('stmsg'),
-      result=document.getElementById('stresult'), head=document.getElementById('sthead'),
-      lists=document.getElementById('stlists'), go=document.getElementById('stgo'),
-      writeBtn=document.getElementById('stwrite');
-  var csv='';
+  var msg=document.getElementById('stmsg');
+  var people=[], sheet='', sheetName='';
+  var CRLF=String.fromCharCode(13,10), BOM=String.fromCharCode(0xFEFF);
 
-  function post(write){
+  function api(body){
     return fetch('/api/admin',{method:'POST',credentials:'same-origin',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({action:'starters', csv:csv, write:write})})
+      headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)})
       .then(function(r){ return r.text().then(function(t){
         var j=null; try{ j=JSON.parse(t); }catch(e){}
         if(r.status===401) throw new Error('signin');
@@ -2841,6 +2995,128 @@ function startersPage() {
         return j;
       });});
   }
+
+  function oops(err){
+    if(err.message==='signin'){
+      msg.textContent='';
+      var a=document.createElement('a'); a.href='/admin/'; a.textContent='Sign in to the admin';
+      msg.append('You need to be signed in to the admin first. ', a, ', then come back to this page.');
+      return;
+    }
+    msg.textContent=err.message;
+  }
+
+  function cell(v){ return '"'+String(v==null?'':v).split('"').join('""')+'"'; }
+  function csv(rows){ return BOM+rows.map(function(r){ return r.map(cell).join(','); }).join(CRLF)+CRLF; }
+  function save(text, name){
+    var url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
+    var a=document.createElement('a'); a.href=url; a.download=name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  }
+  function today(){ return new Date().toISOString().slice(0,10); }
+  function plus(days){ var d=new Date(); d.setDate(d.getDate()+days); return d.toISOString().slice(0,10); }
+  function n(x, word){ return x+' '+word+(x===1?'':'s'); }
+
+  /* 12 characters in three blocks, no 0/O or 1/l/I. Rejection sampling so
+     every character is equally likely. */
+  var ABC='abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  function starter(){
+    var out='', buf=new Uint8Array(1), limit=256-(256%ABC.length);
+    while(out.replace(/-/g,'').length<12){
+      crypto.getRandomValues(buf);
+      if(buf[0]>=limit) continue;
+      out+=ABC.charAt(buf[0]%ABC.length);
+      if(out.length===4||out.length===9) out+='-';
+    }
+    return out;
+  }
+
+  function status(p){
+    if(p.status==='active') return 'Picked their own password';
+    if(p.status==='starter') return 'Starter waiting, '+n(p.daysLeft,'day')+' left';
+    return 'Needs a starter';
+  }
+
+  function refresh(){
+    msg.textContent='Loading the member list';
+    return api({action:'starterroster'}).then(function(d){
+      people=d.people; msg.textContent=''; draw();
+    }).catch(oops);
+  }
+
+  function draw(){
+    var c={active:0,starter:0,none:0};
+    people.forEach(function(p){ c[p.status]++; });
+    var ul=document.getElementById('stcounts'); ul.replaceChildren();
+    [[c.active,'picked their own password'],[c.starter,'have a starter waiting'],[c.none,'have nothing yet']].forEach(function(r){
+      var li=document.createElement('li'); li.textContent=r[0]+' '+r[1]; ul.appendChild(li);
+    });
+    document.getElementById('stlist').textContent='Download member list ('+people.length+')';
+
+    document.getElementById('streplacewrap').hidden = !c.starter;
+    document.getElementById('streplacelabel').textContent='Also replace the '+n(c.starter,'starter')+' still waiting. Leave this off if you have already handed those out.';
+    count();
+    document.getElementById('stnow').hidden=false;
+  }
+
+  function targets(){
+    var replace=document.getElementById('streplace').checked;
+    return people.filter(function(p){ return p.status==='none' || (replace && p.status==='starter'); });
+  }
+  function count(){
+    var t=targets().length, go=document.getElementById('stgo');
+    document.getElementById('stwho').textContent = t
+      ? n(t,'person')+' will get a new starter. You get a sheet with every one of them to hand out.'
+      : 'Everybody has either picked their own password or has a starter waiting.';
+    go.textContent='Make '+n(t,'new starter');
+    go.disabled=!t;
+  }
+  document.getElementById('streplace').addEventListener('change', count);
+
+  document.getElementById('stlist').addEventListener('click', function(){
+    var rows=[['Business','Contact','Email','Owner','Level','On directory','Sign in']];
+    people.forEach(function(p){
+      rows.push([p.business,p.person,p.email,p.owner?'Yes':'',p.tier,p.listed?'Yes':'No',status(p)]);
+    });
+    save(csv(rows),'members-sign-in-'+today()+'.csv');
+  });
+
+  document.getElementById('stmake').addEventListener('submit', function(e){
+    e.preventDefault();
+    var list=targets(), days=Number(document.getElementById('stdays').value), go=document.getElementById('stgo');
+    if(!list.length) return;
+    if(!confirm('Make '+n(list.length,'new starter')+'? Any old starter for these people stops working.')) return;
+
+    var made=list.map(function(p){ return {p:p, pw:starter()}; });
+    var upload='email,password'+CRLF+made.map(function(m){ return m.p.email+','+m.pw; }).join(CRLF);
+
+    go.disabled=true; msg.textContent='Saving. This takes a few seconds.';
+    api({action:'starters', csv:upload, write:true, force:true, days:days}).then(function(d){
+      var ok={}; d.seeded.forEach(function(s){ ok[s.email]=1; });
+      var until=plus(d.days);
+      var rows=[['Business','Contact','Email','Starter password','Works until']];
+      made.forEach(function(m){ if(ok[m.p.email]) rows.push([m.p.business,m.p.person,m.p.email,m.pw,until]); });
+      sheet=csv(rows); sheetName='starter-passwords-'+today()+'.csv';
+      save(sheet, sheetName);
+
+      var skipped=made.length-d.seeded.length;
+      document.getElementById('stdonetext').textContent='Made '+n(d.seeded.length,'starter')+', good until '+until+'. The sheet downloaded as '+sheetName+'.'
+        +(skipped ? ' '+n(skipped,'person')+' picked their own password in the meantime and were left alone.' : '')
+        +' It only stays on this page until you leave, so check it opened before you go.';
+      document.getElementById('stdone').hidden=false;
+      msg.textContent='';
+      return refresh();
+    }).catch(function(err){ go.disabled=false; oops(err); });
+  });
+
+  document.getElementById('stagain').addEventListener('click', function(){ if(sheet) save(sheet, sheetName); });
+
+  /* Load a CSV made somewhere else. */
+  var form=document.getElementById('stform'), result=document.getElementById('stresult'),
+      head=document.getElementById('sthead'), lists=document.getElementById('stlists'),
+      load=document.getElementById('stload'), writeBtn=document.getElementById('stwrite');
+  var file='';
 
   function block(label, items){
     if(!items.length) return;
@@ -2854,53 +3130,40 @@ function startersPage() {
     });
     d.appendChild(ul); lists.appendChild(d);
   }
-
   function show(d){
     lists.replaceChildren(); result.hidden=false;
-    head.textContent = d.written
-      ? 'Loaded '+d.seeded.length+'. They work for '+d.days+' days.'
-      : d.seeded.length+' ready to load';
+    head.textContent = d.written ? 'Loaded '+d.seeded.length+'. They work for '+d.days+' days.' : d.seeded.length+' ready to load';
     block(d.written ? 'Loaded' : 'Will load', d.seeded);
     block('Not on the member roster, skipped', d.notOnRoster);
     block('Already picked their own password, skipped', d.alreadySet);
     block('Starter already waiting, skipped', d.alreadySeeded);
     block('Too short, skipped', d.tooShort);
-    go.hidden = d.written || !d.seeded.length;
+    load.hidden = d.written || !d.seeded.length;
     writeBtn.textContent='Load '+d.seeded.length;
     writeBtn.disabled=false;
   }
-
-  function oops(err){
-    if(err.message==='signin'){
-      msg.textContent='';
-      var a=document.createElement('a'); a.href='/admin/'; a.textContent='Sign in to the admin';
-      msg.append('You need to be signed in to the admin first. ', a, ', then come back to this page.');
-      return;
-    }
-    msg.textContent=err.message;
-  }
-
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var f=document.getElementById('stfile').files[0];
     if(!f){ msg.textContent='Pick the CSV first.'; return; }
     msg.textContent='Checking';
-    f.text().then(function(t){ csv=t; return post(false); })
-      .then(function(d){ msg.textContent=''; show(d); })
-      .catch(oops);
+    f.text().then(function(t){ file=t; return api({action:'starters', csv:file, write:false}); })
+      .then(function(d){ msg.textContent=''; show(d); }).catch(oops);
   });
-
   writeBtn.addEventListener('click', function(){
     writeBtn.disabled=true; msg.textContent='Loading. This takes a few seconds.';
-    post(true).then(function(d){ msg.textContent=''; show(d); })
+    api({action:'starters', csv:file, write:true, days:Number(document.getElementById('stdays').value)})
+      .then(function(d){ msg.textContent=''; show(d); return refresh(); })
       .catch(function(err){ writeBtn.disabled=false; oops(err); });
   });
+
+  refresh();
 })();
 </script>`;
 
   return page({
-    title: 'Starter passwords',
-    description: 'Load starter passwords for member sign in.',
+    title: 'Member sign in',
+    description: 'Member sign in list and starter passwords.',
     canonical: '/admin/starters/',
     season: 'spring',
     noindex: true
@@ -3494,6 +3757,8 @@ async function main() {
   await put('jobs', jobsPage());
   await put('join', joinPage());
   await put(path.join('events', 'add'), eventFormPage());
+  await put('nominations', nominationsPage());
+  for (const a of NOMINATION_AWARDS) await put(path.join('nominations', a.slug), nominationFormPage(a));
   await writeFile(path.join(OUT, '404.html'), externalLinks(notFoundPage(), SITE.url));
 
   for (const m of MEMBERS) await put(path.join('directory', m.slug), memberPage(m));
@@ -3537,6 +3802,7 @@ async function main() {
   await cp('assets', path.join(OUT, 'assets'), { recursive: true });
 
   const urls = ['/', '/directory/', '/events/', '/membership/', '/resources/', '/about/', '/get-involved/', '/privacy/', '/news/', '/jobs/', '/join/', '/events/add/', '/resources/who-to-call/', '/deals/', '/new-to-polk-city/', '/newsletter/', '/gallery/']
+    .concat(nominationsOpen() ? ['/nominations/', ...NOMINATION_AWARDS.map(a => `/nominations/${a.slug}/`)] : [])
     .concat(RESOURCE_GROUPS.map(g => `/resources/${g.slug}/`))
     .concat(MEMBERS.map(m => `/directory/${m.slug}/`))
     .concat(POSTS.map(p => `/news/${p.slug}/`))

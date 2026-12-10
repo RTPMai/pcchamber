@@ -8,7 +8,9 @@
 
    Loaded one of two ways, both running loadStarters() below:
 
-     /admin/starters/            upload the CSV in the browser
+     /admin/starters/            "Make new starters" makes them in the
+                                 browser, loads them, and downloads the
+                                 sheet to hand out. Or upload a CSV.
      scripts/seed-starters.mjs   the same thing from a terminal
 
    WHAT IT SKIPS, AND SAYS SO
@@ -25,8 +27,10 @@
 import { kvPipeline } from './store.js';
 import { hash, MIN_LENGTH } from './passwords.js';
 
-export const STARTER_DAYS = 14;
+export const STARTER_DAYS = 14;   // when nobody picks
+export const MAX_DAYS = 90;
 export const MAX_ROWS = 300;
+const daysFor = d => Math.min(MAX_DAYS, Math.max(1, Math.round(Number(d) || STARTER_DAYS)));
 
 const tidy = e => String(e || '').trim().toLowerCase();
 export const starterKey = email => `starter:${tidy(email)}`;
@@ -51,9 +55,46 @@ export function parseStarters(text) {
   }).filter(r => r.email);
 }
 
+/* Every address that can sign in, one row each, with who it belongs to.
+   Same rule as sign in: the access list, or the contact address when
+   there is none. The first address on a business is its owner. */
+export function signInList(roster) {
+  const out = [];
+  const seen = new Set();
+  for (const m of roster) {
+    const list = Array.isArray(m.access) && m.access.length ? m.access : [m.contact && m.contact.email].filter(Boolean);
+    list.map(tidy).filter(Boolean).forEach((email, i) => {
+      if (seen.has(email)) return;
+      seen.add(email);
+      out.push({
+        email,
+        business: m.name,
+        slug: m.slug,
+        person: (m.contact && m.contact.person) || '',
+        tier: m.tier || '',
+        listed: !m.unlisted,
+        owner: i === 0
+      });
+    });
+  }
+  return out.sort((a, b) => a.business.localeCompare(b.business) || (b.owner - a.owner));
+}
+
+/* Where each address stands: picked their own password, has a starter
+   waiting (and how long it has left), or has nothing yet. */
+export async function starterStatus(roster) {
+  const list = signInList(roster);
+  const got = await kvPipeline(list.flatMap(r => [['EXISTS', `pw:${r.email}`], ['TTL', starterKey(r.email)]]));
+  return list.map((r, i) => {
+    const ttl = Number(got[i * 2 + 1]);
+    const status = Number(got[i * 2]) ? 'active' : ttl > 0 ? 'starter' : 'none';
+    return { ...r, status, daysLeft: status === 'starter' ? Math.ceil(ttl / 86400) : null };
+  });
+}
+
 /* roster is the members array from content/members.json. Same rule as
    sign in: the access list, or the contact address when there is none. */
-export async function loadStarters(rows, roster, { write = false, force = false } = {}) {
+export async function loadStarters(rows, roster, { write = false, force = false, days = STARTER_DAYS } = {}) {
   const owner = new Map();
   for (const m of roster) {
     const list = Array.isArray(m.access) && m.access.length ? m.access : [m.contact && m.contact.email].filter(Boolean);
@@ -82,7 +123,7 @@ export async function loadStarters(rows, roster, { write = false, force = false 
   });
 
   if (write && ready.length) {
-    const ttl = STARTER_DAYS * 24 * 60 * 60;
+    const ttl = daysFor(days) * 24 * 60 * 60;
     const sets = [];
     for (const r of ready) sets.push(['SET', starterKey(r.email), await hash(r.password), 'EX', ttl]);
     const saved = await kvPipeline(sets);
@@ -92,5 +133,6 @@ export async function loadStarters(rows, roster, { write = false, force = false 
     }
   }
   out.seeded = ready.map(r => ({ email: r.email, business: owner.get(r.email) }));
+  out.days = daysFor(days);
   return out;
 }

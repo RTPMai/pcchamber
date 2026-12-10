@@ -1,7 +1,8 @@
 /* ==========================================================================
-   THE TWO PUBLIC FORMS
+   THE PUBLIC FORMS
 
-   The join form (/join/) and the add-an-event form send here. Each
+   The join form (/join/), the add-an-event form, and the two awards
+   nomination forms (/nominations/) send here. Each
    submission is emailed to the chamber through Resend, with Reply-To set
    to whoever filled it in, so hitting Reply answers them. They get a short
    copy of what they sent.
@@ -21,13 +22,20 @@
    answers filled in, so nothing typed is lost.
    ========================================================================== */
 
-import { JOIN_FORM, EVENT_FORM } from '../../data/forms.js';
+import { JOIN_FORM, EVENT_FORM, BUSINESS_NOMINATION, CITIZEN_NOMINATION, NOMINATIONS } from '../../data/forms.js';
 import { SITE } from '../../data/site.js';
 import { sendMail, mailMissing } from './mail.js';
 import { kvBump, storeReady } from './store.js';
 import { visitorKey } from './adminauth.js';
 
-const FORMS = { join: JOIN_FORM, event: EVENT_FORM };
+const FORMS = {
+  join: JOIN_FORM,
+  event: EVENT_FORM,
+  'nom-business': BUSINESS_NOMINATION,
+  'nom-citizen': CITIZEN_NOMINATION
+};
+const NOMINATION_KEYS = new Set(['nom-business', 'nom-citizen']);
+const chicagoToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date());
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const formsTo = () => {
@@ -56,6 +64,12 @@ export async function handleForm(req, res, raw) {
   const form = FORMS[clean(body._form, 20)];
   if (!form) { res.status(400).json({ error: 'no_form', message: 'That form is not one this site has.' }); return; }
 
+  /* A page left open in a tab past the deadline can still post. Say so. */
+  if (NOMINATION_KEYS.has(clean(body._form, 20)) && chicagoToday() > NOMINATIONS.closes) {
+    res.status(410).json({ error: 'closed', message: `Nominations closed on ${NOMINATIONS.closesText}.` });
+    return;
+  }
+
   if (mailMissing().length) {
     res.status(503).json({ error: 'not_configured', message: 'Email is not set up yet.' });
     return;
@@ -83,7 +97,7 @@ export async function handleForm(req, res, raw) {
     return;
   }
 
-  const name = answers.find(a => a.label === 'Business name' || a.label === 'Event name');
+  const name = answers.find(a => a.label === (form.nameLabel || 'Business name') || a.label === 'Event name');
   const subject = form.subject + (name ? ': ' + name.value.slice(0, 80) : '');
   const listed = answers.map(a => `${a.label}: ${a.value}`).join('\n');
 

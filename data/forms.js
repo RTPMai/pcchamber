@@ -62,3 +62,65 @@ export const EVENT_FORM = {
     { id: 'member', label: 'This is a chamber member event', type: 'checkbox' }
   ]
 };
+
+/* ---------- Chamber awards nominations ------------------------------------
+   One window a year. Change `year` and `closes`, and the banner, the
+   /nominations/ page and both forms follow. After `closes` the page says
+   nominations are closed and the forms stop showing. The site rebuilds
+   every morning, so that happens on its own the day after the deadline.
+
+   The paper versions live in assets/docs/. Replace those PDFs with the
+   chamber's own if they change. */
+
+export const NOMINATIONS = {
+  year: 2026,
+  closes: '2026-12-23',          // last day nominations are taken
+  closesText: 'December 23, 2026',
+  dropOff: "Papa's Pizzeria"
+};
+
+export const BUSINESS_NOMINATION = {
+  key: 'nom-business',
+  title: 'Nominate a Business of the Year',
+  lede: `Tell us about a Polk City area business that had a standout ${NOMINATIONS.year}.`,
+  note: 'Write as much or as little as you like. Specific examples help the committee more than adjectives do.',
+  subject: 'Business of the Year nomination',
+  submit: 'Send nomination',
+  after: 'Thanks. Your nomination is in.',
+  nameLabel: 'Nominated business',
+  fields: [
+    { id: 'nominee', label: 'Nominated business', type: 'text', required: true },
+    { id: 'contact', label: 'Your name', type: 'text', required: true },
+    { id: 'email', label: 'Your email', type: 'email', required: true },
+    { id: 'phone', label: 'Your phone', type: 'tel' },
+    { id: 'achievements', label: 'Business achievements', type: 'textarea', required: true,
+      help: 'Growth, milestones, new locations, awards, how they treat customers and staff.' },
+    { id: 'community', label: 'Community involvement and corporate citizenship', type: 'textarea',
+      help: 'Sponsorships, volunteering, donations, showing up for local events.' },
+    { id: 'more', label: 'Additional supporting information', type: 'textarea',
+      help: 'Letters of recommendation or other documents? Email them to admin@polkcitychamber.com with the business name in the subject.' }
+  ]
+};
+
+export const CITIZEN_NOMINATION = {
+  key: 'nom-citizen',
+  title: 'Nominate a Citizen of the Year',
+  lede: `Tell us about someone who made the Polk City area better in ${NOMINATIONS.year}.`,
+  note: 'Write as much or as little as you like. Specific examples help the committee more than adjectives do.',
+  subject: 'Citizen of the Year nomination',
+  submit: 'Send nomination',
+  after: 'Thanks. Your nomination is in.',
+  nameLabel: 'Nominee name',
+  fields: [
+    { id: 'nominee', label: 'Nominee name', type: 'text', required: true },
+    { id: 'contact', label: 'Your name', type: 'text', required: true },
+    { id: 'email', label: 'Your email', type: 'email', required: true },
+    { id: 'phone', label: 'Your phone', type: 'tel' },
+    { id: 'involvement', label: 'Community involvement', type: 'textarea', required: true,
+      help: 'What they do: groups, volunteering, events, causes.' },
+    { id: 'impact', label: 'Citizen impact', type: 'textarea',
+      help: 'What is different in the community because of them.' },
+    { id: 'more', label: 'Additional supporting information', type: 'textarea',
+      help: 'Letters of recommendation or other documents? Email them to admin@polkcitychamber.com with the nominee name in the subject.' }
+  ]
+};

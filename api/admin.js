@@ -46,7 +46,7 @@ import { BENEFITS } from '../data/benefits.js';
 import { statsFor } from './_lib/stats.js';
 import { readContent } from './_lib/github.js';
 import { storeReady, storeMissing } from './_lib/store.js';
-import { parseStarters, loadStarters, STARTER_DAYS } from './_lib/starters.js';
+import { parseStarters, loadStarters, starterStatus } from './_lib/starters.js';
 import { galleryBlob, gallerySave, galleryDelete } from './_lib/gallery.js';
 
 const COOKIE = 'pcc_admin';
@@ -383,8 +383,21 @@ export default async function handler(req, res) {
       }
       const rows = parseStarters(body.csv);
       const { data } = await readContent('members.json');
-      const out = await loadStarters(rows, data.members || [], { write: body.write === true, force: body.force === true });
-      res.status(200).json({ ok: true, written: body.write === true, days: STARTER_DAYS, ...out });
+      const out = await loadStarters(rows, data.members || [], { write: body.write === true, force: body.force === true, days: body.days });
+      res.status(200).json({ ok: true, written: body.write === true, ...out });
+      return;
+    }
+
+    /* Every sign in address on the live roster and where it stands, for
+       the member list download and "Make new starters". No passwords:
+       only whether one exists. */
+    if (action === 'starterroster') {
+      if (!storeReady()) {
+        res.status(503).json({ error: 'not_configured', message: `No credential store. Missing: ${storeMissing().join(', ')}.` });
+        return;
+      }
+      const { data } = await readContent('members.json');
+      res.status(200).json({ ok: true, people: await starterStatus(data.members || []) });
       return;
     }
 
