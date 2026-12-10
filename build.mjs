@@ -52,6 +52,12 @@ const linkify = s => esc(s).replace(
   (_, label, href) => `<a href="${href}">${label}</a>`
 );
 
+/* Markdown-ish content to plain text, for structured data and llms.txt. */
+const plainText = s => String(s || '')
+  .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+  .replace(/[*_`]+/g, '')
+  .replace(/\s+/g, ' ')
+  .trim();
 /* Admin-edited wording: a blank line makes a new paragraph, and
    [label](address) makes a link. */
 const prose = (s, cls) => paragraphs(s).map(p => `<p${cls ? ` class="${cls}"` : ''}>${linkify(p)}</p>`).join('\n');
@@ -859,9 +865,13 @@ function memberPage(m) {
 <div class="wrap band" data-season="${season}">
   <div class="cols">
     <div>
-      ${m.about || m.summary
-        ? `<p>${esc(m.about || m.summary)}</p>`
-        : `<p class="lede">A ${esc(catLabel(m.category).toLowerCase().replace(/ and .*$/, ''))} business and a member of the Polk City Area Chamber of Commerce. Contact details are on the right.</p>
+      ${m.about && m.about.trim() !== (m.summary || '').trim()
+        ? `<p>${esc(m.about)}</p>`
+        : m.summary
+          /* The summary is already under the name in the header. Saying it
+             again here just repeats it, so ask the member for more instead. */
+          ? `<p style="font-size:.93rem;color:var(--navy-soft)">Are you this member? <a href="/members/listing/">Sign in and add a fuller description</a>.</p>`
+          : `<p class="lede">A ${esc(catLabel(m.category).toLowerCase().replace(/ and .*$/, ''))} business and a member of the Polk City Area Chamber of Commerce. Contact details are on the right.</p>
            <p style="font-size:.93rem;color:var(--navy-soft)">Are you this member? <a href="/members/listing/">Sign in and add a description</a>. It takes two minutes and it is the thing people read first.</p>`}
       ${tags}
       ${memberDeals(m)}
@@ -1562,12 +1572,24 @@ function aboutPage() {
   <p><a href="mailto:${SITE.email}">${SITE.email}</a><br>${esc(SITE.mail)}${SITE.phone ? `<br>${esc(SITE.phone)}` : ''}</p>
 </div></div>`;
 
+  /* FAQPage markup, so search engines and AI answer tools can quote the
+     answers directly. Plain text only: links and bold are stripped. */
+  const faqLd = FAQ.length ? `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ.map(f => ({
+      '@type': 'Question',
+      name: plainText(f.q),
+      acceptedAnswer: { '@type': 'Answer', text: plainText(f.a) }
+    }))
+  }).replace(/</g, '\\u003c')}</script>` : '';
+
   return page({
     title: 'About',
     description: 'Who the Polk City Area Chamber of Commerce is, what it does, and how to reach it.',
     canonical: '/about/',
     season: 'navy'
-  }, body);
+  }, body + faqLd);
 }
 
 
@@ -3825,6 +3847,49 @@ Disallow: /api/
 
 Sitemap: ${SITE.url}/sitemap.xml
 `);
+
+  /* llms.txt: a plain summary of the site for AI tools, built from the
+     same data as the pages so it never drifts. See llmstxt.org. */
+  const byCat = CATEGORIES
+    .map(cat => ({ cat, list: MEMBERS.filter(m => m.category === cat.id) }))
+    .filter(g => g.list.length);
+  const llms = [
+    `# ${SITE.name}`,
+    '',
+    `> ${plainText(SITE.tagline)} The chamber serves businesses in Polk City, Alleman, Elkhart, and Sheldahl, Iowa.`,
+    '',
+    `Contact: ${SITE.email}. Mail: ${SITE.mail}.`,
+    '',
+    '## Main pages',
+    '',
+    `- [Member directory](${SITE.url}/directory/): every member business, with a page for each`,
+    `- [Membership levels and benefits](${SITE.url}/membership/): what each level costs and includes`,
+    `- [Join the chamber](${SITE.url}/join/): membership application`,
+    `- [Events](${SITE.url}/events/): luncheons, ribbon cuttings, the golf tournament, and community events`,
+    `- [Business resources](${SITE.url}/resources/): grants, permits, hiring help, and local contacts`,
+    `- [Who to call](${SITE.url}/resources/who-to-call/): member referrals by need`,
+    `- [New to Polk City](${SITE.url}/new-to-polk-city/): a starting point for newcomers`,
+    `- [Jobs](${SITE.url}/jobs/): open positions at member businesses`,
+    `- [News](${SITE.url}/news/): chamber news and member spotlights`,
+    `- [About](${SITE.url}/about/): who the chamber is, the board, and FAQs`,
+    '',
+    '## Membership levels',
+    '',
+    ...TIER_LIST.map(l => `- ${l.name}: ${l.price} ${l.per}. ${plainText(l.who)}`),
+    '',
+    '## Member businesses',
+    '',
+    ...byCat.flatMap(g => [
+      `### ${catLabel(g.cat.id)}`,
+      '',
+      ...g.list.map(m => `- [${m.name}](${SITE.url}/directory/${m.slug}/)${m.summary ? `: ${plainText(m.summary)}` : ''}`),
+      ''
+    ]),
+    '## Frequently asked questions',
+    '',
+    ...FAQ.flatMap(f => [`### ${plainText(f.q)}`, '', plainText(f.a), ''])
+  ].join('\n');
+  await writeFile(path.join(OUT, 'llms.txt'), llms);
 
   /* Every inline script is parsed before the build is called a success.
 
