@@ -390,6 +390,26 @@
       "register": true,
       "season": "winter",
       "id": "coffee-and-connections-2027-03-25"
+    },
+    {
+      "title": "Member Lunch & Learn",
+      "date": "2027-04-13",
+      "start": "11:30",
+      "end": "13:00",
+      "where": "City Hall- Polk City",
+      "address": "200 S 4 ST, Polk City, IA 50226 ",
+      "venue": "city-of-polk-city",
+      "summary": "More info to come!",
+      "rsvp": {
+        "label": "Register"
+      },
+      "cost": "Free",
+      "audience": "public",
+      "register": true,
+      "guestFee": "10",
+      "tickets": true,
+      "season": "spring",
+      "id": "member-lunch-and-learn-2027-04-13"
     }
   ]
 }
