@@ -288,6 +288,20 @@
       "cost": "Free",
       "audience": "public",
       "season": "winter"
+    },
+    {
+      "title": "Member Lunch & Learn",
+      "date": "2027-01-13",
+      "start": "11:30",
+      "end": "13:00",
+      "where": "City Hall- Polk City",
+      "address": "200 S 4 ST, Polk City, IA 50226 ",
+      "venue": "city-of-polk-city",
+      "summary": "Info coming soon!",
+      "audience": "public",
+      "register": true,
+      "season": "spring",
+      "id": "member-lunch-and-learn-2027-01-13"
     }
   ]
 }
