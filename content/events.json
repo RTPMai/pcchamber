@@ -382,7 +382,6 @@
         "label": "Register"
       },
       "audience": "public",
-      "register": true,
       "season": "winter",
       "id": "coffee-and-connections-2027-03-25"
     },
