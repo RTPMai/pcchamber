@@ -411,11 +411,7 @@
       "summary": "Early networking before the day starts. Turn up, buy a coffee, talk to people.",
       "detail": "Join us for Coffee and Connections on Thursday, April 29th, from 7:45 AM to 9:00 AM at Rising Sun Cafe. This is a great opportunity to connect with fellow business owners, build professional relationships, and expand your network within the community. Please remember to bring plenty of business cards. We look forward to seeing you there.☕",
       "cost": "Free",
-      "rsvp": {
-        "label": "Register"
-      },
       "audience": "public",
-      "register": true,
       "season": "winter",
       "id": "coffee-and-connections-2027-04-29"
     }
