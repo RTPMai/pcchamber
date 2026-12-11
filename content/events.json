@@ -394,10 +394,6 @@
       "address": "200 S 4 ST, Polk City, IA 50226 ",
       "venue": "city-of-polk-city",
       "summary": "More info to come!",
-      "rsvp": {
-        "label": "Register"
-      },
-      "cost": "Free",
       "audience": "public",
       "register": true,
       "guestFee": "10",
