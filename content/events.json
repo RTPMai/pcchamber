@@ -428,6 +428,20 @@
       "audience": "public",
       "season": "winter",
       "id": "coffee-and-connections-2027-05-27"
+    },
+    {
+      "date": "2027-07-14",
+      "start": "08:30",
+      "end": "16:30",
+      "where": "Tournament Club of Iowa",
+      "address": "1000 Tradition Dr, Polk City, IA 50226",
+      "venue": "tournament-club-of-iowa",
+      "summary": "Join us for a day of friendly competition, networking and fun on the course while supporting the Polk City Area Chamber of Commerce and its efforts to strengthen our local business community. ⛳",
+      "detail": "More details to come! 🏌🏻🏌🏻‍♂️🏌🏻‍♀️",
+      "audience": "public",
+      "season": "sun",
+      "title": "Polk City Classic Golf Tournament",
+      "id": "polk-city-classic-golf-tournament-2027-07-14"
     }
   ]
 }
