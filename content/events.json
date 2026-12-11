@@ -301,7 +301,9 @@
       "audience": "public",
       "register": true,
       "season": "spring",
-      "id": "member-lunch-and-learn-2027-01-13"
+      "id": "member-lunch-and-learn-2027-01-13",
+      "guestFee": "10",
+      "tickets": true
     },
     {
       "title": "Coffee and Connections",
@@ -346,11 +348,7 @@
       "address": "855 W Bridge Rd, Polk City, IA 50226",
       "summary": "Info coming soon!",
       "cost": "Free",
-      "rsvp": {
-        "label": "Register"
-      },
       "audience": "public",
-      "register": true,
       "season": "winter",
       "id": "coffee-and-connections-2027-02-25"
     },
