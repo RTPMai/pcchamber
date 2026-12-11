@@ -1264,13 +1264,13 @@
       "category": "services",
       "tier": "basic",
       "city": "Ankeny",
-      "summary": "Ankeny personal concierge service helping seniors, busy professionals, and families with errands, household management, and everyday tasks.",
+      "summary": "Helping individuals, families, seniors and business owners simplify life by taking tasks off their plates, managing the details, and giving them back their time to focus on what matters most.",
       "contact": {
+        "person": "Crystal Harrison",
         "phone": "515-855-6121",
         "email": "service@thatconciergegirl.com",
         "web": "https://www.thatconciergegirl.com",
-        "address": "Ankeny, IA",
-        "person": "Crystal Harrison"
+        "address": "Ankeny, IA"
       },
       "logo": "/assets/members/that-concierge-girl.webp",
       "access": [
@@ -1284,7 +1284,7 @@
         "outsource",
         "women owned business"
       ],
-      "about": "An Ankeny personal concierge service run by Crystal Harrison. She helps seniors, busy professionals, and families with errands, household management, and everyday tasks, so clients can focus on what matters most to them."
+      "about": "From personal assistance and errand running to household support, appointment coordination, gift and event planning, recovery and respite assistance, and fully customized solutions—every service is tailored to your unique needs, routines, and preferences. Interested in simplifying your life? Let's connect and see how I can support you."
     },
     {
       "slug": "tournament-club-of-iowa",
