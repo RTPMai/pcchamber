@@ -335,6 +335,24 @@
       "tickets": true,
       "season": "spring",
       "id": "member-lunch-and-learn-2027-02-09"
+    },
+    {
+      "title": "Coffee and Connections",
+      "date": "2027-02-25",
+      "start": "07:45",
+      "end": "09:00",
+      "where": "Luana Savings Bank",
+      "venue": "luana-savings-bank",
+      "address": "855 W Bridge Rd, Polk City, IA 50226",
+      "summary": "Info coming soon!",
+      "cost": "Free",
+      "rsvp": {
+        "label": "Register"
+      },
+      "audience": "public",
+      "register": true,
+      "season": "winter",
+      "id": "coffee-and-connections-2027-02-25"
     }
   ]
 }
