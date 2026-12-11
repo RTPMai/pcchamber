@@ -7,6 +7,15 @@
       "detail": "Include a link to your chamber member profile to redeem.",
       "for": "members",
       "added": "2026-09-18"
+    },
+    {
+      "id": "4c5d88d6",
+      "member": "that-concierge-girl",
+      "title": "One complimentary hour of concierge service with your first booking in 2027!",
+      "detail": "Email service@thatconciergegirl.com to schedule your complimentary 30-minute consultation. Simply mention you are a Polk City Area Chamber of Commerce member to receive one-hour complimentary service with your first booking in 2027!",
+      "for": "members",
+      "expires": "2027-04-01",
+      "added": "2026-12-11"
     }
   ]
 }
