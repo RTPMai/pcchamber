@@ -425,6 +425,25 @@
       "season": "sun",
       "title": "Polk City Classic Golf Tournament",
       "id": "polk-city-classic-golf-tournament-2027-07-14"
+    },
+    {
+      "title": "Member Lunch & Learn",
+      "start": "11:30",
+      "end": "13:00",
+      "where": "Tournament Club of Iowa",
+      "address": "1000 Tradition Dr, Polk City, IA 50226",
+      "venue": "tournament-club-of-iowa",
+      "summary": "More info to come.",
+      "rsvp": {
+        "label": "Register",
+        "href": "https://tcofiowa.com/product/2026-chamber-of-commerce-meetings/"
+      },
+      "audience": "public",
+      "tickets": true,
+      "guestFee": "10",
+      "season": "spring",
+      "date": "2027-10-12",
+      "id": "member-lunch-and-learn-2027-10-12"
     }
   ]
 }
