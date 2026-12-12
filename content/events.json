@@ -75,27 +75,6 @@
       "season": "winter"
     },
     {
-      "id": "luncheon-2026-10-14",
-      "date": "2026-10-14",
-      "start": "11:30",
-      "end": "13:00",
-      "title": "Member Lunch and Learn: Erin Huiatt, Des Moines Parent",
-      "where": "Tournament Club of Iowa",
-      "address": "1000 Tradition Dr, Polk City, IA 50226",
-      "venue": "tournament-club-of-iowa",
-      "summary": "Erin Huiatt, owner of Des Moines Parent, on how community, connection, and collaboration helped grow her business.",
-      "cost": "$20",
-      "rsvp": {
-        "label": "Register",
-        "href": "https://tcofiowa.com/product/2026-chamber-of-commerce-meetings/"
-      },
-      "audience": "public",
-      "season": "sun",
-      "tickets": true,
-      "guestFee": "10",
-      "detail": "Plus simple ideas you can put into action in your own business. Register through the club ahead of the date and pick your meal."
-    },
-    {
       "id": "trunk-or-treat-2026-10-25",
       "date": "2026-10-25",
       "start": "16:00",
@@ -260,7 +239,8 @@
       "cost": "Free",
       "audience": "public",
       "season": "winter",
-      "detail": "Join us for Coffee and Connections on Thursday, December 17th, from 7:45 AM to 9:00 AM at Rising Sun Cafe.\n\nThis is a great opportunity to connect with fellow business owners, build professional relationships, and expand your network within the community. Please remember to bring plenty of business cards.\n\nTo celebrate the season, wear your best Christmas sweater for a chance to win a prize!🎄\n\nWe look forward to seeing you there."
+      "detail": "Join us for Coffee and Connections on Thursday, December 17th, from 7:45 AM to 9:00 AM at Rising Sun Cafe.\n\nThis is a great opportunity to connect with fellow business owners, build professional relationships, and expand your network within the community. Please remember to bring plenty of business cards.\n\nTo celebrate the season, wear your best Christmas sweater for a chance to win a prize!🎄\n\nWe look forward to seeing you there.",
+      "register": true
     },
     {
       "id": "np-coffee-2027-01-15",
@@ -303,7 +283,8 @@
       "season": "spring",
       "id": "member-lunch-and-learn-2027-01-13",
       "guestFee": "10",
-      "tickets": true
+      "tickets": true,
+      "cost": "$10"
     },
     {
       "title": "Coffee and Connections",
@@ -317,7 +298,8 @@
       "season": "winter",
       "detail": "Join us for Coffee and Connections on Thursday, January 28th, from 7:45 AM to 9:00 AM at Rising Sun Cafe. This is a great opportunity to connect with fellow business owners, build professional relationships, and expand your network within the community. ☕",
       "summary": "Early networking before the day starts. Turn up, buy a coffee, talk to people.",
-      "id": "coffee-and-connections-2027-01-28"
+      "id": "coffee-and-connections-2027-01-28",
+      "register": true
     },
     {
       "title": "Member Lunch & Learn",
@@ -350,7 +332,8 @@
       "cost": "Free",
       "audience": "public",
       "season": "winter",
-      "id": "coffee-and-connections-2027-02-25"
+      "id": "coffee-and-connections-2027-02-25",
+      "register": true
     },
     {
       "title": "Off The Clock",
@@ -366,7 +349,9 @@
       "guestFee": "10",
       "tickets": true,
       "season": "autumn",
-      "id": "off-the-clock-2027-03-11"
+      "id": "off-the-clock-2027-03-11",
+      "cost": "10",
+      "audience": "public"
     },
     {
       "title": "Coffee and Connections",
@@ -378,12 +363,10 @@
       "summary": "Early networking before the day starts. Turn up, buy a coffee, talk to people.",
       "detail": "Join us for Coffee and Connections on Thursday, March 25th, from 7:45 AM to 9:00 AM at Rising Sun Cafe. This is a great opportunity to connect with fellow business owners, build professional relationships, and expand your network within the community.  We look forward to seeing you there.☕",
       "cost": "Free",
-      "rsvp": {
-        "label": "Register"
-      },
       "audience": "public",
       "season": "winter",
-      "id": "coffee-and-connections-2027-03-25"
+      "id": "coffee-and-connections-2027-03-25",
+      "register": true
     },
     {
       "title": "Member Lunch & Learn",
@@ -399,7 +382,8 @@
       "guestFee": "10",
       "tickets": true,
       "season": "spring",
-      "id": "member-lunch-and-learn-2027-04-13"
+      "id": "member-lunch-and-learn-2027-04-13",
+      "cost": "10"
     },
     {
       "title": "Coffee and Connections",
@@ -413,7 +397,8 @@
       "cost": "Free",
       "audience": "public",
       "season": "winter",
-      "id": "coffee-and-connections-2027-04-29"
+      "id": "coffee-and-connections-2027-04-29",
+      "register": true
     },
     {
       "title": "Coffee and Connections",
@@ -427,7 +412,8 @@
       "detail": "Join us for Coffee and Connections on Thursday, May 27th, from 7:45 AM to 9:00 AM at Rising Sun Cafe. This is a great opportunity to connect with fellow business owners, build professional relationships, and expand your network within the community. Please remember to bring plenty of business cards.  We look forward to seeing you there.☕",
       "audience": "public",
       "season": "winter",
-      "id": "coffee-and-connections-2027-05-27"
+      "id": "coffee-and-connections-2027-05-27",
+      "register": true
     },
     {
       "date": "2027-07-14",
