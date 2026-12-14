@@ -1007,13 +1007,14 @@ async function screenEvents() {
         e.entries ? `${e.entries} on the list` : null,
         e.register ? 'registration on' : null,
         e.tickets ? 'luncheon tickets' : null,
-        e.guestFee ? `$${e.guestFee} guest fee` : null
+        e.guestFee ? `$${e.guestFee} guest fee` : null,
+        e.price || e.memberPrice ? `members $${e.memberPrice || 0}, others $${e.price || 0}` : null
       ].filter(Boolean).join(' \u00b7 '))));
 
   render(el('div', {},
     el('button', { class: 'back', onclick: goHome }, 'All sections'),
     el('h1', {}, 'Event check-in'),
-    el('p', { class: 'note' }, 'Open an event on the day to check people in. To take registrations on the website, tick "Take registrations on this site" on the event under Events.'),
+    el('p', { class: 'note' }, 'Open an event to see who signed up, check people in, and download the list. To take sign-ups on the website, give the event button text with no link, or tick "Take registrations on this site". Set prices on the event to charge through Stripe.'),
     el('h2', { class: 'bgroup-title' }, 'Coming up'),
     up.length ? el('ul', { class: 'list' }, up.map(row)) : el('p', { class: 'help' }, 'Nothing on the calendar.'),
     past.length > 0 && el('h2', { class: 'bgroup-title', style: 'margin-top:30px' }, 'Recent'),
@@ -1052,6 +1053,12 @@ async function screenEvent(id, flash) {
   ticket.addEventListener('change', sync);
   who.addEventListener('input', sync);
 
+  /* Paid at the door, for events with a price. */
+  const priced = ev.price || ev.memberPrice;
+  const doorPaid = el('input', { type: 'text', inputmode: 'decimal', placeholder: 'Paid at the door, $', 'aria-label': 'Paid at the door, dollars', style: 'max-width:180px' });
+  const doorHow = el('select', { 'aria-label': 'Paid by' }, el('option', { value: 'cash' }, 'Cash'), el('option', { value: 'check' }, 'Check'));
+  const doorRow = priced && el('div', { class: 'row' }, doorPaid, doorHow);
+
   const addBtn = el('button', { class: 'btn primary small' }, 'Add and check in');
   addBtn.addEventListener('click', () => {
     const m = findMember();
@@ -1059,7 +1066,8 @@ async function screenEvent(id, flash) {
       action: 'add',
       member: m ? m.slug : null,
       name: m ? (guestOf.value.trim() || m.name) : who.value,
-      ticket: Boolean(m && ticket.checked)
+      ticket: Boolean(m && ticket.checked),
+      ...(priced && Number(doorPaid.value) > 0 ? { paid: Number(doorPaid.value), method: doorHow.value } : {})
     }, 'Added and checked in.');
   });
 
@@ -1072,7 +1080,8 @@ async function screenEvent(id, flash) {
         el('span', {}, [
           p.business, p.email,
           p.ticket && p.memberName ? `on ${p.memberName}\u2019s ticket` + (p.ticketUse ? ' (logged)' : '') : null,
-          p.paid ? `paid $${p.paid} guest fee` : null,
+          p.paid ? `paid $${p.paid} ${p.via === 'online' ? 'online' : p.via === 'cash' || p.via === 'check' ? 'by ' + p.via : 'guest fee'}` : null,
+          p.refunded ? (p.refunded === 'full' ? 'REFUNDED' : `refunded ${p.refunded}`) : null,
           p.via === 'member' ? 'member, sent to the venue\u2019s registration' : null,
           p.walkin ? 'added at the door' : null,
           p.checkedIn ? 'checked in ' + new Date(p.checkedIn).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : null
@@ -1091,8 +1100,10 @@ async function screenEvent(id, flash) {
   });
 
   const exportCsv = () => download(`${ev.id}-attendees.csv`, csv([
-    ['Name', 'Business', 'Email', 'Guests', 'Member', 'Guest fee paid', 'On a ticket of', 'Registered', 'Checked in'],
-    ...people.map(p => [p.name, p.business, p.email, p.guests || 0, p.member ? 'yes' : '', p.paid || '', p.ticket ? p.memberName : '', p.at.slice(0, 16).replace('T', ' '), p.checkedIn ? 'yes' : ''])
+    ['Name', 'Business', 'Email', 'Guests', 'Member', 'Paid', 'Paid how', 'Refunded', 'On a ticket of', 'Registered', 'Checked in'],
+    ...people.map(p => [p.name, p.business, p.email, p.guests || 0, p.member ? 'yes' : '', p.paid || '',
+      p.paid ? (p.via === 'online' ? 'online' : p.via === 'cash' || p.via === 'check' ? p.via : 'guest fee') : '',
+      p.refunded || '', p.ticket ? p.memberName : '', p.at.slice(0, 16).replace('T', ' '), p.checkedIn ? 'yes' : ''])
   ]));
 
   render(el('div', {},
@@ -1103,7 +1114,7 @@ async function screenEvent(id, flash) {
     status,
     el('div', { class: 'panel logform' },
       el('h2', {}, 'Add at the door'),
-      list, who, ticketRow, guestOf,
+      list, who, ticketRow, guestOf, doorRow,
       el('div', { class: 'row' }, addBtn)),
     people.length > 8 && search,
     people.length

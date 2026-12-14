@@ -281,9 +281,11 @@
       "audience": "public",
       "season": "spring",
       "id": "member-lunch-and-learn-2027-01-13",
-      "guestFee": "10",
       "tickets": true,
-      "cost": "$10"
+      "cost": "$10",
+      "register": true,
+      "memberPrice": "10",
+      "price": "10"
     },
     {
       "title": "Coffee and Connections",
@@ -344,12 +346,14 @@
       "venue": "luana-savings-bank",
       "summary": "Business. People. Possibilities. A fresh take on business networking. Meet new people, build relationships, exchange ideas, and discover opportunities beyond the workday. ",
       "detail": "More info to come! We will have a guest speaker!",
-      "guestFee": "10",
       "tickets": true,
       "season": "autumn",
       "id": "off-the-clock-2027-03-11",
-      "cost": "10",
-      "audience": "public"
+      "cost": "$10",
+      "audience": "public",
+      "register": true,
+      "memberPrice": "10",
+      "price": "10"
     },
     {
       "title": "Coffee and Connections",
@@ -376,11 +380,13 @@
       "venue": "city-of-polk-city",
       "summary": "More info to come!",
       "audience": "public",
-      "guestFee": "10",
       "tickets": true,
       "season": "spring",
       "id": "member-lunch-and-learn-2027-04-13",
-      "cost": "10"
+      "cost": "$10",
+      "register": true,
+      "memberPrice": "10",
+      "price": "10"
     },
     {
       "title": "Coffee and Connections",

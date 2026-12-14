@@ -47,10 +47,11 @@ export const stripeMissing = () => (process.env.STRIPE_SECRET_KEY || '').trim() 
 export const calendar = () =>
   JSON.parse(readFileSync(new URL('../../content/events.json', import.meta.url), 'utf8')).calendar || [];
 
-/* An event is gated when it has both a fee and somewhere to register. */
-export const isGated = e => Boolean(e && e.rsvp && e.rsvp.href && Number(e.guestFee) > 0);
+/* An event is gated when it has both a fee and somewhere to register.
+   The rule itself lives in data/registration.js. */
+export { isGated } from '../../data/registration.js';
 
-async function stripe(path, form) {
+export async function stripe(path, form) {
   const res = await fetch('https://api.stripe.com/v1' + path, {
     method: form ? 'POST' : 'GET',
     headers: {
@@ -93,6 +94,7 @@ export const getSession = id => stripe('/checkout/sessions/' + encodeURIComponen
    webhook both call it, and whichever is second does nothing. */
 export async function recordPaid(session) {
   if (session.payment_status !== 'paid') return null;
+  if (session.metadata?.kind === 'reg') return null;
   const e = calendar().find(x => x.id === session.metadata?.event);
   if (!e) return null;
 

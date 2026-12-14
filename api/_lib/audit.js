@@ -28,6 +28,7 @@
    finding, a list of findings, or nothing.
    ========================================================================== */
 
+import { signsUpHere } from '../../data/registration.js';
 import { readFileSync } from 'node:fs';
 import { kv, storeReady } from './store.js';
 import { SITE } from '../../data/site.js';
@@ -63,7 +64,7 @@ const CHECKS = [
 
   /* Events coming up that people cannot sign up for yet. */
   ({ events, today }) => events
-    .filter(e => e.date >= today && e.date <= days(21) && !(e.rsvp && e.rsvp.href) && !e.register)
+    .filter(e => e.date >= today && e.date <= days(21) && !(e.rsvp && e.rsvp.href) && !signsUpHere(e))
     .filter(e => /luncheon|trunk|mixer|golf|gala|dinner|tournament/i.test(e.title))
     .map(e => ({ level: 'medium', where: 'Events', text: `${e.title} on ${e.date} has no way to register.` })),
 

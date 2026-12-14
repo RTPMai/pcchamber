@@ -29,7 +29,11 @@
      rsvp      { label, href } or leave out
      audience  'members' | 'public'
      season    sun | autumn | spring | winter
-     register  true to take registrations on this site (see api/events.js)
+     register  true to take registrations on this site (see api/events.js).
+               A button with text and no link does the same.
+     price     dollars non-members pay to register here. See
+               data/registration.js
+     memberPrice  dollars signed-in members pay. Empty = free
      capacity  optional number of people, guests included
      tickets   true if members can use luncheon tickets for it
      guestFee  dollars non-members pay before getting the rsvp link.

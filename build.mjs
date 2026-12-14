@@ -18,6 +18,7 @@ import path from 'node:path';
 import { SITE } from './data/site.js';
 import { CATEGORIES, TIERS, MEMBERS, ALL_MEMBERS } from './data/members.js';
 import { RECURRING, CALENDAR } from './data/events.js';
+import { isGated, signsUpHere, buttonLabel, priceLine, guestPrice, memberPrice, CART_MAX } from './data/registration.js';
 import { eventIcs, feedIcs, googleUrl, outlookUrl } from './tools/calendar-files.mjs';
 import { MEMBERSHIP, TIER_LIST } from './data/membership.js';
 import { t, paragraphs, TEXT, FAQ_ALL, SETTINGS } from './data/text.js';
@@ -225,6 +226,59 @@ function paidPage() {
 })();
 </script>`;
   return page({ title: 'Guest fee paid', description: 'Guest fee confirmation.', canonical: '/events/paid/', season: 'sun', noindex: true }, body);
+}
+
+/* Where Stripe sends somebody after paying for event registrations.
+   Asks the server, which asks Stripe, then lists what they are on. */
+function registeredPage() {
+  const body = `
+<div class="pagehead" data-season="sun">
+  <div class="wrap">
+    <h1 id="paidhead">Checking your payment</h1>
+    <p id="paidsub">One moment.</p>
+  </div>
+</div>
+<div class="wrap band"><div class="col">
+  <div id="paidok" hidden>
+    <p class="lede">You are on the list. See you there.</p>
+    <ul id="paidlist" class="reg-list"></ul>
+    <p style="margin-top:22px;color:var(--navy-soft)" id="paidmail"></p>
+  </div>
+  <p class="lede" id="paidbad" hidden></p>
+  <p style="margin-top:26px"><a href="/events/">Back to events</a></p>
+</div></div>
+<script>
+(function(){
+  var s=(location.search.match(/[?&]s=([A-Za-z0-9_]+)/)||[])[1];
+  var head=document.getElementById('paidhead'), sub=document.getElementById('paidsub');
+  var tries=0;
+  function bad(text){ head.textContent='Something is not right'; sub.textContent=''; var p=document.getElementById('paidbad'); p.textContent=text; p.hidden=false; }
+  if(!s){ bad('This page needs the link Stripe sends you back with. If you paid, check your email for the confirmation.'); return; }
+  function check(){
+    fetch('/api/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'regconfirm',session:s})})
+      .then(function(r){ return r.json().then(function(b){ return {code:r.status, b:b}; }); })
+      .then(function(x){
+        if(x.code===202 && tries<6){ tries++; sub.textContent=x.b.message; setTimeout(check, 2500); return; }
+        if(x.code!==200){ bad((x.b && x.b.message) || 'We could not confirm the payment. If you were charged, email the chamber and we will sort it out.'); return; }
+        try{ localStorage.setItem('pcc-cart','[]'); }catch(e){}
+        head.textContent='Paid. You are registered.';
+        sub.textContent='';
+        var ul=document.getElementById('paidlist');
+        x.b.events.forEach(function(e){
+          var li=document.createElement('li'), a=document.createElement('a');
+          a.href='/events/#'+e.id; a.textContent=e.title; li.appendChild(a);
+          li.appendChild(document.createTextNode(', '+e.when+(e.where?', '+e.where:'')));
+          ul.appendChild(li);
+        });
+        document.getElementById('paidmail').textContent = x.b.email ? 'A confirmation is on its way to ' + x.b.email + '. Stripe sends the receipt separately.' : '';
+        document.getElementById('paidok').hidden=false;
+      })
+      .catch(function(){ bad('We could not reach the server. If you were charged, check your email or contact the chamber.'); });
+  }
+  check();
+})();
+</script>`;
+  return page({ title: 'Registered', description: 'Event registration confirmation.', canonical: '/events/registered/', season: 'sun', noindex: true }, body);
 }
 
 function newsletterPage() {
@@ -580,7 +634,7 @@ function homePage() {
     href: '/events/' + (e.id ? '#' + e.id : ''),
     when: 'Next up: ' + longDate(e.date),
     what: e.title + ' at ' + e.where + (e.time ? ', ' + e.time : ''),
-    go: e.rsvp ? { href: publicHref(e), label: e.rsvp.label } : null
+    go: goFor(e)
   });
   const strip = n ? `<div class="next" id="next-up" data-season="${n.season}">
   <div class="wrap">
@@ -588,7 +642,7 @@ function homePage() {
       <span class="when">Next up: ${esc(longDate(n.date))}</span>
       <span class="what">${esc(n.title)} at ${esc(n.where)}${n.time ? `, ${esc(n.time)}` : ''}</span>
     </a>
-    ${n.rsvp ? `<a class="go" href="${esc(publicHref(n))}">${esc(n.rsvp.label)}</a>` : ''}
+    ${goFor(n) ? `<a class="go" href="${esc(goFor(n).href)}">${esc(goFor(n).label)}</a>` : ''}
   </div>
 </div>${nextUpScript(nextLine)}` : '';
 
@@ -934,9 +988,12 @@ function offsite(href) {
 /* Events where members go straight to the venue's registration and
    everyone else pays a guest fee first. The venue's link is never written
    into these pages; see api/_lib/guestfee.js. */
-const gated = e => Boolean(e && e.rsvp && e.rsvp.href && Number(e.guestFee) > 0);
+const gated = isGated;
 const nextGated = () => CALENDAR.filter(e => gated(e) && e.date >= todayISO()).sort((a, b) => a.date.localeCompare(b.date))[0];
-const publicHref = e => gated(e) ? `/events/#${e.id}` : e.rsvp.href;
+const publicHref = e => (gated(e) || signsUpHere(e) || !(e.rsvp && e.rsvp.href)) ? `/events/#${e.id || ''}` : e.rsvp.href;
+/* The button an event shows elsewhere on the site (home page strip). */
+const goFor = e => signsUpHere(e) ? { href: publicHref(e), label: buttonLabel(e) }
+  : (e.rsvp && e.rsvp.href) ? { href: publicHref(e), label: e.rsvp.label || 'Register' } : null;
 
 /* What a gated event costs, said once. The luncheon used to show the lunch
    price, a guest fee button and the lunch price again, which read like two
@@ -956,7 +1013,9 @@ function prices(e) {
 }
 
 function rsvpBlock(e) {
-  if (!e.rsvp) return '';
+  /* No link means no link button. Text with no link used to draw a
+     button to nowhere; it now means "sign up here", drawn by reg below. */
+  if (!e.rsvp || !String(e.rsvp.href || '').trim()) return '';
 
   /* A recurring item (the luncheon's standing entry) points at the next
      dated one, which is where the member or guest choice happens. */
@@ -1002,8 +1061,12 @@ function eventsPage() {
     location: { '@type': 'Place', name: e.where, address: { '@type': 'PostalAddress', addressLocality: 'Polk City', addressRegion: 'IA', addressCountry: 'US' } },
     description: e.summary,
     organizer: { '@type': 'Organization', name: SITE.name, url: SITE.url },
-    ...(e.rsvp ? { url: gated(e) ? `${SITE.url}/events/#${e.id}` : e.rsvp.href } : {})
+    ...(goFor(e) ? { url: goFor(e).href.startsWith('/') ? SITE.url + goFor(e).href : goFor(e).href } : {})
   }));
+
+  /* "Add to my events" only shows when there is more than one event to
+     add. */
+  const cartable = upcoming.filter(signsUpHere).length;
 
   const one = e => {
     const venue = e.venue && MEMBERS.some(m => m.slug === e.venue)
@@ -1022,9 +1085,12 @@ function eventsPage() {
     const when = timeRange(e);
     /* Registering on this site. The form is drawn by the script at the
        bottom of the page when the button is pressed. */
-    const reg = e.register && e.id
-      ? `<div class="reg" data-event="${esc(e.id)}"${e.tickets ? ' data-tickets="1"' : ''}>
-    <button type="button" class="btn sun reg-open">Save my spot</button>
+    const reg = signsUpHere(e)
+      ? `<div class="reg" data-event="${esc(e.id)}" data-title="${esc(e.title)}" data-date="${esc(e.date)}" data-price="${guestPrice(e)}" data-mprice="${memberPrice(e)}"${e.tickets ? ' data-tickets="1"' : ''}>
+    <div class="btnrow">
+      <button type="button" class="btn sun reg-open">${esc(buttonLabel(e))}</button>
+      ${cartable > 1 ? `<button type="button" class="btn reg-add" aria-pressed="false">Add to my events</button>` : ''}
+    </div>
   </div>` : '';
 
     return `<article class="event" id="${esc(e.id || '')}" data-season="${e.season || 'sun'}">
@@ -1034,7 +1100,8 @@ function eventsPage() {
   ${e.address ? `<p class="where">${esc(e.address)}</p>` : ''}
   <p>${esc(e.summary)}</p>
   ${e.detail ? `<p>${esc(e.detail)}</p>` : ''}
-  ${e.cost && !Number(e.guestFee) ? `<p class="cost">${esc(e.cost)}</p>` : ''}
+  ${e.cost && !Number(e.guestFee) && !(signsUpHere(e) && priceLine(e)) ? `<p class="cost">${esc(e.cost)}</p>` : ''}
+  ${signsUpHere(e) && priceLine(e) ? `<p class="cost">${esc(priceLine(e))}</p>` : ''}
   ${e.cost && !e.id && Number(e.guestFee) ? `<p class="cost">Members ${esc(money(prices(e).lunch || 0))}, guests ${esc(money((prices(e).lunch || 0) + prices(e).fee))}. Lunch is paid to the club, the guest fee to the chamber.</p>` : ''}
   ${rsvpBlock(e)}
   ${reg}
@@ -1047,7 +1114,7 @@ function eventsPage() {
   const calData = upcoming.filter(e => e.date).map(e => ({
     date: e.date, title: e.title, where: e.where,
     season: e.season || 'sun',
-    href: e.rsvp ? publicHref(e) : '/events/'
+    href: goFor(e) ? goFor(e).href : '/events/'
   }));
 
   const body = `
@@ -1187,11 +1254,10 @@ ${eventLd.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</scr
 </script>
 <script>
 (function(){
-  /* Registering on this site. One small form, drawn under whichever
-     event's button was pressed. A signed-in member gets their business
-     filled in, and on luncheons can put the person on one of their
-     tickets. */
-  var who=null;
+  /* Registering on this site, for one event or a cart of several.
+     Prices on the page are a preview: the server works out the real
+     ones from sign-in, and anything over $0 goes to Stripe. */
+  var MAX=${CART_MAX}, KEY='pcc-cart', who=null;
   function whoami(){
     if(who) return Promise.resolve(who);
     return fetch('/api/member',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'whoami'})})
@@ -1207,54 +1273,137 @@ ${eventLd.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</scr
   function field(label, input){
     var w=make('label',{'class':'reg-field'}); w.appendChild(make('span',null,label)); w.appendChild(input); return w;
   }
+  function box(id){ return document.querySelector('.reg[data-event="'+id+'"]'); }
+  function money(n){ return '$'+(Number.isInteger(n)?n:n.toFixed(2)); }
+  function priceOf(id, member){ var b=box(id); return b ? Number(b.getAttribute(member?'data-mprice':'data-price'))||0 : 0; }
+
+  /* The cart lives in this browser only, and drops anything that is no
+     longer on the page (past, or taken off the calendar). */
+  function cart(){
+    var c=[]; try{ c=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){}
+    return c.filter(function(id){ return box(id); }).slice(0,MAX);
+  }
+  function save(c){ try{ localStorage.setItem(KEY, JSON.stringify(c)); }catch(e){} draw(); }
+
+  var bar=make('div',{'class':'cart-bar',role:'region','aria-label':'Your events',hidden:''});
+  var barText=make('span',{'class':'cart-text'});
+  var barGo=make('button',{type:'button','class':'btn sun'},'Register');
+  var barClear=make('button',{type:'button','class':'cart-clear'},'Clear');
+  var barForm=make('div',{'class':'cart-form'});
+  var barRow=make('div',{'class':'cart-row'}); barRow.appendChild(barText); barRow.appendChild(barClear); barRow.appendChild(barGo);
+  bar.appendChild(barForm); bar.appendChild(barRow);
+  document.body.appendChild(bar);
+
+  function draw(){
+    var c=cart();
+    document.querySelectorAll('.reg-add').forEach(function(b){
+      var on=c.indexOf(b.closest('.reg').getAttribute('data-event'))>-1;
+      b.setAttribute('aria-pressed', on?'true':'false');
+      b.textContent = on ? 'Added' : 'Add to my events';
+    });
+    bar.hidden = !c.length;
+    document.body.classList.toggle('has-cart', c.length>0);
+    barText.textContent = c.length + (c.length===1?' event':' events') + ' picked';
+    barGo.textContent = 'Register for ' + (c.length===1?'it':'all '+c.length);
+  }
 
   document.addEventListener('click', function(e){
-    var btn=e.target.closest && e.target.closest('.reg-open');
-    if(!btn) return;
-    var box=btn.parentNode, id=box.getAttribute('data-event'), tickets=box.hasAttribute('data-tickets');
-    btn.style.display='none';
+    var add=e.target.closest && e.target.closest('.reg-add');
+    if(!add) return;
+    var id=add.closest('.reg').getAttribute('data-event'), c=cart(), i=c.indexOf(id);
+    if(i>-1) c.splice(i,1);
+    else if(c.length>=MAX){ alertBar('Up to '+MAX+' events at a time.'); return; }
+    else c.push(id);
+    save(c);
+  });
+  barClear.addEventListener('click', function(){ barForm.replaceChildren(); barGo.hidden=false; save([]); });
+  barGo.addEventListener('click', function(){
+    if(barForm.querySelector('form')) return;
+    barGo.hidden=true;
+    form(barForm, cart(), true);
+  });
+  function alertBar(t){ barText.textContent=t; setTimeout(draw, 2500); }
 
-    var form=make('form',{'class':'reg-form'});
+  /* The form. ids = one event or the whole cart. */
+  function form(holder, ids, fromCart){
+    var f=make('form',{'class':'reg-form'});
     var name=make('input',{type:'text',required:'',maxlength:'80',autocomplete:'name'});
     var email=make('input',{type:'email',required:'',maxlength:'120',autocomplete:'email'});
     var biz=make('input',{type:'text',maxlength:'120',autocomplete:'organization'});
     var guests=make('select');
-    for(var i=0;i<=5;i++){ var o=make('option',{value:String(i)}, i===0?'Just me':'Me plus '+i); guests.appendChild(o); }
-    form.appendChild(field('Your name', name));
-    form.appendChild(field('Email', email));
-    form.appendChild(field('Business (optional)', biz));
-    form.appendChild(field('How many', guests));
+    for(var i=0;i<=5;i++){ guests.appendChild(make('option',{value:String(i)}, i===0?'Just me':'Me plus '+i)); }
+    f.appendChild(field('Your name', name));
+    f.appendChild(field('Email', email));
+    f.appendChild(field('Business (optional)', biz));
+    f.appendChild(field(ids.length>1?'How many, at each':'How many', guests));
 
+    var tickets = ids.length===1 && box(ids[0]).hasAttribute('data-tickets');
     var ticketWrap=make('label',{'class':'reg-ticket',hidden:''});
     var ticket=make('input',{type:'checkbox'});
     ticketWrap.appendChild(ticket);
     ticketWrap.appendChild(make('span',null,' Use one of our luncheon tickets for this person'));
-    form.appendChild(ticketWrap);
+    f.appendChild(ticketWrap);
 
+    if(ids.length>1){
+      var ul=make('ul',{'class':'reg-list'});
+      ids.forEach(function(id){ var b=box(id); ul.appendChild(make('li',null,b.getAttribute('data-title')+', '+b.getAttribute('data-date'))); });
+      f.insertBefore(ul, f.firstChild);
+    }
+
+    var total=make('p',{'class':'reg-total'});
     var go=make('button',{type:'submit','class':'btn sun'},'Save my spot');
     var msg=make('p',{'class':'reg-msg',role:'status'});
-    form.appendChild(go); form.appendChild(msg);
-    box.appendChild(form);
+    f.appendChild(total); f.appendChild(go); f.appendChild(msg);
+    holder.appendChild(f);
     name.focus();
 
+    var member=false;
+    function sum(){
+      var n=1+(Number(guests.value)||0), t=0;
+      ids.forEach(function(id){ t+=priceOf(id, member)*n; });
+      total.textContent = t>0 ? 'Total '+money(t)+(member?' at the member rate':'')+'. Paid securely through Stripe.' : (member && ids.some(function(id){ return priceOf(id,false)>0; }) ? 'Free for members.' : '');
+      go.textContent = t>0 ? 'Continue to payment' : (ids.length>1 ? 'Register for all '+ids.length : (box(ids[0]).querySelector('.reg-open')||{}).textContent || 'Save my spot');
+    }
+    guests.addEventListener('change', sum);
+    sum();
     whoami().then(function(d){
       if(d.signedIn){
-        biz.value=d.name;
+        member=true; biz.value=d.name;
         if(tickets) ticketWrap.hidden=false;
+        sum();
+      } else if(ids.some(function(id){ return priceOf(id,true)<priceOf(id,false); })){
+        var a=make('a',{href:'/members/?next='+encodeURIComponent('/events/'+(fromCart?'':'#'+ids[0]))},'Sign in');
+        var p=make('p',{'class':'reg-member'}); p.appendChild(document.createTextNode('Chamber member? ')); p.appendChild(a); p.appendChild(document.createTextNode(' for the member rate.'));
+        f.insertBefore(p, total);
       }
     });
 
-    form.addEventListener('submit', function(ev){
+    f.addEventListener('submit', function(ev){
       ev.preventDefault();
       go.disabled=true; msg.textContent='Registering';
       fetch('/api/events',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({action:'register', event:id, name:name.value, email:email.value,
+        body:JSON.stringify({action:'register', events:ids, name:name.value, email:email.value,
           business:biz.value, guests:guests.value, ticket:ticket.checked})})
         .then(function(r){ return r.json().then(function(b){ if(!r.ok) throw new Error(b.message||'That did not work.'); return b; }); })
-        .then(function(b){ form.replaceChildren(make('p',{'class':'reg-done'}, b.message)); })
+        .then(function(b){
+          if(b.url){ msg.textContent='Opening secure payment'; location.href=b.url; return; }
+          f.replaceChildren(make('p',{'class':'reg-done'}, b.message));
+          if(fromCart){ try{ localStorage.setItem(KEY,'[]'); }catch(e){} document.querySelectorAll('.reg-add').forEach(function(x){ x.setAttribute('aria-pressed','false'); x.textContent='Add to my events'; }); barRow.hidden=true; }
+        })
         .catch(function(err){ go.disabled=false; msg.textContent=err.message; });
     });
+  }
+
+  document.addEventListener('click', function(e){
+    var btn=e.target.closest && e.target.closest('.reg-open');
+    if(!btn) return;
+    var b=btn.closest('.reg');
+    if(b.querySelector('form')) return;
+    btn.closest('.btnrow').hidden=true;
+    form(b, [b.getAttribute('data-event')], false);
   });
+
+  draw();
 })();
 </script>
 <script>
@@ -3783,6 +3932,7 @@ async function main() {
   await put('deals', dealsPage());
   await put('newsletter', newsletterPage());
   await put(path.join('events', 'paid'), paidPage());
+  await put(path.join('events', 'registered'), registeredPage());
   await put('new-to-polk-city', newcomersPage());
   await put('get-involved', involvedPage());
   await put('privacy', privacyPage());

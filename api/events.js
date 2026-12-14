@@ -6,7 +6,10 @@
 
    WHICH EVENTS
 
-   Only events with "Take registrations on this site" ticked in the admin.
+   Events that sign up here (data/registration.js decides): "Take
+   registrations on this site" ticked, or a button with text and no link.
+   Free events register straight away; priced ones go through Stripe
+   first (api/_lib/regpay.js). Several can go in one cart.
    Events that register somewhere else (the luncheon through the club) keep
    their own button and are not affected. Any event can still be checked
    in at the door, registered or not, so the luncheon gets a sign-in list
@@ -36,6 +39,8 @@ import { logUse, unlogUse } from './_lib/benefitlog.js';
 import { ghMissing } from './_lib/github.js';
 import { SITE } from '../data/site.js';
 import { isGated, stripeMissing, createCheckout, getSession, recordPaid } from './_lib/guestfee.js';
+import { createRegCheckout, recordRegPaid, confirmation } from './_lib/regpay.js';
+import { signsUpHere, priceFor, guestPrice, memberPrice, CART_MAX } from '../data/registration.js';
 
 const events = () =>
   JSON.parse(readFileSync(new URL('../content/events.json', import.meta.url), 'utf8')).calendar || [];
@@ -63,17 +68,37 @@ function when(e) {
   return e.start ? `${d}, ${t(e.start)}${e.end ? ' to ' + t(e.end) : ''}` : d;
 }
 
-/* ---------- somebody registering ------------------------------------------ */
+/* ---------- somebody registering ------------------------------------------
+
+   One event or several at once (the cart on the events page). Prices come
+   from data/registration.js and whether the person is signed in as a
+   member, never from the browser. A cart that totals $0 is registered
+   now; anything more goes to Stripe first (see api/_lib/regpay.js).
+   -------------------------------------------------------------------------- */
 
 async function register(req, res, body) {
-  const e = events().find(x => x.id === body.event);
-  if (!e || !e.register) {
-    res.status(404).json({ error: 'no_event', message: 'Registration is not open for that event.' });
+  const wanted = [...new Set((Array.isArray(body.events) ? body.events : [body.event]).map(String).filter(Boolean))];
+  if (!wanted.length) {
+    res.status(400).json({ error: 'no_event', message: 'Pick an event first.' });
     return;
   }
-  if (e.date < today()) {
-    res.status(400).json({ error: 'past', message: 'That event has already happened.' });
+  if (wanted.length > CART_MAX) {
+    res.status(400).json({ error: 'too_many', message: `Up to ${CART_MAX} events at a time. Register for the rest separately.` });
     return;
+  }
+  const all = events();
+  const picked = [];
+  for (const id of wanted) {
+    const e = all.find(x => x.id === id);
+    if (!e || !signsUpHere(e)) {
+      res.status(404).json({ error: 'no_event', message: 'Registration is not open for one of those events. Reload the page and try again.' });
+      return;
+    }
+    if (e.date < today()) {
+      res.status(400).json({ error: 'past', message: `${e.title} has already happened.` });
+      return;
+    }
+    picked.push(e);
   }
 
   const tries = await kvBump(`rl:rsvp:${visitorKey(req)}`, 3600);
@@ -89,31 +114,56 @@ async function register(req, res, body) {
     res.status(400).json({ error: 'bad_email', message: 'That email address does not look right.' });
     return;
   }
-
-  const list = await attendees(e.id);
-  if (list.some(r => r.email === email && r.name.toLowerCase() === name.toLowerCase())) {
-    res.status(200).json({ ok: true, message: `You are already on the list for ${e.title}. See you there.` });
-    return;
-  }
   const guests = Math.max(0, Math.min(5, Math.floor(Number(body.guests) || 0)));
-  const cap = Number(e.capacity) || 0;
-  if (cap && headcount(list) + 1 + guests > cap) {
-    res.status(409).json({ error: 'full', message: 'Sorry, that event is full. Email the chamber to go on a waiting list.' });
+  const m = currentMember(req);
+
+  /* Skip events they are already on, and stop at anything full. */
+  const todo = [], already = [];
+  for (const e of picked) {
+    const list = await attendees(e.id);
+    if (list.some(r => r.email === email && r.name.toLowerCase() === name.toLowerCase())) { already.push(e); continue; }
+    const cap = Number(e.capacity) || 0;
+    if (cap && headcount(list) + 1 + guests > cap) {
+      res.status(409).json({ error: 'full', message: `Sorry, ${e.title} is full. Take it out and try again, or email the chamber to go on a waiting list.` });
+      return;
+    }
+    todo.push(e);
+  }
+  if (!todo.length) {
+    res.status(200).json({ ok: true, message: already.length === 1
+      ? `You are already on the list for ${already[0].title}. See you there.`
+      : 'You are already on the list for all of those. See you there.' });
+    return;
+  }
+  const alreadyNote = already.length ? ` You were already on the list for ${already.map(e => e.title).join(', ')}.` : '';
+
+  const lines = todo.map(e => ({ e, cents: Math.round(priceFor(e, Boolean(m)) * 100), qty: 1 + guests }));
+  const total = lines.reduce((n, l) => n + l.cents * l.qty, 0);
+  const business = clean(body.business, 120) || (m ? m.name : '');
+
+  /* Paid: off to Stripe. Nothing is written until Stripe says it is paid. */
+  if (total > 0) {
+    if (stripeMissing().length) {
+      res.status(503).json({ error: 'not_configured',
+        message: `Online payment is not switched on yet. Email ${SITE.email} and the chamber will sort it out.` });
+      return;
+    }
+    const session = await createRegCheckout(lines, { name, email, business, guests, member: m ? m.slug : null }, origin(req));
+    res.status(200).json({ ok: true, url: session.url });
     return;
   }
 
-  const m = currentMember(req);
-  const r = {
-    id: randomBytes(5).toString('hex'),
-    name, email,
-    business: clean(body.business, 120) || (m ? m.name : ''),
-    guests,
-    member: m ? m.slug : null,
-    ticket: Boolean(m && e.tickets && body.ticket),
-    at: new Date().toISOString(),
-    checkedIn: null
-  };
-  await put(e.id, r);
+  /* Free: on the list now. */
+  for (const e of todo) {
+    await put(e.id, {
+      id: randomBytes(5).toString('hex'),
+      name, email, business, guests,
+      member: m ? m.slug : null,
+      ticket: Boolean(m && e.tickets && body.ticket && todo.length === 1),
+      at: new Date().toISOString(),
+      checkedIn: null
+    });
+  }
 
   /* The confirmation is a nicety. If email is not set up, or fails, the
      registration still stands. */
@@ -121,23 +171,8 @@ async function register(req, res, body) {
     try {
       await sendMail({
         to: email,
-        subject: `You are registered: ${e.title}`,
-        text: [
-          `Hi ${name.split(' ')[0]},`,
-          '',
-          `You are on the list for ${e.title}${guests ? `, plus ${guests} guest${guests === 1 ? '' : 's'}` : ''}.`,
-          '',
-          when(e),
-          [e.where, e.address].filter(Boolean).join(', '),
-          e.cost ? `Cost: ${e.cost}` : '',
-          r.ticket ? `On one of ${m.name}'s luncheon tickets.` : '',
-          '',
-          `Add it to your calendar: ${SITE.url}/events/ics/${e.id}.ics`,
-          '',
-          'Cannot make it after all? Reply to this email and let us know.',
-          '',
-          'Polk City Area Chamber of Commerce'
-        ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n'),
+        subject: todo.length === 1 ? `You are registered: ${todo[0].title}` : `You are registered for ${todo.length} chamber events`,
+        text: confirmation(name, guests, todo, when, 0),
         headers: { 'Reply-To': SITE.email }
       });
     } catch (err) {
@@ -145,7 +180,27 @@ async function register(req, res, body) {
     }
   }
 
-  res.status(200).json({ ok: true, message: `You are registered for ${e.title}. A confirmation is on its way to ${email}.` });
+  const what = todo.length === 1 ? todo[0].title : `${todo.length} events`;
+  res.status(200).json({ ok: true, message: `You are registered for ${what}. A confirmation is on its way to ${email}.${alreadyNote}` });
+}
+
+/* The page people land on after paying for a registration. */
+async function regConfirm(req, res, body) {
+  if (stripeMissing().length) { res.status(503).json({ error: 'not_configured', message: 'Online payment is not switched on.' }); return; }
+  const id = String(body.session || '');
+  if (!/^cs_[A-Za-z0-9_]+$/.test(id)) { res.status(400).json({ error: 'bad_session', message: 'That payment link is not right.' }); return; }
+  const session = await getSession(id);
+  if (session.payment_status !== 'paid') {
+    res.status(202).json({ pending: true, message: 'Stripe has not confirmed the payment yet. This page will check again.' });
+    return;
+  }
+  const list = await recordRegPaid(session, when);
+  if (!list || !list.length) { res.status(404).json({ error: 'no_event', message: 'Paid, but we could not match the events. Email the chamber and we will sort it out.' }); return; }
+  res.status(200).json({
+    ok: true,
+    email: session.customer_details?.email || session.customer_email || '',
+    events: list.map(e => ({ id: e.id, title: e.title, when: when(e), where: e.where }))
+  });
 }
 
 /* ---------- the luncheon guest fee (see api/_lib/guestfee.js) ------------- */
@@ -230,7 +285,7 @@ async function admin(req, res, body) {
       today: today(),
       events: list.map((x, i) => ({
         id: x.id, title: x.title, date: x.date, where: x.where,
-        register: Boolean(x.register), tickets: Boolean(x.tickets), guestFee: Number(x.guestFee) || null,
+        register: signsUpHere(x), price: guestPrice(x) || null, memberPrice: memberPrice(x) || null, tickets: Boolean(x.tickets), guestFee: Number(x.guestFee) || null,
         capacity: Number(x.capacity) || null, entries: Number(counts[i]) || 0
       }))
     });
@@ -242,7 +297,7 @@ async function admin(req, res, body) {
   if (body.action === 'attendees') {
     const list = await attendees(e.id);
     res.status(200).json({
-      event: { id: e.id, title: e.title, date: e.date, where: e.where, tickets: Boolean(e.tickets), capacity: Number(e.capacity) || null, guestFee: Number(e.guestFee) || null },
+      event: { id: e.id, title: e.title, date: e.date, where: e.where, tickets: Boolean(e.tickets), capacity: Number(e.capacity) || null, guestFee: Number(e.guestFee) || null, price: guestPrice(e) || null, memberPrice: memberPrice(e) || null },
       attendees: list.map(r => ({ ...r, memberName: r.member ? memberName(r.member) : null })),
       headcount: headcount(list),
       trackerReady: !ghMissing().length
@@ -281,6 +336,9 @@ async function admin(req, res, body) {
       checkedIn: body.checkin === false ? null : new Date().toISOString(),
       walkin: true
     };
+    /* Paid at the door, by cash or check. */
+    const door = Math.round((Number(body.paid) || 0) * 100) / 100;
+    if (door > 0 && door < 10000) { r.paid = door; r.via = ['cash', 'check'].includes(body.method) ? body.method : 'cash'; }
     if (r.checkedIn) r = await logTicket(r);
     await put(e.id, r);
     res.status(200).json({ ok: true, attendee: { ...r, memberName: member ? memberName(member) : null } });
@@ -323,6 +381,7 @@ export default async function handler(req, res) {
     if (body.action === 'register') return await register(req, res, body);
     if (body.action === 'memberlink' || body.action === 'guestcheckout') return await gate(req, res, body);
     if (body.action === 'guestconfirm') return await guestConfirm(req, res, body);
+    if (body.action === 'regconfirm') return await regConfirm(req, res, body);
     if (!isAdmin(req)) {
       res.status(401).json({ error: 'locked', message: 'Please sign in to the admin again.' });
       return;

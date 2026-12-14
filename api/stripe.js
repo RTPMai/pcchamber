@@ -5,7 +5,8 @@
 
    STRIPE'S WEBHOOK
 
-   Stripe calls this when a guest fee is paid. It does the same thing as
+   Stripe calls this when a guest fee or an event registration is paid
+   (api/_lib/regpay.js), and when a registration is refunded. It does the same thing as
    the page people land on after paying, which is the point: somebody who
    pays and closes the tab still ends up on the check-in list and still
    gets the registration link by email.
@@ -26,6 +27,7 @@
 
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { recordPaid } from './_lib/guestfee.js';
+import { recordRegPaid, recordRefund } from './_lib/regpay.js';
 import { duesEvent, duesStatus, sendDues, refreshDues, stripeReady, BATCH } from './_lib/dues.js';
 import { spStatus, spSend, spRefresh, spEvent } from './_lib/sponsorships.js';
 import { isAdmin } from './_lib/adminauth.js';
@@ -116,7 +118,12 @@ export default async function handler(req, res) {
       return;
     }
     const event = JSON.parse(body);
-    if (event.type === 'checkout.session.completed') await recordPaid(event.data.object);
+    if (event.type === 'checkout.session.completed') {
+      const session = event.data.object;
+      if (session.metadata?.kind === 'reg') await recordRegPaid(session);
+      else await recordPaid(session);
+    }
+    else if (event.type === 'charge.refunded') await recordRefund(event.data.object);
     else if (event.type.startsWith('invoice.')) {
       await duesEvent(event);
       await spEvent(event);
