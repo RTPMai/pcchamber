@@ -1187,19 +1187,26 @@
       "category": "services",
       "tier": "basic",
       "city": "Polk City",
-      "summary": "Des Moines video marketing consultancy offering video production, editing, and marketing strategy.",
+      "summary": "Connecting brands with their audience. Video production, podcasting, and social media content for businesses.",
       "contact": {
         "person": "Ryan Snaadt",
         "phone": "319-470-6877",
         "email": "ryan@snaadtmedia.com",
-        "address": "203 N. 3rd St. Suite H, Polk City, IA, 50226",
-        "web": "https://www.snaadtmedia.com"
+        "web": "https://www.snaadtmedia.com",
+        "address": "203 N. 3rd St. Suite H, Polk City, IA, 50226"
       },
       "logo": "/assets/members/snaadt-media-group.webp",
       "access": [
         "ryan@snaadtmedia.com"
       ],
-      "about": "A Polk City video production and marketing company. Snaadt rhymes with odd. It films and edits video for businesses, then helps plan where to share it and how to measure what it brings in."
+      "about": "A Polk City video production and marketing company. Snaadt rhymes with odd. It films and edits video for businesses, then helps plan where to share it and how to measure what it brings in.",
+      "serves": [
+        "Corporate video production, podcasting, "
+      ],
+      "sizeRequested": {
+        "size": "small",
+        "at": "2026-12-14"
+      }
     },
     {
       "slug": "snyder-and-associates",
