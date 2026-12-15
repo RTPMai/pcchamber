@@ -863,14 +863,14 @@
       "name": "On With Life",
       "category": "nonprofit",
       "tier": "basic",
-      "city": "Ankeny",
+      "city": "Polk City",
       "summary": "Ankeny-based nonprofit providing rehabilitation programs for people living with brain injuries and other neurological conditions.",
       "contact": {
         "person": "Madison Rollefson",
-        "phone": "515-289-9600",
-        "email": "madison.rollefson@onwithlife.org",
-        "address": "715 SW Ankeny Rd., Ankeny, IA, 50023",
-        "web": "https://www.onwithlife.org"
+        "phone": "(515) 421-9200",
+        "email": "info@onwithlife.org",
+        "web": "https://www.onwithlife.org",
+        "address": "1002 W Washington Ave, Polk City, IA 50226"
       },
       "logo": "/assets/members/on-with-life.webp",
       "access": [
