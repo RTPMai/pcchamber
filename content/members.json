@@ -868,7 +868,7 @@
       "category": "nonprofit",
       "tier": "basic",
       "city": "Polk City",
-      "summary": "Ankeny-based nonprofit providing rehabilitation programs for people living with brain injuries and other neurological conditions.",
+      "summary": "Nonprofit providing neuro rehabilitation programs for people living with brain injuries and other neurological conditions.",
       "contact": {
         "person": "Madison Rollefson",
         "phone": "(515) 421-9200",
@@ -882,7 +882,14 @@
         "lindsay.drake@onwithlife.org",
         "sara.wilson@onwithlife.org"
       ],
-      "about": "An Ankeny-based nonprofit providing neuro rehabilitation for people living with brain injury, stroke, and other neurological conditions. Services include post-acute inpatient rehabilitation, with certified brain injury specialists on staff."
+      "about": "On With Life is a local nonprofit providing neuro rehabilitation programs for people living with brain injuries and other neurological conditions. On With Life offers a full continuum of care in order to serve individuals at any stage of their rehabilitation journey, including a long-term skilled care program located in Polk City.",
+      "serves": [
+        "Neuro rehabilitation"
+      ],
+      "sizeRequested": {
+        "size": "nonprofit",
+        "at": "2026-12-15"
+      }
     },
     {
       "slug": "p-and-m-apparel",
