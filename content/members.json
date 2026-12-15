@@ -500,7 +500,7 @@
       "category": "services",
       "tier": "basic",
       "city": "Polk City",
-      "summary": "Practical support across the employee lifecycle—from compliance and benefits to hiring, retention and employee management.",
+      "summary": "Practical HR support across the employee lifecycle—from compliance and benefits to hiring, retention and employee management.",
       "contact": {
         "person": "Tammy Verbrugge",
         "phone": "515-208-0190",
@@ -512,11 +512,20 @@
       "access": [
         "tammy.verbrugge@hrapproach.com"
       ],
-      "about": "A Polk City human resources consulting firm. It helps businesses with hiring, training, pay and salary structures, and employee relations, for companies without a full HR department of their own.",
+      "about": "HR Approach provides professional HR consulting and support to businesses of all sizes, offering practical solutions in four key areas: HR Structure & Compliance, Benefits & Pay Programs, Hiring & Retention, and Employee Management. Whether you are a small to mid-sized business that doesn't have a need for a full-time HR professional or a larger organization looking for assistance with specific HR projects, HR Approach offers flexible support tailored to your business needs. From establishing a strong HR foundation to providing additional support where it's needed, the goal is to help businesses navigate employee-related matters and build stronger, more effective teams.",
       "sizeRequested": {
         "size": "small",
         "at": "2026-12-15"
-      }
+      },
+      "serves": [
+        "- HR Consulting",
+        "- HR Compliance",
+        "- Employee Handbooks, Policies & Procedu",
+        "- Benefits Administration & Pay Programs",
+        "-Hiring & Retention",
+        "- Performance Management, Training & Dev",
+        "- Employee Relations"
+      ]
     },
     {
       "slug": "jacquelyn-duke-realty-one-group-impact",
