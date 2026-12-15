@@ -54,6 +54,11 @@ function fields(body) {
 const clean = (v, max) => String(v == null ? '' : v).replace(/\r/g, '').trim().slice(0, max);
 const oneLine = s => s.replace(/\s+/g, ' ');
 
+/* People type websites however they like. If it looks like an address, put
+   https:// on the front so it works as a link. Anything else ("none yet",
+   a business name) is passed along exactly as typed. */
+const withHttps = s => /^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}([/?#]\S*)?$/i.test(s) ? 'https://' + s : s;
+
 export async function handleForm(req, res, raw) {
   const body = fields(raw);
 
@@ -84,6 +89,7 @@ export async function handleForm(req, res, raw) {
   for (const f of form.fields) {
     let v = f.type === 'checkbox' ? (body[f.id] ? 'Yes' : 'No') : clean(body[f.id], f.type === 'textarea' ? 3000 : 300);
     if (f.type !== 'textarea') v = oneLine(v);
+    if (f.type === 'url') v = withHttps(v);
     if (f.required && !v) {
       res.status(400).json({ error: 'missing', message: `${f.label} is required.` });
       return;

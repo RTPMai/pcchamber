@@ -19,7 +19,7 @@ export const JOIN_FORM = {
   note: 'Nothing here commits you to anything. If you are not sure which level fits, leave it on "Not sure yet" and we will advise.',
   subject: 'Chamber membership application',
   submit: 'Send application',
-  after: 'Thanks. Somebody will be back to you within two working days.',
+  after: 'Thanks. We will reach out soon.',
   fields: [
     { id: 'business', label: 'Business name', type: 'text', required: true,
       help: 'If you are joining as an individual rather than a business, put your own name.' },

@@ -2159,6 +2159,10 @@ function field(f) {
       <label for="${f.id}"><input type="checkbox" id="${f.id}" name="${f.id}" value="yes"> ${esc(f.label)}</label>
       ${help}
     </div>`;
+  } else if (f.type === 'url') {
+    /* Plain text on purpose. A browser's own url field refuses anything
+       without https:// in front. api/_lib/forms.js adds it on arrival. */
+    input = `<input type="text" inputmode="url" autocapitalize="none" spellcheck="false" id="${f.id}" name="${f.id}"${req}${described}>`;
   } else {
     input = `<input type="${f.type}" id="${f.id}" name="${f.id}"${req}${described}>`;
   }
@@ -2430,7 +2434,7 @@ function joinPage() {
   const aside = `<aside class="card">
   <h2 class="h4">What happens next</h2>
   <ol style="margin:0;padding-left:1.1em;font-size:.95rem">
-    <li style="margin-bottom:8px">We read it and reply within two working days.</li>
+    <li style="margin-bottom:8px">We read it and reach out soon.</li>
     <li style="margin-bottom:8px">You get an invoice for the level that fits.</li>
     <li style="margin-bottom:8px">A short follow-up asks how you want your listing written.</li>
     <li>Your directory page goes live within a week.</li>
