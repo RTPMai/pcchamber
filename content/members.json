@@ -288,14 +288,28 @@
         "person": "Rob",
         "phone": "515-984-9090",
         "email": "rob@cuppinsurance.com",
-        "address": "213 W Broadway, PO Box 37, Polk City, IA, 50226",
-        "web": "https://www.cuppinsurance.com"
+        "web": "https://www.cuppinsurance.com",
+        "address": "213 W Broadway, PO Box 37, Polk City, IA, 50226"
       },
       "logo": "/assets/members/cupp-insurance.webp",
       "access": [
         "rob@cuppinsurance.com"
       ],
-      "about": "A family-owned independent insurance agency that works with Nationwide. It writes auto, home, condo, renters, farm, agriculture, powersports, and commercial coverage for families and local businesses."
+      "about": "A family-owned independent insurance agency that works with Nationwide. It writes auto, home, condo, renters, farm, agriculture, powersports, and commercial coverage for families and local businesses.",
+      "serves": [
+        "Outstanding Customer Service",
+        "Auto Insurance",
+        "Home Insurance",
+        "Life Insurance",
+        "Business Insurance",
+        "Boat Insurance",
+        "Motorcycle Insurance",
+        "Commercial Auto Insurance"
+      ],
+      "sizeRequested": {
+        "size": "mid",
+        "at": "2026-12-15"
+      }
     },
     {
       "slug": "dr-horton-iowa",
