@@ -437,7 +437,8 @@
       },
       "logo": "/assets/members/hbu-development.webp",
       "access": [
-        "alex@hbu-dev.com"
+        "alex@hbu-dev.com",
+        "liz@hbu-dev.com"
       ],
       "about": "A founder-led development company based in Polk City. The name stands for Highest and Best Use. It handles site selection, negotiation, entitlements, construction, and delivery, so business owners can get a project built without managing every step themselves."
     },
