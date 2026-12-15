@@ -500,19 +500,23 @@
       "category": "services",
       "tier": "basic",
       "city": "Polk City",
-      "summary": "",
+      "summary": "Practical support across the employee lifecycle—from compliance and benefits to hiring, retention and employee management.",
       "contact": {
         "person": "Tammy Verbrugge",
         "phone": "515-208-0190",
         "email": "tammy.verbrugge@hrapproach.com",
-        "address": "P.O. Box 513, Polk City, IA, 50226",
-        "web": "https://hrapproach.com/"
+        "web": "https://hrapproach.com",
+        "address": "P.O. Box 513, Polk City, IA, 50226"
       },
       "logo": "/assets/members/hr-approach.webp",
       "access": [
         "tammy.verbrugge@hrapproach.com"
       ],
-      "about": "A Polk City human resources consulting firm. It helps businesses with hiring, training, pay and salary structures, and employee relations, for companies without a full HR department of their own."
+      "about": "A Polk City human resources consulting firm. It helps businesses with hiring, training, pay and salary structures, and employee relations, for companies without a full HR department of their own.",
+      "sizeRequested": {
+        "size": "small",
+        "at": "2026-12-15"
+      }
     },
     {
       "slug": "jacquelyn-duke-realty-one-group-impact",
