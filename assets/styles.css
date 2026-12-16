@@ -796,7 +796,7 @@ table.cal a.ev:hover{ background:var(--tint); color:#fff; }
 }
 .subscribe h3{ margin:0 0 5px; }
 .subscribe p{ margin:0; font-size:.95rem; color:var(--navy-mid); max-width:56ch; }
-.subscribe .btnrow{ margin:0; flex:0 0 auto; }
+.subscribe .btnrow{ margin:0; flex:0 1 auto; }
 
 code{
   font-size:.9em; background:var(--paper-warm);

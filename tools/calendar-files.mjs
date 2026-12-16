@@ -166,3 +166,28 @@ export function outlookUrl(e, site) {
   });
   return 'https://outlook.live.com/calendar/0/deeplink/compose?' + p.toString();
 }
+
+/* ---------- subscribing to the whole calendar ----------
+
+   Never link a button straight at /events/chamber.ics. A browser downloads
+   it, and opening the download imports a one-time copy that never updates.
+   These hand the feed address to the calendar application instead. */
+
+const feedUrl = site => `${site.url}/events/chamber.ics`;
+const webcalUrl = site => feedUrl(site).replace(/^https?:/, 'webcal:');
+
+export function googleSubscribe(site) {
+  return 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(webcalUrl(site));
+}
+
+/* Personal Outlook accounts. Work accounts live on outlook.office.com, and
+   the page explains the by-hand route for those. */
+export function outlookSubscribe(site) {
+  return 'https://outlook.live.com/calendar/0/addfromweb?url=' + encodeURIComponent(feedUrl(site))
+    + '&name=' + encodeURIComponent(site.shortName + ' events');
+}
+
+/* iPhone, iPad and Mac open webcal: in Calendar. */
+export function appleSubscribe(site) {
+  return webcalUrl(site);
+}

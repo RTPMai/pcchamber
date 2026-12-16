@@ -19,7 +19,7 @@ import { SITE } from './data/site.js';
 import { CATEGORIES, TIERS, MEMBERS, ALL_MEMBERS } from './data/members.js';
 import { RECURRING, CALENDAR } from './data/events.js';
 import { isGated, signsUpHere, buttonLabel, priceLine, guestPrice, memberPrice, CART_MAX } from './data/registration.js';
-import { eventIcs, feedIcs, googleUrl, outlookUrl } from './tools/calendar-files.mjs';
+import { eventIcs, feedIcs, googleUrl, outlookUrl, googleSubscribe, outlookSubscribe, appleSubscribe } from './tools/calendar-files.mjs';
 import { MEMBERSHIP, TIER_LIST } from './data/membership.js';
 import { t, paragraphs, TEXT, FAQ_ALL, SETTINGS } from './data/text.js';
 import { ABOUT, FAQ, RESOURCE_GROUPS } from './data/pages.js';
@@ -1148,11 +1148,13 @@ function eventsPage() {
   <div class="subscribe" data-season="winter">
     <div>
       <h3>Put the whole calendar in yours</h3>
-      <p>Subscribe once and every chamber event appears automatically, including ones added later. Better than adding them one at a time.</p>
+      <p>Pick your calendar and every chamber event appears automatically, including ones added later. For Google, do this on a computer and it shows up on your phone afterward.</p>
     </div>
     <div class="btnrow">
-      <a class="btn" href="/events/chamber.ics">Subscribe</a>
-      <a class="btn ghost" href="#howsubscribe">How</a>
+      <a class="btn" href="${esc(googleSubscribe(SITE))}" rel="noopener">Google</a>
+      <a class="btn" href="${esc(outlookSubscribe(SITE))}" rel="noopener">Outlook</a>
+      <a class="btn" href="${esc(appleSubscribe(SITE))}">Apple</a>
+      <a class="btn ghost" href="#howsubscribe">Other or help</a>
     </div>
   </div>
   <div id="listview">
@@ -1170,20 +1172,22 @@ function eventsPage() {
 <div class="band warm">
   <div class="wrap"><div class="col" id="howsubscribe">
     <h2>Subscribing, per calendar</h2>
-    <p>The subscribe link gives you a live feed rather than a one-off copy. Add it once and it keeps itself current.</p>
+    <p>The Google, Outlook and Apple buttons at the top of this page are the quick way. If one does not work for you, add the calendar by hand with this address:</p>
+    <p><code style="overflow-wrap:anywhere">${SITE.url}/events/chamber.ics</code></p>
+    <p>Copy and paste the address rather than opening it. Opening it downloads a file, and that file will not pick up new events.</p>
     <details class="faq">
       <summary>Google Calendar</summary>
-      <div class="ans"><p>On a computer, open Google Calendar, click the plus next to Other calendars, choose From URL, and paste the subscribe address. Phones cannot add a subscription, so do this bit on a computer and it appears on your phone afterwards.</p></div>
+      <div class="ans"><p>On a computer, open Google Calendar, click the plus next to Other calendars, choose From URL, and paste the address. Do this part on a computer and it appears on your phone afterward.</p></div>
     </details>
     <details class="faq">
       <summary>Outlook</summary>
-      <div class="ans"><p>In Outlook on the web, go to Calendar, then Add calendar, then Subscribe from web, and paste the address. In desktop Outlook it is Add Calendar, then From Internet.</p></div>
+      <div class="ans"><p>The Outlook button is for personal accounts, such as Outlook.com or Hotmail. For a work or school account, open Outlook on the web, go to Calendar, then Add calendar, then Subscribe from web, and paste the address. In desktop Outlook it is Add Calendar, then From Internet.</p></div>
     </details>
     <details class="faq">
       <summary>Apple Calendar, iPhone and Mac</summary>
       <div class="ans"><p>On a Mac, File, then New Calendar Subscription, and paste the address. On an iPhone, Settings, Calendar, Accounts, Add Account, Other, Add Subscribed Calendar.</p></div>
     </details>
-    <p style="margin-top:18px;font-size:.94rem;color:var(--navy-soft)">The address is <code>${SITE.url}/events/chamber.ics</code>. Or use the Google, Outlook and download links on any single event to add just that one.</p>
+    <p style="margin-top:18px;font-size:.94rem;color:var(--navy-soft)">Only want one event? Use the Google, Outlook and download links on that event instead.</p>
   </div></div>
 </div>
 <div class="wrap band">
