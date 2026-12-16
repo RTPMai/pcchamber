@@ -16,6 +16,14 @@
       "for": "members",
       "expires": "2027-04-01",
       "added": "2026-12-11"
+    },
+    {
+      "id": "c7d7c6bd",
+      "member": "big-creek-growth",
+      "title": "Free Tech Audit",
+      "detail": "Head to www.bigcreekgrowth.com/techaudit",
+      "for": "everyone",
+      "added": "2026-12-16"
     }
   ]
 }
