@@ -55,25 +55,27 @@
       "slug": "why-the-chamber-rebuilt-its-website",
       "date": "2026-09-02",
       "kind": "news",
-      "title": "Why the chamber rebuilt its website",
-      "summary": "The old member directory was invisible to search engines. That was costing members business.",
+      "title": "Why the Chamber rebuilt its website",
+      "summary": "The Chamber rebuilt its website because the old directory was invisible to search engines, costing members visibility and potential business.",
       "body": [
-        "If you searched for a Polk City business by what it does, the chamber directory did not come up. Not low down. Not at all.",
-        "The reason is technical and boring. The old directory loaded its listings after the page opened, using a script. A person sees the list. A search engine sees an empty page and moves on. Sixty-seven member businesses were sitting behind a door that Google could not open.",
-        "The new site gives every member a page of its own at its own address, written into the page before anything loads. That is the whole change. It is not glamorous and it is the single most useful thing the chamber can do for a member who paid for a listing.",
-        "Everything that was on the old site is still reachable. Old links and bookmarks redirect to the right place rather than breaking."
+        "Why the Chamber rebuilt its website",
+        "If you searched for a Polk City business by what it does, the Chamber directory usually did not appear in the results. Not low down. Not at all.",
+        "The reason is technical and boring. The old directory loaded its listings after the page opened using a script. People could see the listings. Search engines could not. To Google, the page was mostly empty. Sixty-seven member businesses were effectively hidden behind a door that search engines could not open.",
+        "The new website fixes that problem. Every member business now has its own page, with its own address, and all of the information is visible to search engines from the moment the page loads.",
+        "That may not sound exciting, but it is one of the most useful improvements the Chamber can make for members. If someone searches for what your business does, they now have a much better chance of finding you.",
+        "Everything that was on the old site is still available. Existing links and bookmarks automatically redirect to the correct page instead of breaking."
       ]
     },
     {
       "slug": "luncheon-registration-moves-online",
       "date": "2026-08-05",
       "kind": "news",
-      "title": "Luncheon registration is online, and it matters more than it sounds",
-      "summary": "The kitchen builds the food order off the registration list, so late sign-ups mean somebody does not eat.",
+      "title": "Online Luncheon Registration Is Here, and It Helps More Than You Realize",
+      "summary": "The kitchen builds its food order from the registration list, so if you sign up late, somebody may go without a meal.",
       "body": [
-        "Registration for the monthly luncheon happens through the club, ahead of the date, and includes picking a meal.",
-        "This is not a formality. The kitchen prepares to the list. Someone who turns up without registering is not a small inconvenience, they are a meal that was never made.",
-        "Guests are welcome. Bring somebody who is thinking about joining. The luncheon is the least demanding way to find out whether the chamber is worth the dues."
+        "Registration for the monthly luncheon happens through the Chamber ahead of the event and includes selecting a meal.",
+        "This is not a formality. The kitchen builds its food order from the registration list. Someone who shows up without registering is not a small inconvenience, they are a meal that was never made.",
+        "Guests are welcome. Bring someone who is thinking about joining. The luncheon is the simplest way to see what the Chamber does and whether membership is worth the dues."
       ]
     }
   ]
