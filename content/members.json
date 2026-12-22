@@ -1438,6 +1438,23 @@
         "bobbi.cowden@ybrecdc.org"
       ],
       "about": "A child care and early education center with a Polk City location, part of a group founded in Minnesota in 2006 that now runs schools in Iowa and Nebraska. Programs cover infants through pre-K, plus school-age care, built around play-based, individualized learning."
+    },
+    {
+      "name": "ActionCOACH Vanguard Business Coaching",
+      "tier": "basic",
+      "size": "small",
+      "contact": {
+        "email": "shevaughn@actioncoachacv.com",
+        "web": "https://www.actioncoachvanguard.com",
+        "phone": " (216) 272-2529",
+        "person": "Shevaughn Moore"
+      },
+      "summary": "ActionCOACH Vanguard Business Coaching works with business owners and leadership teams to improve profitability, strengthen teams, create better systems, and build businesses that are less dependent on the owner. We provide one-on-one coaching, group coaching, planning sessions, workshops, and business education.",
+      "access": [
+        "shevaughn@actioncoachacv.com"
+      ],
+      "slug": "actioncoach-vanguard-business-coaching",
+      "category": "services"
     }
   ]
 }
