@@ -1455,6 +1455,23 @@
       ],
       "slug": "actioncoach-vanguard-business-coaching",
       "category": "services"
+    },
+    {
+      "name": "Big Creek Home Bakery",
+      "summary": "Big Creek Home Bakery is a women-owned home bakery in Polk City, Iowa, specializing in handcrafted sourdough breads and baked goods made from scratch. We offer a variety of traditional and specialty sourdough products, with weekly preorders, local pickup, and appearances at local farmers markets and community events.",
+      "category": "food",
+      "tier": "basic",
+      "size": "small",
+      "contact": {
+        "email": "bigcreekhomebakery@gmail.com",
+        "phone": "8456619300",
+        "person": "Catherine Elliott",
+        "web": "https://www.facebook.com/profile.php?id=61584712348147"
+      },
+      "access": [
+        "bigcreekhomebakery@gmail.com"
+      ],
+      "slug": "big-creek-home-bakery"
     }
   ]
 }
