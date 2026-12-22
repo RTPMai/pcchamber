@@ -1240,10 +1240,7 @@
       "serves": [
         "Corporate video production, podcasting, "
       ],
-      "sizeRequested": {
-        "size": "small",
-        "at": "2026-12-14"
-      }
+      "size": "small"
     },
     {
       "slug": "snyder-and-associates",
