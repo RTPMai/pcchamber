@@ -362,7 +362,8 @@
       "logo": "/assets/members/fareway-polk-city.webp",
       "access": [
         "u1371@farewaystores.com"
-      ]
+      ],
+      "size": "large"
     },
     {
       "slug": "galaxy-cleaning-services",
@@ -438,7 +439,7 @@
       "category": "realestate",
       "tier": "basic",
       "city": "Polk City",
-      "summary": "",
+      "summary": "Helping properties, projects, partnerships, and people reach their highest and best potential through real estate development and strategic growth.",
       "contact": {
         "person": "Alex",
         "phone": "712-249-7677",
@@ -451,7 +452,8 @@
         "alex@hbu-dev.com",
         "liz@hbu-dev.com"
       ],
-      "about": "A founder-led development company based in Polk City. The name stands for Highest and Best Use. It handles site selection, negotiation, entitlements, construction, and delivery, so business owners can get a project built without managing every step themselves."
+      "about": "A founder-led development company based in Polk City. The name stands for Highest and Best Use. It handles site selection, negotiation, entitlements, construction, and delivery, so business owners can get a project built without managing every step themselves.",
+      "size": "small"
     },
     {
       "slug": "home-state-bank",
