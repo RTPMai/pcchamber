@@ -895,11 +895,7 @@
       "serves": [
         "Neuro rehabilitation"
       ],
-      "sizeRequested": {
-        "size": "nonprofit",
-        "at": "2026-12-15"
-      },
-      "size": "large"
+      "size": "nonprofit"
     },
     {
       "slug": "p-and-m-apparel",
