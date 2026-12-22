@@ -472,7 +472,9 @@
         "jkerndt@hsbank.net",
         "jcunningham@hsbank.net"
       ],
-      "about": "A locally owned community bank with offices in Polk City and Jefferson. It provides personal, business, and agricultural banking, with loan decisions made locally, plus mobile banking and mobile deposit."
+      "about": "A locally owned community bank with offices in Polk City and Jefferson. It provides personal, business, and agricultural banking, with loan decisions made locally, plus mobile banking and mobile deposit.",
+      "logo": "/assets/members/home-state-bank-e7e5c6f3ef.webp",
+      "logoDark": true
     },
     {
       "slug": "honeydo-2-honeydone",
