@@ -1525,6 +1525,23 @@
       "size": "large",
       "slug": "midamerican-energy-company",
       "summary": "MidAmerican Energy is a utility serving customers with safe, reliable and affordable energy. Headquartered in Des Moines, Iowa, we provide electricity and natural gas to homes and businesses across the Midwest."
+    },
+    {
+      "name": "Salt & Sage Acupuncture",
+      "contact": {
+        "email": "amber@saltandsageacu.com",
+        "person": "Dr. Amber D. Smith",
+        "phone": "515-823-8048",
+        "web": "https://saltandsageacu.com"
+      },
+      "access": [
+        "amber@saltandsageacu.com"
+      ],
+      "tier": "basic",
+      "size": "small",
+      "summary": "Salt & Sage Acupuncture is a healthcare practice in Polk City specializing in acupuncture, Chinese herbal medicine, and complementary therapies. We provide individualized, whole-person care to address a wide range of health concerns, including chronic pain, stress, digestive disorders, women's health, and overall well-being.",
+      "category": "health",
+      "slug": "salt-and-sage-acupuncture"
     }
   ]
 }
