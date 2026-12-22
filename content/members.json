@@ -1489,6 +1489,23 @@
       "size": "small",
       "city": "Polk City",
       "slug": "big-creek-family-dental"
+    },
+    {
+      "name": "Lakes Early Learning Center",
+      "contact": {
+        "email": "emily@lakeselc.com",
+        "phone": "5158650001",
+        "person": "Emily Feldman",
+        "web": "www.lakeselc.com"
+      },
+      "access": [
+        "emily@lakeselc.com"
+      ],
+      "category": "family",
+      "tier": "partner",
+      "size": "large",
+      "summary": "Lakes ELC provides children, from infancy through elementary age, with high quality, hands on, play based care and early education, with an emphasis on outdoor play and exploration.",
+      "slug": "lakes-early-learning-center"
     }
   ]
 }
