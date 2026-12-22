@@ -281,7 +281,7 @@
       "slug": "cupp-insurance",
       "name": "Cupp Insurance Inc.",
       "category": "insurance",
-      "tier": "basic",
+      "tier": "investor",
       "city": "Polk City",
       "summary": "A family-owned independent insurance agency with offices in Polk City & Urbandale that specializes in insuring families and businesses.",
       "contact": {
@@ -306,10 +306,7 @@
         "Motorcycle Insurance",
         "Commercial Auto Insurance"
       ],
-      "sizeRequested": {
-        "size": "mid",
-        "at": "2026-12-15"
-      }
+      "size": "mid"
     },
     {
       "slug": "dr-horton-iowa",
@@ -1472,6 +1469,24 @@
         "bigcreekhomebakery@gmail.com"
       ],
       "slug": "big-creek-home-bakery"
+    },
+    {
+      "name": "Big Creek Family Dental",
+      "contact": {
+        "email": "bigcreekfamilydental@gmail.com",
+        "web": "https://bigcreekfamilydental.com",
+        "phone": "5159755389",
+        "person": "Abby Gerhardt"
+      },
+      "access": [
+        "bigcreekfamilydental@gmail.com"
+      ],
+      "summary": "We are a locally owned dental practice providing comprehensive, patient-centered dental care for individuals and families. Our goal is to create a welcoming, comfortable experience while helping our community achieve healthy, confident smiles through preventive, restorative, and cosmetic dentistry.",
+      "category": "health",
+      "tier": "basic",
+      "size": "small",
+      "city": "Polk City",
+      "slug": "big-creek-family-dental"
     }
   ]
 }
