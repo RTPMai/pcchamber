@@ -512,10 +512,6 @@
         "tammy.verbrugge@hrapproach.com"
       ],
       "about": "HR Approach provides professional HR consulting and support to businesses of all sizes, offering practical solutions in four key areas: HR Structure & Compliance, Benefits & Pay Programs, Hiring & Retention, and Employee Management. Whether you are a small to mid-sized business that doesn't have a need for a full-time HR professional or a larger organization looking for assistance with specific HR projects, HR Approach offers flexible support tailored to your business needs. From establishing a strong HR foundation to providing additional support where it's needed, the goal is to help businesses navigate employee-related matters and build stronger, more effective teams.",
-      "sizeRequested": {
-        "size": "small",
-        "at": "2026-12-15"
-      },
       "serves": [
         "- HR Consulting",
         "- HR Compliance",
@@ -525,7 +521,8 @@
         "-Onboarding & Offboarding",
         "- Performance Management, Training & Dev",
         "- Employee Relations"
-      ]
+      ],
+      "size": "small"
     },
     {
       "slug": "jacquelyn-duke-realty-one-group-impact",
