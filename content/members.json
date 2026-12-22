@@ -1285,21 +1285,20 @@
     },
     {
       "slug": "teresa-harold-good-trip-travel",
-      "name": "Teresa Herold, Good Trip Travel Co.",
+      "name": "Teresa Herold, ",
       "category": "services",
       "tier": "basic",
       "city": "Slater",
-      "summary": "Travel advisor with Ankeny-based Good Trip Travel Co., planning flights, hotels, tours, and group trips.",
+      "summary": "Travel advisor, planning flights, hotels, tours, and group trips.",
       "contact": {
         "person": "Teresa Harold",
         "phone": "515-201-9480",
         "email": "trhero@travelsbyteresa.com",
-        "web": "https://www.goodtrip.biz/teresa",
+        "web": "travelsbyteresa.com",
         "address": "Slater, IA"
       },
-      "logo": "/assets/members/teresa-harold-good-trip-travel.webp",
       "access": [
-        "teresa@goodtrip.biz"
+        "trhero@travelsbyteresa.com"
       ]
     },
     {
