@@ -1521,7 +1521,8 @@
       "tier": "partner",
       "category": "home",
       "size": "large",
-      "slug": "midamerican-energy-company"
+      "slug": "midamerican-energy-company",
+      "summary": "MidAmerican Energy is a utility serving customers with safe, reliable and affordable energy. Headquartered in Des Moines, Iowa, we provide electricity and natural gas to homes and businesses across the Midwest."
     }
   ]
 }
