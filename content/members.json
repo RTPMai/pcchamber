@@ -1506,6 +1506,22 @@
       "size": "large",
       "summary": "Lakes ELC provides children, from infancy through elementary age, with high quality, hands on, play based care and early education, with an emphasis on outdoor play and exploration.",
       "slug": "lakes-early-learning-center"
+    },
+    {
+      "name": "MidAmerican Energy Company",
+      "contact": {
+        "email": "corey.morrison@midamerican.com",
+        "person": "Corey Morrison",
+        "phone": "515-252-6603",
+        "web": "https://www.midamericanenergy.com"
+      },
+      "access": [
+        "corey.morrison@midamerican.com"
+      ],
+      "tier": "partner",
+      "category": "home",
+      "size": "large",
+      "slug": "midamerican-energy-company"
     }
   ]
 }
