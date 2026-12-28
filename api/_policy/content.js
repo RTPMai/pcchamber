@@ -31,19 +31,19 @@ const SITE = {
   title: 'Business Policy Center',
   org: 'Polk City Area Chamber of Commerce',
   intro:
-    'New laws, the November ballot, and local decisions that affect businesses here. Each one is explained in plain language, with links so you can check it yourself.',
-  reviewedOn: 'October 12, 2026',
-  reviewedOnISO: '2026-10-12',
+    'New laws, grants, taxes, and local decisions that affect businesses here. Each one is explained in plain language, with links so you can check it yourself.',
+  reviewedOn: 'December 28, 2026',
+  reviewedOnISO: '2026-12-28',
 
   /* Set this to whatever reviewedOnISO used to be, each time you review.
      Anything added or updated after this date gets a "New" or "Updated"
      badge and shows in the What's new list on the home page.
      Leave it empty on the very first launch, when everything is new. */
-  previousReviewISO: '2026-09-01',
+  previousReviewISO: '2026-10-12',
 
   /* The same date written the way a person reads it. Shows up as
      "What changed since August 1, 2026" on the home page. */
-  previousReviewLabel: 'September 1, 2026',
+  previousReviewLabel: 'October 12, 2026',
 
   cadence: 'Reviewed monthly',
   contactEmail: 'admin@polkcitychamber.com',
@@ -120,20 +120,17 @@ const GROUPS = [
   },
   {
     id: 'ballot',
-    nav: 'Ballot',
+    nav: 'Results',
     season: 'winter',
-    badge: 'November 3',
 
-    /* This whole section goes out of date the day after the election.
-       After this date the site shows a warning on the section and on the
-       home page card, so nobody reads stale race information as current.
-       When you rewrite the section for results, clear both of these. */
-    expires: '2026-11-03',
-    expiredNote: 'The election has happened. The races described below are finished and the information here is out of date. We are rewriting this section with the results and what they mean for local business.',
+    /* Rewritten December 28, 2026 with the November 3 results. The id stays
+       'ballot' so links already shared keep working. For the next election,
+       add back badge, expires, and expiredNote so the section warns people
+       once it goes stale. */
 
-    title: 'On the ballot November 3',
-    blurb: 'Federal, state, county, and township offices are all on this ballot, plus a statewide question about taxes.',
-    lede: 'This is a big ballot. The chamber does not tell you who to vote for. These entries explain what each choice decides, and give the argument on both sides.',
+    title: 'Who represents you now',
+    blurb: 'The November 3 results for every race that covers Polk City, what happened with the tax amendment, and what the new lineup means for business.',
+    lede: 'The election is over. These entries cover who won and why it matters for a local business. The chamber does not take sides. We report the results and what they change.',
   },
   {
     id: 'tax',
@@ -148,8 +145,8 @@ const GROUPS = [
     nav: 'New laws',
     season: 'spring',
     title: 'New laws',
-    blurb: 'What changed at the Statehouse this year, and what it does to your taxes, your hiring, and your paperwork.',
-    lede: 'The Iowa Legislature finished its work for the year on May 3. These are now law, or will be soon.',
+    blurb: 'What changed at the Statehouse in 2026, what is coming in the 2027 session, and what it does to your taxes, your hiring, and your paperwork.',
+    lede: 'The next session starts January 11, 2027. The first entry covers what to watch. The rest passed in 2026 and are now law.',
   },
   {
     id: 'local',
@@ -189,10 +186,6 @@ const GLOSSARY = [
     def: 'A contract between two or more Iowa governments to share a service. Polk City uses one for regional water.',
   },
   {
-    term: 'Toss-up',
-    def: 'A rating used by election analysts. It means neither side is favored to win.',
-  },
-  {
     term: 'Match, or cost share',
     def: 'Money you have to put in yourself to unlock grant money. A 1 to 1 match means for every dollar the grant gives you, you spend a dollar of your own.',
   },
@@ -211,6 +204,14 @@ const GLOSSARY = [
   {
     term: 'Placed in service',
     def: 'The date equipment is installed and ready to use, which is what tax deadlines run on. Not the date you ordered it or paid for it. A machine still in the crate on December 31 does not count for that year.',
+  },
+  {
+    term: 'Divided government',
+    def: 'When one party holds the governor\'s office and the other holds the Legislature. Starting in January 2027, Iowa has a Democratic governor and a Republican House and Senate.',
+  },
+  {
+    term: 'Veto override',
+    def: 'A vote by the Legislature to pass a bill the governor rejected. In Iowa it takes two thirds of each chamber: 67 of 100 in the House and 34 of 50 in the Senate.',
   },
   {
     term: 'Open seat',
@@ -249,7 +250,7 @@ const GLOSSARY = [
    ========================================================================== */
 
 const MEMBER_REFERRALS = {
-  /* No accountants or CPAs are chamber members as of the September 2026
+  /* No accountants or CPAs are chamber members as of the December 2026
      review. Every listing in the directory was checked. The three financial
      services members do wealth management and insurance, not tax
      preparation, so listing them here would send people to the wrong kind
@@ -330,6 +331,38 @@ const MEMBER_REFERRALS = {
 
 const ENTRIES = [
   {
+    id: 'tax-january-deadlines-2027',
+    group: 'tax',
+    added: '2026-12-28',
+    referrals: 'accounting',
+    topics: ['tax', 'workforce'],
+    title: 'January paperwork: W-2s, 1099s, and the new mileage rate',
+    meta: 'W-2s and 1099-NECs are due Monday, February 1, 2027',
+    plain: 'You now send a contractor a 1099 only if you paid them $2,000 or more in 2026. It used to be $600. The 2027 mileage rate is 76.5 cents.',
+    body: `
+      <ul>
+        <li><strong>The 1099 cutoff went up.</strong> For payments made in 2026, you file a 1099-NEC for a contractor you paid $2,000 or more. The old cutoff was $600.</li>
+        <li><strong>The deadline is Monday, February 1, 2027.</strong> The usual date, January 31, is a Sunday. That covers W-2s for employees and 1099-NECs for contractors. The copy to the person and the copy to the government are both due that day.</li>
+        <li><strong>Mileage for 2027 is 76.5 cents a mile</strong> for business driving, starting January 1. The IRS announced it December 28.</li>
+        <li><strong>Mileage for 2026 has two rates.</strong> Use 72.5 cents for January through June and 76 cents for July through December. Your log needs dates for this to work.</li>
+        <li><strong>Paying Iowa late costs 9% a year in 2027.</strong> That is the interest rate the state charges on overdue tax.</li>
+      </ul>`,
+    matters: {
+      heading: 'What to do this week',
+      html: `
+        <p>Pull a list of every contractor you paid in 2026 and what you paid them. Get a W-9 from anyone at $2,000 or more who has not given you one. That is the step that holds people up in late January.</p>
+        <p>The contractor still owes tax on smaller amounts. The higher cutoff only changes whether you have to send the form.</p>
+        <p>If you pay employees back for driving at the IRS rate, update it for trips starting January 1.</p>`,
+    },
+    sources: [
+      { label: '2027 standard mileage rates', publisher: 'IRS', url: 'https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-76-point-5-cents-per-mile-for-2027' },
+      { label: 'Both 2026 mileage rates', publisher: 'IRS', url: 'https://www.irs.gov/tax-professionals/standard-mileage-rates' },
+      { label: 'Instructions for Forms 1099-MISC and 1099-NEC', publisher: 'IRS', url: 'https://www.irs.gov/instructions/i1099mec' },
+      { label: '2027 interest rate on overdue tax', publisher: 'Iowa Department of Revenue', url: 'https://revenue.iowa.gov/news/2026-10-23/idr-announces-2027-interest-rates' },
+    ],
+  },
+
+  {
     id: 'tax-federal-changes',
     group: 'tax',
     added: '2026-09-01',
@@ -350,7 +383,7 @@ const ENTRIES = [
     matters: {
       heading: 'What to actually do with this',
       html: `
-        <p>Do not try to apply any of this yourself from a web page. Take this list to your accountant and ask which ones apply to your entity type and your numbers. That conversation is worth having before December, not in March.</p>
+        <p>Do not try to apply any of this yourself from a web page. Take this list to your accountant and ask which ones apply to your entity type and your numbers. That conversation is worth having in January, not in March.</p>
         <p>One honest warning about researching this online. While putting this page together we found accounting firm blog posts giving flatly contradictory figures for the same year, including wrong deduction percentages and outdated limits. Some appear to be describing the old law. If a number matters to your decision, get it from the IRS or from your own CPA, not from a search result.</p>`,
     },
     sources: [
@@ -364,7 +397,7 @@ const ENTRIES = [
     id: 'tax-equipment-vehicles',
     group: 'tax',
     added: '2026-09-01',
-    updated: '2026-10-12',
+    updated: '2026-12-28',
     topics: ['tax', 'money', 'development'],
     title: 'Buying equipment or a work vehicle? Timing matters right now.',
     meta: 'Section 179 and bonus depreciation',
@@ -373,7 +406,7 @@ const ENTRIES = [
       <p>There are two ways to deduct the cost of equipment up front, and they work together. Your accountant will pick the combination. What you need to know as an owner:</p>
       <ul>
         <li><strong>100% is now permanent.</strong> The 2025 law made full first-year write-off permanent for qualifying property bought after January 19, 2025. There is no phase-down scheduled. Timing still matters because it decides which tax year gets the deduction.</li>
-        <li><strong>"Placed in service" is the deadline, not "ordered."</strong> Equipment sitting in a crate on December 31 does not count. It has to be installed and ready to use.</li>
+        <li><strong>"Placed in service" is the deadline, not "ordered."</strong> Equipment sitting in a crate on December 31 does not count for 2026. It has to be installed and ready to use. If yours will not be, the deduction moves to 2027.</li>
         <li><strong>Vehicles are their own mess.</strong> SUVs in the common weight range are capped at a much lower amount than other equipment. Pickups with a long cargo bed and cargo vans without rear seating generally are not. The weight rating on the sticker inside your driver's door is what decides it.</li>
         <li><strong>You need more than half business use</strong> for the vehicle to qualify at all, and your deduction is reduced to the business percentage.</li>
         <li><strong>Section 179 cannot create a loss.</strong> It is capped at your business income. Anything unused carries forward.</li>
@@ -381,7 +414,7 @@ const ENTRIES = [
     matters: {
       heading: 'The practical version',
       html: `
-        <p>If you were already planning to replace a truck, a mower, a walk-in cooler, a point of sale system, or shop equipment, ask your accountant whether doing it this year rather than next is worth real money. Sometimes it is a lot. Sometimes it is nothing, because you cannot use the deduction anyway.</p>
+        <p>If you were already planning to replace a truck, a mower, a walk-in cooler, a point of sale system, or shop equipment, ask your accountant which year it should land in, and whether the timing is worth real money. Sometimes it is a lot. Sometimes it is nothing, because you cannot use the deduction anyway.</p>
         <p>What you should not do is buy something you did not need in order to get a deduction. A write-off gives you back a fraction of what you spent. Spending $40,000 to save $9,000 is still spending $31,000.</p>`,
     },
     sources: [
@@ -405,7 +438,7 @@ const ENTRIES = [
       <ul>
         <li><strong>Meals versus entertainment.</strong> A meal with a client is generally half deductible. Tickets to a game or a round of golf are not deductible at all, and have not been for years. If the meal happens at the entertainment event, keep it on a separate receipt.</li>
         <li><strong>Meals for your own staff.</strong> Food you provide to employees for your convenience lost its deduction starting in 2026. If you have been feeding a crew and deducting half of it, that changed.</li>
-        <li><strong>Records written after the fact.</strong> The single most common reason a deduction gets disallowed is documentation created later. Mileage logs, receipts, and a note of the business purpose need to be kept as you go. A reconstructed log is weak evidence.</li>
+        <li><strong>Records written after the fact.</strong> The single most common reason a deduction gets disallowed is documentation created later. Mileage logs, receipts, and a note of the business purpose need to be kept as you go. A reconstructed log is weak evidence. For 2026 driving you also need dates, because the IRS mileage rate changed on July 1.</li>
       </ul>`,
     matters: {
       heading: 'Why this is on a chamber website',
@@ -423,16 +456,16 @@ const ENTRIES = [
     id: 'tax-iowa',
     group: 'tax',
     added: '2026-09-01',
-    updated: '2026-10-12',
+    updated: '2026-12-28',
     topics: ['tax'],
-    title: 'Iowa taxes: income, sales, and what is on the ballot',
+    title: 'Iowa taxes: income, sales, and property',
     meta: 'State level',
-    plain: 'Iowa income tax is a flat 3.8%. The window to protest your property assessment is April 2 to April 30. There is also a tax question on the November ballot.',
+    plain: 'Iowa income tax is a flat 3.8%. The window to protest your property assessment is April 2 to April 30. Voters also made future income tax increases harder to pass.',
     body: `
       <p><strong>Income tax.</strong> Iowa moved to a flat individual rate of 3.8%. For pass-through owners, your business income flows onto your personal return, so this rate is the one that hits you.</p>
       <p><strong>Sales tax and withholding.</strong> Registration, filing schedules, and permits all run through the Iowa Department of Revenue. Filing frequency depends on your volume and can change, so check your notices rather than assuming last year's schedule still applies.</p>
       <p><strong>Property tax.</strong> The 2026 overhaul is covered in the New Laws section. If you own a commercial building or apartments, read that one too.</p>
-      <p><strong>On the November ballot.</strong> A constitutional amendment would require a two thirds vote of the Legislature to raise income tax rates, instead of a simple majority. See the Ballot section for the arguments on both sides.</p>`,
+      <p><strong>The new amendment.</strong> Voters approved Amendment 1 on November 3. Raising income tax rates now takes two thirds of each chamber of the Legislature. See the Results section for details.</p>`,
     matters: {
       heading: 'Put these four dates in your calendar right now',
       html: `
@@ -484,6 +517,45 @@ const ENTRIES = [
       { label: 'Free business counseling', publisher: "America's SBDC Iowa", url: 'https://iowasbdc.org/' },
       { label: 'Coaching and small business loans', publisher: 'The Iowa Center', url: 'https://theiowacenter.org/' },
       { label: 'Recognize tax scams and fraud', publisher: 'IRS', url: 'https://www.irs.gov/newsroom/tax-scamsconsumer-alerts' },
+    ],
+  },
+
+  {
+    id: 'bills-returning-2027',
+    group: 'law',
+    added: '2026-09-01',
+    updated: '2026-12-28',
+    topics: ['tax', 'workforce', 'development'],
+    title: 'What to watch when the session starts January 11',
+    meta: '2027 legislative session. Nothing here is law yet.',
+    plain: 'Property taxes and TIF are already back on the table. Right to repair, energy costs, and penny rounding died in 2026 and could return. The best time to speak up is before January 11.',
+    body: `
+      <p><strong>Already being talked about:</strong></p>
+      <ul>
+        <li><strong>Changes to the new property tax law.</strong> Democratic leaders want to revisit it this session, including the TIF limits. Republican leaders on the issue say it needs time to work first. Both sides have talked about taking another look at older TIF districts.</li>
+        <li><strong>House Republican priorities.</strong> Released December 10. Tax breaks for homeowners and working families, a sales tax break aimed at rural housing, keeping graduates in Iowa, and rules for taxing and regulating data centers.</li>
+        <li><strong>Wages.</strong> Gov.-elect Sand has proposed raising wages, and Democratic leaders say it is a priority.</li>
+      </ul>
+      <p><strong>Failed in 2026 and could come back:</strong></p>
+      <ul>
+        <li><strong>Right to repair.</strong> Would have required farm equipment makers to sell parts, tools, and software to independent repair shops and owners. It passed the House 70 to 18 and stalled in the Senate.</li>
+        <li><strong>Energy costs.</strong> A package of changes to utility and energy rules for employers.</li>
+        <li><strong>Penny rounding.</strong> Rounding cash transactions at the register.</li>
+      </ul>`,
+    matters: {
+      heading: 'What this means for you',
+      html: `
+        <p>TIF is the one to watch in Polk City. It is how a small city makes the numbers work on a commercial project. Any change to those limits, in either direction, affects what gets built here.</p>
+        <p>Once a bill is moving, your legislator has usually already picked a side. Ours are both new, so an early call goes further than usual. Tell the chamber too. Real examples from real members are what make the case.</p>`,
+    },
+    sources: [
+      { label: 'Lawmakers split on changing the property tax law', publisher: "N'West Iowa Review", url: 'https://www.nwestiowa.com/sentinel/iowa-lawmakers-diverge-let-tax-policy-settle-or-figure-out-tweaks-this-session/article_ef9351d4-e91b-47ea-81b2-90405270e459.html' },
+      { label: 'Both parties on older TIF districts', publisher: 'Yahoo News', url: 'https://www.yahoo.com/news/politics/articles/iowa-lawmakers-consider-further-property-230200015.html' },
+      { label: 'House Republican agenda for 2027', publisher: 'KTIV', url: 'https://www.ktiv.com/2026/12/10/iowa-house-republicans-unveil-2027-legislative-agenda/' },
+      { label: 'What the new law means for small town budgets', publisher: 'Iowa Public Radio', url: 'https://www.iowapublicradio.org/state-government-news/2026-12-03/iowas-property-tax-small-town-budgets-2027-legislative-session' },
+      { label: 'Right to repair vote in the House', publisher: 'Iowa Public Radio', url: 'https://www.iowapublicradio.org/state-government-news/2026-04-28/right-to-repair-farm-equipment-bill-passes-iowa-house' },
+      { label: 'Bills that did not make it in 2026', publisher: 'NFIB Iowa', url: 'https://www.nfib.com/news/news/the-iowa-legislative-session-recap/' },
+      { label: 'Find and contact your legislators', publisher: 'Iowa Legislature', url: 'https://www.legis.iowa.gov/legislators/find' },
     ],
   },
 
@@ -608,47 +680,22 @@ const ENTRIES = [
     id: 'cdl-english-sf2426',
     group: 'law',
     added: '2026-09-01',
-    updated: '2026-10-12',
+    updated: '2026-12-28',
     topics: ['workforce'],
-    title: 'New English test for commercial drivers',
-    meta: 'Senate File 2426, testing starts by March 1, 2027',
-    plain: 'By March 1, 2027, anyone getting or renewing a CDL will have to pass an English test. Employers can already be fined $10,000 per driver who does not meet the federal English standard.',
-    body: `<p>Starting by March 1, 2027, or sooner if the DOT finishes its new records system, anyone applying for or renewing a CDL or learner's permit will have to pass a computer-based English test.</p>
+    title: 'New English test for commercial drivers starts January 19',
+    meta: 'Senate File 2426. Testing starts January 19, 2027.',
+    plain: 'Starting January 19, 2027, anyone getting or renewing a CDL has to pass an English test. That is earlier than the March 1 date in the law. Employers can already be fined $10,000 per driver who does not meet the federal English standard.',
+    body: `<p>The Iowa DOT has set the start date. Beginning January 19, 2027, anyone applying for, renewing, transferring, or upgrading a CDL or learner's permit has to pass the test first. The law allowed until March 1.</p>
+      <p>It is 30 multiple choice questions on a computer, with 20 minutes to finish and 80% to pass. A driver who fails can try again as soon as the next day. Once you pass, you never have to take it again.</p>
       <p>Drivers already have to meet the federal English standard, and the penalties are in place now. A driver who does not meet it faces a serious misdemeanor and a $1,000 fine. A carrier faces a $10,000 fine per driver and can be ordered off the road in Iowa.</p>`,
     matters: {
       heading: 'What this means for you',
-      html: `<p>If you hire drivers for trucking, delivery, construction, or farm work, the fine lands on you, not just the driver. Check your current drivers now, and build the test into hiring and renewal plans before March. Finding drivers was already hard.</p>`,
+      html: `<p>If you hire drivers for trucking, delivery, construction, or farm work, the fine lands on you, not just the driver. Find out which of your drivers have a CDL renewal coming up, because anyone renewing on or after January 19 needs to pass first. Build the test into your hiring timeline too.</p>`,
     },
     sources: [
+      { label: 'Test start date, format, and passing score', publisher: 'Iowa DOT', url: 'https://iowadot.gov/drivers-licenses-ids/commercial-drivers/get-cdl/cdl-testing' },
       { label: 'The law as passed', publisher: 'Iowa Legislature', url: 'https://www.legis.iowa.gov/docs/publications/LGE/91/SF2426.pdf' },
       { label: 'Notable bills from this session', publisher: 'Iowa Capital Dispatch', url: 'https://iowacapitaldispatch.com/2026/05/04/the-2026-legislative-session-is-over-heres-what-passed-failed-and-what-is-already-iowa-law/' },
-    ],
-  },
-
-  {
-    id: 'bills-returning-2027',
-    group: 'law',
-    added: '2026-09-01',
-    updated: '2026-10-12',
-    topics: ['tax', 'workforce', 'development'],
-    title: 'Three bills that failed and will probably be back',
-    meta: 'Did not pass in 2026. Speak up before January.',
-    plain: 'Right to repair, energy costs, and penny rounding all died this year. Lawmakers usually try again. Now is when your opinion counts.',
-    body: `
-      <ul>
-        <li><strong>Right to repair.</strong> Would have required farm equipment makers to sell parts, tools, and software to independent repair shops and owners. Would affect equipment dealers, repair shops, and farms.</li>
-        <li><strong>Energy costs.</strong> A package of changes to utility and energy rules for employers.</li>
-        <li><strong>Penny rounding.</strong> Rounding cash transactions at the register.</li>
-      </ul>`,
-    matters: {
-      heading: 'What this means for you',
-      html: `
-        <p>Bills that fail one year usually come back the next. If one of these would change how you operate, say so now. Once the session starts in January and a bill is moving, your legislator has usually already picked a side.</p>
-        <p>Tell the chamber, and tell your legislator yourself. The lookup tools at the top of this page will find their contact information in about a minute.</p>`,
-    },
-    sources: [
-      { label: 'Bills that did not make it', publisher: 'NFIB Iowa', url: 'https://www.nfib.com/news/news/the-iowa-legislative-session-recap/' },
-      { label: 'Find and contact your legislators', publisher: 'Iowa Legislature', url: 'https://www.legis.iowa.gov/legislators/find' },
     ],
   },
 
@@ -688,19 +735,20 @@ const ENTRIES = [
     id: 'grants-training-staff',
     group: 'grants',
     added: '2026-09-01',
-    updated: '2026-10-12',
+    updated: '2026-12-28',
     referrals: 'hr',
     topics: ['money', 'workforce'],
     title: 'Money to train the people you already have',
     meta: 'Iowa Workforce Development and IEDA. Ongoing.',
-    plain: 'Smaller manufacturers can get up to 80% of training costs back through a new program, if a new round opens. Other programs cover apprenticeships and training your existing staff. This is the most overlooked money on this page.',
+    plain: 'Smaller manufacturers can get up to 80% of training costs back, and the program is taking applications now. Other programs cover apprenticeships and training your existing staff. This is the most overlooked money on this page.',
     body: `
-      <p><strong>AMP'D Iowa.</strong> Advanced Manufacturing Pathways Development is a new program funded by a $4.7 million federal grant. It opened June 29, 2026, and the first application deadline was July 24, 2026. The state does not show a new round yet, so call Iowa Workforce Development before you plan around it.</p>
+      <p><strong>AMP'D Iowa.</strong> Advanced Manufacturing Pathways Development is a new program paid for with federal money. <strong>It is open now.</strong> The state takes applications on a rolling basis for as long as the money lasts. The first awards came out in October: about $1.39 million to 16 businesses.</p>
       <p>Manufacturers with fewer than 250 full-time employees get <strong>80% of training costs</strong> back. Those with 250 to 499 get 65%, and 500 or more get 50%. The cap is $4,000 per employee and $250,000 per employer. The state pays in two parts: when training ends, and after the worker stays six months. It covers new hires and people already on your payroll. You need a manufacturing industry code (NAICS 31 to 33) and an Iowa location, the job has to be on the federal list of eligible occupations, and you cannot have had permanent layoffs in the last six months. Applications are on IowaGrants.gov.</p>
       <p>Several longer-running programs help with the same problem.</p>
       <ul>
         <li><strong>Iowa Jobs Training Program, known as 260F.</strong> Helps pay to train employees you already have. Now run by Iowa Workforce Development. It is for businesses that manufacture, process, assemble, or do research and development. Retail, health care, and professional services businesses cannot use it.</li>
-        <li><strong>Registered Apprenticeship.</strong> Yearly grants for businesses that already sponsor a registered apprenticeship program, covering more than 1,000 occupations. Not just the building trades. The last window ran January 2 to February 2, 2026. Set up your program first, then apply in January.</li>
+        <li><strong>Registered Apprenticeship.</strong> Yearly grants for businesses that already sponsor a registered apprenticeship program, covering more than 1,000 occupations. Not just the building trades. The 2026 window ran January 2 to February 2. We did not find 2027 dates posted when we checked December 28, so watch the page closely in January.</li>
+        <li><strong>LaunchRA.</strong> State incentives for employers starting a brand new Registered Apprenticeship program. The state lists more than $1 million available.</li>
         <li><strong>Internship programs.</strong> The state's two internship grants, for innovative businesses and for STEM roles, are both closed for the year that runs July 2026 to June 2027 because the Legislature changed their funding. Check back next year.</li>
         <li><strong>Community College Consortium, part of the 260F program.</strong> For training projects where two or more businesses go in together. The same retail, health care, and professional services exclusion applies.</li>
         <li><strong>Child care grants for employers.</strong> Iowa Workforce Development has run Child Care Business Incentive Grants in past years to help employers expand child care for their workers. They are not open now, but watch for a new round given how tight local capacity is.</li>
@@ -709,11 +757,12 @@ const ENTRIES = [
       heading: 'Why this fits Polk City',
       html: `
         <p>Most Polk City businesses are too small to run a training budget. These programs are built for exactly that situation, and most apply to people already on your payroll, not just new hires. Be aware that most of them are aimed at manufacturing and similar work.</p>
-        <p>If you are a smaller manufacturer, call about AMP'D first. An 80% reimbursement is a better deal than almost anything else on this page, so it is worth asking when the next round opens.</p>
+        <p>If you are a smaller manufacturer, call about AMP'D first. An 80% reimbursement is a better deal than almost anything else on this page, and the money can run out, so do not sit on it.</p>
         <p>The consortium option is worth a look for the chamber itself. If several members need similar training, going in together may unlock money none of you could get alone. Tell the chamber if that interests you.</p>`,
     },
     sources: [
       { label: "AMP'D Iowa rules and eligibility", publisher: 'Iowa Workforce Development', url: 'https://workforce.iowa.gov/opportunities/grants/ampd' },
+      { label: 'Apprenticeship funding, including LaunchRA', publisher: 'Iowa Workforce Development', url: 'https://workforce.iowa.gov/apprenticeship/funding' },
       { label: 'All Iowa Workforce Development grants', publisher: 'Iowa Workforce Development', url: 'https://workforce.iowa.gov/opportunities/grants' },
       { label: 'Training and workforce funding programs', publisher: 'Opportunity Iowa', url: 'https://opportunityiowa.gov/business/financial-assistance' },
     ],
@@ -764,16 +813,16 @@ const ENTRIES = [
     id: 'grants-food-and-farm',
     group: 'grants',
     added: '2026-09-01',
-    updated: '2026-10-12',
+    updated: '2026-12-28',
     topics: ['money', 'development'],
     title: 'Food, farm, and anything you make from Iowa products',
-    meta: 'Choose Iowa Value-Added Grants. Window opens Dec. 1, 2026, closes Jan. 15, 2027.',
+    meta: 'Choose Iowa Value-Added Grants. Open now. Closes at noon on January 15, 2027.',
     plain: 'Up to $25,000 for equipment, a commercial kitchen, or an on-farm store. You have to match it dollar for dollar, and small and medium businesses get preference.',
     body: `
       <p>The Iowa Department of Agriculture runs cost-share grants to help businesses sell more Iowa agricultural products, either by producing more or by reaching new markets.</p>
       <p><strong>What it covers:</strong> equipment used to produce value-added agricultural products, an on-farm store or commercial kitchen, and food hub development or expansion.</p>
       <p><strong>The rules:</strong> up to $25,000. You must match the grant one to one from private sources, in cash, financing or other grant funds. In-kind contributions do not count. You cannot start the project or buy anything until the grant agreement is signed, and it has to finish within 12 months. Preference goes to small and medium businesses, meaning up to 250 full-time employees. Applications are scored and you need at least 70 points to be considered.</p>
-      <p><strong>The timing.</strong> The next window opens December 1, 2026 and closes at noon on January 15, 2027. Winners are expected in late March. That is a short window over the holidays, so decide in November, not December.</p>
+      <p><strong>The timing.</strong> Applications are open now and close at noon on Friday, January 15, 2027. Winners are expected in late March. You need your match lined up and enough detail to score 70 points, so start this week.</p>
       <p><strong>An important exception.</strong> Meat and dairy processing projects are <em>not</em> eligible for this grant. They have their own separate programs, the Butchery Innovation Grant and the Dairy Innovation Grant, on the same website.</p>`,
     matters: {
       heading: 'Who this actually fits here',
@@ -791,15 +840,15 @@ const ENTRIES = [
     id: 'grants-manufacturers-and-startups',
     group: 'grants',
     added: '2026-09-01',
-    updated: '2026-10-12',
+    updated: '2026-12-28',
     topics: ['money', 'development'],
     title: 'Manufacturers, inventors, and anyone selling overseas',
     meta: 'CIRAS, IEDA Innovation Continuum, and STEP',
-    plain: 'Technology grants up to $75,000 for manufacturers, up to $75,000 for federal research applications, and help with the cost of finding customers in other countries. The manufacturing assessment window is open now.',
+    plain: 'Technology grants up to $75,000 for manufacturers, up to $75,000 for federal research applications, and help with the cost of finding customers in other countries. The manufacturing grant opens January 4, but only if you already asked for an assessment.',
     body: `
       <p><strong>Manufacturing 4.0 Technology Investment Program.</strong> Grants of up to $75,000 over the life of the business, for smart manufacturing equipment and connected-technology hardware or software.</p>
       <p>The conditions are specific. You need a <strong>1 to 1 cash match</strong>, from a private source. In-kind does not count. You need a manufacturing industry code (NAICS 31 to 33), 3 to 124 full-time employees across all locations, at least 51% of revenue from selling manufactured goods, at least three years in operation, and good standing with the Iowa Department of Revenue. Failure on that last one is an automatic denial.</p>
-      <p><strong>The timing trap on this one is brutal.</strong> A CIRAS assessment from Iowa State is required and must be submitted with the application. But the window to <em>request</em> the assessment closes months before applications open. <strong>For the next round, you can request a CIRAS assessment from September 8 through November 20, 2026.</strong> Applications open January 4, 2027 and close January 29, 2027 on IowaGrants.gov. If you wait until you see applications open, you have missed it.</p>
+      <p><strong>The timing trap on this one is brutal.</strong> A CIRAS assessment from Iowa State is required and must be submitted with the application. But the window to <em>request</em> the assessment closes months before applications open. <strong>For this round, that window closed November 20, 2026.</strong> If you got your request in, applications open January 4, 2027 and close January 29, 2027 on IowaGrants.gov. If you did not, this round is out of reach. Last fall's request window opened September 8, so put early September on your calendar and check for the next one.</p>
       <p><strong>America's Seed Fund support.</strong> If you are going after a federal SBIR or STTR research grant, Iowa will put in up to $75,000. That is $50,000 once you win a phase one award and another $25,000 when you submit a phase two proposal.</p>
       <p><strong>The Iowa Innovation Continuum.</strong> Five state-backed funds that invest in Iowa companies through loans or royalty agreements rather than plain grants. These are for technology and high growth businesses, not Main Street retail.</p>
       <p><strong>Export help.</strong> IEDA's export programs, partly paid for by the federal STEP grant, pay back 75% of some costs, up to $8,000. That covers trade shows abroad, U.S. trade shows with a lot of foreign buyers, and translating your website or marketing for another country. They are only for selling outside the United States, not to other states. Apply at least 45 days before the event.</p>`,
@@ -807,7 +856,7 @@ const ENTRIES = [
       heading: 'Be honest about whether this is you',
       html: `
         <p>Most of these are not for a retail shop or a service business. They are for manufacturers, product companies, and technology startups.</p>
-        <p>The manufacturing grants are the most likely fit for a Polk City area member. If you make something in a building with equipment in it, the CIRAS assessment is worth the call regardless of whether you apply, and the request window closes November 20.</p>`,
+        <p>The manufacturing grants are the most likely fit for a Polk City area member. If you make something in a building with equipment in it, the CIRAS assessment is worth the call even if you never apply.</p>`,
     },
     sources: [
       { label: 'Manufacturing 4.0 rules, match and deadlines', publisher: 'Opportunity Iowa', url: 'https://opportunityiowa.gov/business/financial-assistance/manufacturing-40-technology-investment' },
@@ -821,26 +870,26 @@ const ENTRIES = [
     id: 'grants-nonprofit-and-community',
     group: 'grants',
     added: '2026-09-01',
-    updated: '2026-10-12',
+    updated: '2026-12-28',
     topics: ['money', 'development'],
     title: 'Community project money, and the catch on it',
-    meta: 'Prairie Meadows and Polk County. Applications open December, close late February.',
+    meta: 'Polk County is open now through February 28. Prairie Meadows runs January 4 to February 26.',
     plain: 'There is a lot of casino-funded grant money in Polk County, from $100 up to $1 million. Read this before you get excited: it is for nonprofits, not for-profit businesses.',
     body: `
       <p>Since 1989, Polk County and Prairie Meadows have put more than $1.8 billion back into the community through grant programs. There are two related tracks.</p>
-      <p><strong>Prairie Meadows grants.</strong> Community Betterment Grants run from $100 to $99,999 for small and medium projects. Legacy Grants run from $100,000 to $1 million for large signature projects. Applications typically open in December and close at the end of February. Categories include arts and culture, economic development, education, and health and human services.</p>
-      <p><strong>Polk County grants.</strong> Funded from the county's share of Prairie Meadows profits and awarded by the Board of Supervisors. Community Betterment Grants run $500 to $10,000, and you apply December 1 to February 28. Community Development Grants for larger projects run $15,000 to $100,000, and you apply July 1 to August 31.</p>
+      <p><strong>Prairie Meadows grants.</strong> Community Betterment Grants run from $100 to $99,999 for small and medium projects. Legacy Grants run from $100,000 to $1 million for large signature projects. Applications for 2027 open January 4 and close February 26. Categories include arts and culture, economic development, education, and health and human services.</p>
+      <p><strong>Polk County grants.</strong> Funded from the county's share of Prairie Meadows profits and awarded by the Board of Supervisors. Community Betterment Grants run $500 to $10,000, and you apply December 1 to February 28, so that window is open now. Community Development Grants for larger projects run $15,000 to $100,000, and you apply July 1 to August 31.</p>
       <p><strong>The eligibility catch.</strong> Applicants must be nonprofits with IRS tax-exempt status, or a city, county, public school district, or church. A for-profit business cannot apply directly. Legacy Grant projects must be mainly in Polk or a nearby county. Organizations under religious management are not eligible for the county program under state law.</p>`,
     matters: {
       heading: 'How a business actually uses this',
       html: `
         <p>You cannot apply for your storefront. But the chamber is a nonprofit, and so are most of the community organizations you work with. Projects that improve the business district, fund a community event, or build shared infrastructure can go through one of those.</p>
         <p>One warning worth having. Demand for county betterment grants has tripled in recent years, and the county saw its highest volume of declined requests in at least fifteen years. Assume it is competitive and apply early.</p>
-        <p>If you have a project idea that would help Polk City businesses generally, bring it to the chamber before the December window opens. Putting it together takes longer than people think.</p>`,
+        <p>If you have a project idea that would help Polk City businesses generally, bring it to the chamber in early January. Both windows close at the end of February, and putting an application together takes longer than people think.</p>`,
     },
     sources: [
-      { label: 'Prairie Meadows grant programs and deadlines', publisher: 'Prairie Meadows', url: 'https://www.prairiemeadows.com/' },
-      { label: 'Polk County community grants', publisher: 'Polk County', url: 'https://communitygrants.polkcountyiowa.gov/' },
+      { label: 'Prairie Meadows grant programs and deadlines', publisher: 'Prairie Meadows', url: 'https://www.prairiemeadows.com/about-us/grant-programs' },
+      { label: 'Polk County community grants', publisher: 'Polk County', url: 'https://communitygrants.polkcountyiowa.gov/ProgramInformation' },
       { label: 'Reporting on rising demand for county grants', publisher: 'Axios Des Moines', url: 'https://www.axios.com/local/des-moines/2025/06/24/polk-county-grant-rules-demand-triples' },
     ],
   },
@@ -874,6 +923,7 @@ const ENTRIES = [
   {
     id: 'voting-dates-2026',
     group: 'ballot',
+    archived: true,
     added: '2026-10-12',
     topics: ['elections'],
     title: 'Voting dates and deadlines for November 3',
@@ -899,30 +949,38 @@ const ENTRIES = [
   },
 
   {
-    id: 'income-tax-amendment-sjr11',
+    id: 'state-legislature-races',
     group: 'ballot',
     added: '2026-09-01',
-    updated: '2026-10-12',
-    topics: ['tax', 'elections'],
-    title: 'Ballot question: make income tax increases harder',
-    meta: 'Constitutional Amendment 1 on the back of your ballot. It started as Senate Joint Resolution 11.',
-    plain: 'A yes vote would change the state constitution so raising the individual or corporate income tax rate, or creating a new state income tax, needs two thirds of each chamber instead of a simple majority. Local option taxes are not covered.',
+    updated: '2026-12-28',
+    topics: ['elections', 'tax'],
+    title: 'Your new state legislators: Sen. Wes Enos and Rep. Austin Stubbs',
+    meta: 'Senate District 23 and House District 45. Session starts January 11.',
+    plain: 'Both are Republicans who won open seats, and neither has served in the Legislature before. Both landed on committees that matter to local business.',
     body: `
-      <p>Right now, lawmakers can raise income tax rates with a simple majority vote. This change would require two thirds of both chambers to agree instead. It covers individual and corporate income tax rates and any new state income tax. It does not cover local option taxes.</p>
-      <p>Look for it on the back of the ballot, listed as Constitutional Amendment 1.</p>
-      <p>It already passed the Legislature twice, which is what puts it in front of voters. The final vote in the House was 57 to 21 on May 3.</p>
-      <p>Some background worth having. Iowa's income tax is currently a flat 3.8%. Next year's state budget is $9.6 billion. It plans to spend about $1.2 billion more than it takes in, covered by drawing down a savings fund.</p>`,
+      <p>Polk City sits in <strong>Iowa Senate District 23</strong> and <strong>Iowa House District 45</strong>. Neither race had an incumbent, so both winners are new.</p>
+
+      <h4>Senate District 23: Wes Enos (Republican)</h4>
+      <p>Enos is a former Bondurant City Council member. He defeated Tony Thompson (Democrat), a farmer and business owner from Elkhart. In the Polk County count, Enos had 52.30% and Thompson had 47.57%. The district also reaches into Dallas County, so the full total is a little different. Enos replaces Jack Whitver, who did not run again.</p>
+      <p><strong>His committees:</strong> vice chair of Local Government, and vice chair of the budget panel for economic development. He also sits on Commerce, Ways and Means, State Government, Workforce, and Health and Human Services. Ways and Means is where tax bills go.</p>
+
+      <h4>House District 45: Austin Stubbs (Republican)</h4>
+      <p>Stubbs defeated Kendra Haug (Democrat), 57.63% to 42.20% in the Polk County count. He won the June primary over four-term Rep. Brian Lohse.</p>
+      <p><strong>His committees:</strong> vice chair of Health and Human Services. He also sits on Commerce, Veterans Affairs, and the budget panel for the justice system.</p>`,
     matters: {
-      heading: 'Both sides, plainly',
+      heading: 'Why this is the most important thing on this page for the chamber',
       html: `
-        <p><strong>Supporters say</strong> it locks in low taxes for the long run, so businesses can plan without worrying about a future increase.</p>
-        <p><strong>Opponents say</strong> it ties the hands of future lawmakers if the economy turns. They point at the gap between spending and revenue as a sign the state may need flexibility sooner than people think.</p>
-        <p>For a business owner, the question underneath this is where the money comes from instead. If income taxes get hard to raise, pressure usually shifts to sales taxes, fees, and property taxes. Property taxes were just capped at the local level. Worth thinking about these two changes together.</p>`,
+        <p>Nobody representing Polk City at the Statehouse has held the job before. That is an opening. A new legislator's first year is when they are most open to hearing from constituents.</p>
+        <p>The committee seats help. Local Government and Ways and Means are the kind of committees where changes to the property tax cap and TIF get worked out. Those are the two issues that decide how easily Polk City can land commercial projects.</p>
+        <p>They have already started showing up. Enos introduced himself to the Polk City Council on November 23, and Stubbs was on the council's December 14 agenda.</p>
+        <p>Neither one arrives already knowing our commercial development problem or our 90 to 10 tax base. Someone has to tell them, and the best time is before January 11.</p>`,
     },
     sources: [
-      { label: 'Official ballot wording, Polk City sample ballot', publisher: 'Polk County Auditor', url: 'https://www.polkcountyiowa.gov/media/jwwhzzpy/polk_city_1-sample.pdf' },
-      { label: 'The amendment, the vote, and the budget picture', publisher: 'NFIB Iowa', url: 'https://www.nfib.com/news/news/the-iowa-legislative-session-recap/' },
-      { label: 'Sample ballots and election dates', publisher: 'Polk County Auditor', url: 'https://www.polkcountyiowa.gov/county-auditor/election/' },
+      { label: 'Polk County results for Senate District 23 and House District 45', publisher: 'Polk County Election Office', url: 'https://www.polkelectionia.gov/ElectionNight' },
+      { label: 'Full 2027 committee lists for both chambers', publisher: 'BrownWinick', url: 'https://www.brownwinick.com/insights/governor-elect-rob-sand-announces-additional-administration-appointments-legislative-committee-assignments-announced' },
+      { label: 'House committee leadership', publisher: 'Iowa House Republicans', url: 'https://www.iowahouserepublicans.com/speaker_grassley_announces_committee_leadership_92ga' },
+      { label: 'Senate committee assignments', publisher: 'KIOW', url: 'https://kiow.com/2026/12/07/iowa-senate-committee-assignments-announced/' },
+      { label: 'Find your legislators by address', publisher: 'Iowa Legislature', url: 'https://www.legis.iowa.gov/legislators/find' },
     ],
   },
 
@@ -930,50 +988,54 @@ const ENTRIES = [
     id: 'governor-race',
     group: 'ballot',
     added: '2026-09-01',
-    updated: '2026-10-12',
+    updated: '2026-12-28',
     topics: ['elections', 'tax'],
-    title: 'Governor: an open seat for the first time in 20 years',
-    meta: 'Zach Lahn (R) and Rob Sand (D). Rated lean Democratic.',
-    plain: 'Kim Reynolds is not running again. Whoever wins sets the tax and business agenda for the next four years.',
+    title: 'Governor: Rob Sand won, and takes office in January',
+    meta: 'Rob Sand (D) defeated Zach Lahn (R). Public swearing-in January 15.',
+    plain: 'Rob Sand, the state auditor, won the open seat. Republicans kept both chambers of the Legislature, so the two parties will have to agree for a bill to become law.',
     body: `
-      <p>Gov. Kim Reynolds is not running for a third term. This is Iowa's first open race for governor since 2006.</p>
-      <p>Zach Lahn is a businessman and farmer. He won a five way Republican primary on June 2 by less than one percentage point over Congressman Randy Feenstra, 37.8% to 37.0%.</p>
-      <p>Rob Sand is the state auditor and the only Democrat currently holding a statewide office in Iowa. He ran unopposed in his primary.</p>
-      <p>The Cook Political Report, which rates races nationally, moved this race from toss-up to lean Democratic in August.</p>`,
+      <p>Rob Sand (Democrat) won with 55.5% to Zach Lahn's 44.4%, according to the Associated Press. The vote is certified. Gov. Kim Reynolds did not run again.</p>
+      <p>Sand's public swearing-in is Friday, January 15, 2027. Dave Muhlbauer will be lieutenant governor.</p>
+      <p>Republicans kept the Legislature. The House will be 56 Republicans and 44 Democrats. The Senate will be 32 Republicans and 18 Democrats. Iowa has had a Republican governor and a Republican Legislature since 2017. That ends in January.</p>
+      <p>One thing is not changing. Debi Durham stays on as director of the Iowa Economic Development Authority, the agency behind many of the programs in our Grants section.</p>`,
     matters: {
       heading: 'Why it matters for business',
       html: `
-        <p>The governor drives the tax agenda. How the new property tax law gets carried out, and whether the state changes its business incentives, both run through that office.</p>
-        <p>There is also a practical angle. A competitive race means both campaigns want local audiences between now and November. If you would like a candidate to come talk to Polk City businesses, this is the year to ask. Tell the chamber.</p>`,
+        <p><strong>Divided government changes how bills move.</strong> In most cases a bill now needs both the Republican Legislature and the Democratic governor to agree.</p>
+        <p><strong>The veto matters again.</strong> Overriding a veto takes two thirds of each chamber. In the House that is 67 votes, and Republicans will have 56.</p>
+        <p><strong>Expect slower, more negotiated change.</strong> That can cut both ways for a business. Fewer surprises, but also fewer quick fixes.</p>`,
     },
     sources: [
-      { label: 'Who is running, and past results', publisher: 'Ballotpedia', url: 'https://ballotpedia.org/Iowa_gubernatorial_and_lieutenant_gubernatorial_election,_2026' },
-      { label: 'How the primary finished', publisher: 'Iowa Capital Dispatch', url: 'https://iowacapitaldispatch.com/2026/06/02/rep-randy-feenstra-concedes-to-zach-lahn-in-2026-iowa-gop-gubernatorial-primary/' },
-      { label: 'Where the Republican candidates stood', publisher: 'Iowa Public Radio', url: 'https://www.iowapublicradio.org/political-news/2026-05-15/2026-iowa-governors-race-republican-primary-candidates' },
+      { label: 'Inauguration schedule', publisher: 'Sand-Muhlbauer Inaugural Committee', url: 'https://www.iowaforall.com/news/sand-muhlbauer-inaugural-committee-announces-inauguration-schedule/' },
+      { label: 'Governor race overview and results', publisher: 'Ballotpedia', url: 'https://ballotpedia.org/Iowa_gubernatorial_and_lieutenant_gubernatorial_election,_2026' },
+      { label: 'The new Legislature, seat by seat', publisher: 'MultiState', url: 'https://www.multistate.us/elections/state/iowa' },
+      { label: 'Administration appointments so far', publisher: 'BrownWinick', url: 'https://www.brownwinick.com/insights/governor-elect-rob-sand-announces-additional-administration-appointments-legislative-committee-assignments-announced' },
     ],
   },
 
   {
-    id: 'senate-race',
+    id: 'income-tax-amendment-sjr11',
     group: 'ballot',
     added: '2026-09-01',
-    updated: '2026-10-12',
-    topics: ['elections'],
-    title: 'U.S. Senate: another open seat',
-    meta: 'Ashley Hinson (R), Josh Turek (D), Thomas Laehn (L)',
-    plain: 'Joni Ernst is retiring. The race is close, and the farm economy is the issue driving it.',
+    updated: '2026-12-28',
+    topics: ['tax', 'elections'],
+    title: 'Tax amendment passed: income tax increases now need two thirds',
+    meta: 'Constitutional Amendment 1. It started as Senate Joint Resolution 11.',
+    plain: 'Iowa voters approved it. Raising the individual or corporate income tax rate, or creating a new state income tax, now takes two thirds of each chamber instead of a simple majority. Local option taxes are not covered.',
     body: `
-      <p>Sen. Joni Ernst is retiring after two terms. Ashley Hinson currently represents northeast Iowa in Congress. Josh Turek is a state representative.</p>
-      <p>In August, Cook Political Report moved this race from leaning Republican to a toss-up. They pointed to the farm economy and a tough national climate for Republicans. Recent polls show a close race. A Fox News poll taken September 24 to 28 had Turek at 49% and Hinson at 47% among likely voters, within the margin of error.</p>`,
+      <p>Amendment 1 passed statewide with 56.2% voting yes.</p>
+      <p>Polk County went the other way. In the county's own count, 51.34% voted no and 48.66% voted yes. The statewide total is what decides it.</p>
+      <p>Some background worth having. Iowa's individual income tax is a flat 3.8%. The current state budget is $9.6 billion. It plans to spend about $1.2 billion more than it takes in, covered by drawing down a savings fund.</p>`,
     matters: {
-      heading: 'Why it matters for business',
+      heading: 'What this means for you',
       html: `
-        <p>Tariffs and farm income are the live issue. When farm income drops, it hits equipment dealers, seed and fertilizer suppliers, trucking, and eventually the restaurants and shops those families spend money at. Central Iowa feels that before most places do.</p>
-        <p>A close Senate race also means candidates are unusually available for local events right now.</p>`,
+        <p>For planning purposes, a state income tax increase just got much harder to pass. Neither party holds two thirds of either chamber in 2027.</p>
+        <p>The question underneath this is where the money comes from if the budget gets tight. When income taxes are hard to raise, the pressure can shift to sales taxes, fees, and property taxes. Property taxes were just capped at the local level. Watch those three once the session starts.</p>`,
     },
     sources: [
-      { label: 'Who is running', publisher: 'Ballotpedia', url: 'https://ballotpedia.org/United_States_Senate_election_in_Iowa,_2026' },
-      { label: 'Background on the open seat', publisher: 'Ballotpedia News', url: 'https://news.ballotpedia.org/2026/08/06/turek-hinson-running-for-open-u-s-senate-seat-in-iowa-as-ernst-retires/' },
+      { label: 'Statewide result for Amendment 1', publisher: 'MultiState', url: 'https://www.multistate.us/elections/ballot-measures/iowa/2026-amendment-1-21150' },
+      { label: 'Polk County results, including the amendment', publisher: 'Polk County Election Office', url: 'https://www.polkelectionia.gov/ElectionNight' },
+      { label: 'The amendment, the vote, and the budget picture', publisher: 'NFIB Iowa', url: 'https://www.nfib.com/news/news/the-iowa-legislative-session-recap/' },
     ],
   },
 
@@ -981,74 +1043,48 @@ const ENTRIES = [
     id: 'congressional-district',
     group: 'ballot',
     added: '2026-09-01',
-    updated: '2026-10-12',
+    updated: '2026-12-28',
     topics: ['elections'],
-    title: 'U.S. House: Polk City is in the 3rd District',
-    meta: 'Zach Nunn (R) and Sarah Trone Garriott (D)',
-    plain: 'One of the closest House races in the country runs right through here. Nunn has held the seat since 2022. Trone Garriott is a state senator from West Des Moines.',
+    title: 'U.S. House, 3rd District: Sarah Trone Garriott won',
+    meta: 'Sarah Trone Garriott (D) defeated Rep. Zach Nunn (R). Changes hands January 3.',
+    plain: 'Polk City gets a new member of Congress on January 3. If you have an open case with Rep. Nunn\'s office, ask now how it gets handed off.',
     body: `
       <p>All of Polk County, including Polk City, is in Iowa's <strong>3rd</strong> Congressional District.</p>
-      <p><strong>Zach Nunn (Republican)</strong> is the incumbent, from Bondurant. He won the seat in 2022 by unseating Cindy Axne, and was reelected in 2024.</p>
-      <p><strong>Sarah Trone Garriott (Democrat)</strong> is a state senator from West Des Moines and an ordained Lutheran pastor who works on interfaith engagement for the Des Moines Area Religious Council. She won the June 2 primary. State Rep. Jennifer Konfrst had been running and dropped out in favor of her.</p>
-      <p>Analysts rate this as one of the most competitive House races in the country.</p>`,
+      <p><strong>Sarah Trone Garriott (Democrat)</strong> won with 53.5% to Zach Nunn's 46.2%, according to the Associated Press. The vote is certified.</p>
+      <p>Trone Garriott is a state senator from West Des Moines. Nunn, from Bondurant, has held the seat since 2023. The new Congress starts January 3, 2027.</p>`,
     matters: {
       heading: 'Why this office matters even if you never vote',
       html: `
-        <p>Your congressional office is who you call when a federal agency is sitting on something. A stuck permit, an SBA loan problem, an export question, a dispute with a federal contractor. That is casework, and every congressional office does it regardless of party.</p>`,
+        <p>Your congressional office is who you call when a federal agency is sitting on something. A stuck permit, an SBA loan problem, an export question, a dispute with a federal contractor. That is casework, and every congressional office does it regardless of party.</p>
+        <p><strong>If you have something open right now,</strong> call Rep. Nunn's office before January 3 and ask what happens to your case. After that, contact Rep. Trone Garriott's office.</p>`,
     },
     sources: [
-      { label: '3rd District race overview', publisher: 'Ballotpedia', url: 'https://ballotpedia.org/Iowa%27s_3rd_Congressional_District_election,_2026' },
-      { label: 'How analysts rate the 3rd District race', publisher: 'Cook Political Report', url: 'https://www.cookpolitical.com/house/race/483096' },
-      { label: 'Constituent services for the 3rd District', publisher: 'Office of Rep. Zach Nunn', url: 'https://nunn.house.gov/' },
+      { label: '3rd District race overview and results', publisher: 'Ballotpedia', url: 'https://ballotpedia.org/Iowa%27s_3rd_Congressional_District_election,_2026' },
+      { label: 'Constituent services until January 3', publisher: 'Office of Rep. Zach Nunn', url: 'https://nunn.house.gov/' },
       { label: 'District maps for Polk County', publisher: 'Polk County Auditor', url: 'https://www.polkcountyiowa.gov/county-auditor/election/election-maps/' },
     ],
   },
 
   {
-    id: 'state-legislature-races',
+    id: 'senate-race',
     group: 'ballot',
     added: '2026-09-01',
-    updated: '2026-10-12',
-    topics: ['elections', 'tax'],
-    title: 'Polk City gets a brand new state senator and a brand new state representative',
-    meta: 'Senate District 23 and House District 45, no incumbent in either',
-    plain: 'Both seats are open. Jack Whitver retired, and four-term Rep. Brian Lohse lost his June primary. Whoever wins in November will be new to the job, and new to us.',
+    updated: '2026-12-28',
+    topics: ['elections'],
+    title: 'U.S. Senate: Josh Turek won',
+    meta: 'Josh Turek (D) defeated Ashley Hinson (R) and Thomas Laehn (L)',
+    plain: 'Josh Turek, a state representative, won the seat Joni Ernst is leaving. He takes office in January.',
     body: `
-      <p>Polk City sits in <strong>Iowa Senate District 23</strong> and <strong>Iowa House District 45</strong>. Something unusual happened this year. Neither race has an incumbent on the November ballot.</p>
-
-      <h4>Senate District 23</h4>
-      <p>The district covers rural northern Polk County plus parts of eastern Polk and eastern Dallas counties, including Polk City, Alleman, Elkhart, Granger, Runnells, and parts of Grimes and Urbandale.</p>
-      <p>Jack Whitver of Grimes held the seat and served as Senate Majority Leader from 2018. He announced in September 2025 that he would not run again, citing ongoing treatment following a brain tumor diagnosis. Mike Bousselot, a state senator from Ankeny, won the June 2 Republican primary over Wes Enos, about 65% to 35%. Bousselot ended his campaign on August 14 to take a private sector job, and on August 19 the Republican Party named Enos as its nominee.</p>
-      <ul>
-        <li><strong>Wes Enos (Republican)</strong>, a former Bondurant City Council member.</li>
-        <li><strong>Tony Thompson (Democrat)</strong>, a farmer and business owner from Elkhart. He was unopposed in the primary.</li>
-      </ul>
-
-      <h4>House District 45</h4>
-      <p>The district includes Polk City, Bondurant, Mitchellville, part of Carlisle and nearby communities.</p>
-      <p>Brian Lohse of Bondurant had held the seat since 2019 and was running for a fifth term. He lost the June 2 Republican primary to Austin Stubbs by roughly 75% to 25%.</p>
-      <ul>
-        <li><strong>Austin Stubbs (Republican)</strong>.</li>
-        <li><strong>Kendra Haug (Democrat)</strong>. She was unopposed in the primary.</li>
-      </ul>
-      <p>Candidate profiles for House District 45 are linked below.</p>`,
+      <p>Josh Turek (Democrat) won with 50.5%. Ashley Hinson (Republican) had 46.3% and Thomas Laehn (Libertarian) had 3.1%, according to the Associated Press. The vote is certified.</p>
+      <p>He joins Sen. Chuck Grassley (Republican), so Iowa will have one senator from each party.</p>`,
     matters: {
-      heading: 'Why this is the most important thing on this page for the chamber',
+      heading: 'Why it matters for business',
       html: `
-        <p>Come January, nobody representing Polk City at the Statehouse will have held the job before. That has not happened here in a long time.</p>
-        <p>Everything in the New Laws section came out of these two chambers. The property tax cap, the TIF limits that make commercial development harder to finance, the child care program. Right to repair and the energy bill come back in January. All of it gets decided by people who, as of today, have no record on how any of it affects a business in Polk City.</p>
-        <p>That cuts both ways. There is no established relationship to lean on. There is also no fixed position to argue against. A new legislator's first year is when they are most open to hearing from constituents, and both winners will be looking for local footing.</p>
-        <p>Worth noting: nobody arrives already knowing our commercial development problem or our 90 to 10 tax base. Someone has to tell them, early.</p>
-        <p>That is the argument for the chamber having an advocacy function at all. If we wait until February, the session is already moving and positions are set.</p>`,
+        <p>Tariffs and farm income stay the issue to watch. When farm income drops, it hits equipment dealers, seed and fertilizer suppliers, trucking, and eventually the restaurants and shops those families spend money at.</p>
+        <p>A new senator is building a state staff in January. That is a good time for the chamber to introduce itself.</p>`,
     },
     sources: [
-      { label: 'House District 45 race overview', publisher: 'Ballotpedia', url: 'https://ballotpedia.org/Iowa_House_of_Representatives_District_45' },
-      { label: 'Three Iowa House incumbents lost their primaries', publisher: 'Iowa Capital Dispatch', url: 'https://iowacapitaldispatch.com/briefs/three-iowa-house-incumbents-lose-primary-elections/' },
-      { label: 'Wes Enos, the Republican nominee in Senate District 23', publisher: 'Des Moines Register', url: 'https://www.desmoinesregister.com/story/news/politics/elections/2026/08/19/wes-enos-republican-nominee-iowa-senate-district-23-election/91374099007/' },
-      { label: 'Official list of general election candidates', publisher: 'Iowa Secretary of State', url: 'https://sos.iowa.gov/sites/default/files/2026-08/2026%20General%20-%20Candidate%20List%20Database%20-%20All%20Elections_0.pdf' },
-      { label: 'Senate District 23 nominee change', publisher: 'KCRG', url: 'https://www.kcrg.com/2026/08/14/state-sen-mike-bousselot-ends-2026-campaign/' },
-      { label: 'Find your legislators by address', publisher: 'Iowa Legislature', url: 'https://www.legis.iowa.gov/legislators/find' },
-      { label: 'Look up your full sample ballot', publisher: 'Ballotpedia', url: 'https://ballotpedia.org/Polk_County_Sample_Ballot_(Iowa)' },
+      { label: 'Senate race overview and results', publisher: 'Ballotpedia', url: 'https://ballotpedia.org/United_States_Senate_election_in_Iowa,_2026' },
     ],
   },
 
@@ -1056,50 +1092,57 @@ const ENTRIES = [
     id: 'county-township-local-races',
     group: 'ballot',
     added: '2026-09-01',
-    updated: '2026-10-12',
+    updated: '2026-12-28',
     topics: ['elections'],
-    title: 'County offices, township officers, and judges',
-    meta: 'Also on the November 3 ballot',
-    plain: 'Polk City does not pick a county supervisor this year. But the county attorney, recorder, and treasurer are on everyone\'s ballot, along with three county boards and judges.',
+    title: 'Polk County: three new supervisors, and the county attorney reelected',
+    meta: 'New terms start in January',
+    plain: 'Three of the five county supervisors will be new. None of the three seats cover Polk City, but the whole board decides county taxes and grants that reach us.',
     body: `
-      <h4>County supervisor: not your district this year</h4>
-      <p>Three of the five seats on the Polk County Board of Supervisors are up, but none of them cover Polk City.</p>
+      <h4>Board of Supervisors</h4>
       <ul>
-        <li><strong>District 1:</strong> the southwest side of Des Moines, West Des Moines, Clive, and Windsor Heights. Supervisor Matt McCoy lost his June primary to John Forbes.</li>
-        <li><strong>District 4:</strong> east and southeast Des Moines, Pleasant Hill, Runnells, Camp Township, and Four Mile Township. Longtime supervisor Tom Hockensmith is retiring. Heather Jones-Brown (D) faces Alyson DeMoss (R).</li>
-        <li><strong>District 5:</strong> north and northwestern Des Moines, the East Village, and parts of downtown. Longtime supervisor Angela Connolly is retiring.</li>
+        <li><strong>District 1:</strong> John Forbes (Democrat) won with no opponent on the November ballot. He beat Supervisor Matt McCoy in the June primary.</li>
+        <li><strong>District 4:</strong> Heather Jones-Brown (Democrat) defeated Alyson DeMoss (Republican), 62.27% to 37.53%. She replaces Tom Hockensmith, who is retiring.</li>
+        <li><strong>District 5:</strong> Izaah Knox (Democrat) won with no opponent on the November ballot. He replaces Angela Connolly, who is retiring.</li>
       </ul>
-
-      <h4>Countywide offices, on every Polk County ballot</h4>
+      <h4>Countywide offices</h4>
       <ul>
-        <li><strong>County Attorney.</strong> Incumbent Kimberly Graham (Democrat) faces Jonah Dyer (Republican), a Des Moines defense lawyer named by a Republican convention in June.</li>
-        <li><strong>County Recorder.</strong> An open seat, since longtime recorder Julie Haggerty is retiring. Lisa J. Chiodo (Democrat) is unopposed. The recorder keeps permanent public records: birth, death and marriage certificates, and real estate documents.</li>
-        <li><strong>County Treasurer.</strong> Incumbent Mary L. Wells (Democrat) is unopposed.</li>
+        <li><strong>County Attorney.</strong> Kimberly Graham (Democrat) was reelected, 62.37% to 37.46% over Jonah Dyer (Republican).</li>
+        <li><strong>County Recorder.</strong> Lisa J. Chiodo (Democrat) won the open seat without an opponent.</li>
+        <li><strong>County Treasurer.</strong> Mary L. Wells (Democrat) was reelected without an opponent.</li>
       </ul>
-      <p>Your sample ballot will show exactly who appears.</p>
-
-      <h4>Everything else down the ballot</h4>
-      <ul>
-        <li><strong>Township officers.</strong> Trustee and clerk races appear only on ballots in rural precincts outside city limits, such as Madison Township. They are not on Polk City ballots.</li>
-        <li><strong>Three nonpartisan county boards.</strong> Hospital Board of Trustees, Soil and Water Conservation Board, and Agricultural Extension Council.</li>
-        <li><strong>Judicial retention.</strong> Yes or no on whether sitting judges keep their seats. No opponents.</li>
-        <li><strong>Local public measures.</strong> No city or county measures are on Polk City ballots this year.</li>
-      </ul>
-      <p>City council and school board are not on this ballot. Iowa moved those to odd years, so the next ones are November 2027.</p>`,
+      <p>City council and school board are next. Iowa holds those in odd years, so they are on the ballot in November 2027.</p>`,
     matters: {
-      heading: 'Why the county board still matters to you',
+      heading: 'Why the county board matters to you',
       html: `
-        <p>You are not voting for a supervisor this year, but the board will have at least three new members in January. Tom Hockensmith and Angela Connolly are retiring, and Matt McCoy lost his primary. That reshapes the board for years.</p>
-        <p>This is the body that sets the county property tax levy, decides how Polk County spends its Community Development Block Grant money, and awards the county community betterment grants covered in the Grants section. Those decisions reach Polk City whether or not we picked the people making them.</p>
-        <p>Practical advice: pull your sample ballot about a week early and look up anything you do not recognize. The bottom of the ballot is where most people quit, and those races are often decided by the fewest votes.</p>`,
+        <p>This is the body that sets the county property tax levy, decides how Polk County spends its Community Development Block Grant money, and awards the county community betterment grants covered in the Grants section.</p>
+        <p>Early 2027 is a good time to make sure the new supervisors know Polk City exists.</p>`,
     },
     sources: [
-      { label: 'Polk City sample ballots, precincts 1 and 2', publisher: 'Polk County Auditor', url: 'https://www.polkcountyiowa.gov/media/jwwhzzpy/polk_city_1-sample.pdf' },
-      { label: 'Republicans enter county supervisor and attorney races', publisher: 'Axios Des Moines', url: 'https://www.axios.com/local/des-moines/2026/06/30/scoop-republicans-enter-polk-county-races-for-supervisor-and-attorney' },
-      { label: 'Official Polk County election results', publisher: 'Polk County Auditor', url: 'https://polkelectionia.gov/ElectionNight' },
-      { label: 'What the general election covers', publisher: 'Polk County Auditor', url: 'https://www.polkcountyiowa.gov/county-auditor/election/news-and-press-releases/general-election-november-3-2026-voter-information/' },
-      { label: 'Sample ballot lookup by address', publisher: 'Ballotpedia', url: 'https://ballotpedia.org/Polk_County_Sample_Ballot_(Iowa)' },
-      { label: 'Election dates, early voting, and absentee', publisher: 'Polk County Auditor', url: 'https://www.polkcountyiowa.gov/county-auditor/election/' },
+      { label: 'Polk County election results', publisher: 'Polk County Election Office', url: 'https://www.polkelectionia.gov/ElectionNight' },
+      { label: 'Democrats keep control of the Board of Supervisors', publisher: 'Axios Des Moines', url: 'https://www.axios.com/local/des-moines/2026/11/04/polk-county-supervisors-election-win-control-republicans' },
+    ],
+  },
+
+  {
+    id: 'rfp-300-s-4th',
+    group: 'local',
+    added: '2026-12-28',
+    topics: ['development'],
+    title: 'The city is looking for someone to develop the lot next to City Hall',
+    meta: '300 S. 4th Street. Proposals due February 17, 2027, before 10 a.m.',
+    plain: 'The city wants proposals to buy and develop just under an acre near the Town Square. Plans that include commercial space get preference.',
+    body: `
+      <p>The council voted November 23 to ask for proposals. The city owns the lot, which is 0.911 acres and currently zoned R-2, a residential zone. It was once considered as a site for a new police station.</p>
+      <p>Proposals are due electronically to the city clerk before 10 a.m. on Wednesday, February 17, 2027. The full request and any changes to it are on the city website.</p>`,
+    matters: {
+      heading: 'What this means for you',
+      html: `
+        <p>If you have wanted space near the Town Square, or know a developer who should see this, now is the time to say so. A developer with a local business already interested in the space has a stronger pitch.</p>
+        <p>Even if you are not building anything, this decides what sits next to City Hall for a long time.</p>`,
+    },
+    sources: [
+      { label: 'Current requests for proposals', publisher: 'City of Polk City', url: 'https://www.polkcityia.gov/452/Current-Requests-for-Proposals' },
+      { label: 'Council minutes, November 23', publisher: 'City of Polk City', url: 'https://www.polkcityia.gov/AgendaCenter/ViewFile/Minutes/_11232026-182' },
     ],
   },
 
@@ -1174,28 +1217,31 @@ const ENTRIES = [
     id: 'project-watchlist',
     group: 'local',
     added: '2026-09-01',
-    updated: '2026-10-12',
+    updated: '2026-12-28',
     topics: ['development'],
     title: 'Projects worth watching',
     meta: 'Checked and updated at each review',
-    plain: 'Five local projects that could change your foot traffic, your costs, or your access. The trail connection is the one with a real deadline.',
+    plain: 'The council approved the 510 S. 3rd Street deal. The trail is nearly done, with a ribbon cutting planned for spring. Two traffic and downtown studies come out in 2027.',
     body: `
       <ul>
-        <li><strong>510 S. 3rd Street.</strong> A review committee picked HBU Development and DEV Partners. Their concept is two 16-unit apartment buildings plus a commercial building. The council held a hearing on selling the land September 28. Rezoning and site plan approval would still come later.</li>
-        <li><strong>Trail connection.</strong> Linking the Neal Smith Trail to the High Trestle Trail. Targeted to finish by December 2026.</li>
-        <li><strong>East Northside Drive intersection.</strong> Construction on the N. 3rd Street and E. Northside Drive intersection is underway, with a contract deadline of November 16, 2026.</li>
-        <li><strong>Regional water agreement.</strong> The council has been voting on changes to the shared water contract. Water capacity and rates are a real cost for some members.</li>
-        <li><strong>Highway 415 corridor.</strong> The stretch between Polk City and Ankeny, where most of the growth pressure sits. A Highway 415 and 44th Street concept study went to the council work session on October 12.</li>
-      </ul>`,
+        <li><strong>510 S. 3rd Street.</strong> On October 15 the council voted 4 to 1 to approve a development agreement with HBU DEV PC1, LLC. The plan is 32 apartments first and commercial space second. The developers said the commercial part could take 1 to 5 years. Rezoning and site plan approval still have to happen.</li>
+        <li><strong>Polk City Junction Trail.</strong> The link between the Neal Smith Trail and the High Trestle Trail is nearly finished after 11 years. The city plans a ribbon cutting in spring 2027. A trailhead behind the Town Square is under construction.</li>
+        <li><strong>West Bridge Road and Parker Boulevard.</strong> On November 23 the council approved a site plan for a commercial lot here. The city expects new businesses to open in this development. No opening dates yet.</li>
+        <li><strong>Highway 415 traffic study.</strong> The city says it will share results in early 2027.</li>
+        <li><strong>Corridor Study and Downtown Assessment.</strong> The city took public comment in November and will announce the outcome in 2027. This one covers the Town Square area.</li>
+        <li><strong>N. 3rd Street and E. Northside Drive.</strong> Intersection work was still being billed in December, and the city says its new roundabout is fully open.</li>
+        <li><strong>Regional Park.</strong> Six soccer fields and a ball practice field. The city hopes to open for play in spring 2028.</li>
+      </ul>
+      <p>The next regular council meeting is January 11, 2027.</p>`,
     matters: {
-      heading: 'The one with a date on it',
-      html: `<p>The trail connection has an actual deadline and an obvious upside. Cyclists and walkers coming through means more people passing your door. If you sell food, drinks, retail, rentals, or services, start planning for it now instead of noticing it next spring.</p>`,
+      heading: 'The one to plan around',
+      html: `<p>The trail. Cyclists and walkers coming through means more people passing your door, and the first riding season with the link in place starts this spring. If you sell food, drinks, retail, rentals, or services, decide now what you want to have ready for the ribbon cutting.</p>`,
     },
     sources: [
-      { label: 'City agendas, minutes, and project notices', publisher: 'City of Polk City', url: 'https://www.polkcityia.gov/' },
+      { label: 'December 2026 city newsletter', publisher: 'City of Polk City', url: 'https://www.polkcityia.gov/DocumentCenter/View/1854/DECEMBER-2026-Newsletter' },
+      { label: 'Council minutes, October 15 vote on 510 S. 3rd Street', publisher: 'City of Polk City', url: 'https://www.polkcityia.gov/AgendaCenter/ViewFile/Minutes/_10152026-171' },
+      { label: 'Council minutes, November 23', publisher: 'City of Polk City', url: 'https://www.polkcityia.gov/AgendaCenter/ViewFile/Minutes/_11232026-182' },
       { label: 'Council agendas and packets', publisher: 'City of Polk City', url: 'https://www.polkcityia.gov/AgendaCenter' },
-      { label: 'Sale of 510 S. 3rd Street', publisher: 'City of Polk City', url: 'https://www.polkcityia.gov/400/Sale-of-510-S-3rd-Street' },
-      { label: 'Mayor and city council', publisher: 'City of Polk City', url: 'https://www.polkcityia.gov/167/Mayor-City-Council' },
     ],
   },
 ];

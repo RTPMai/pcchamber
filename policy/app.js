@@ -228,7 +228,7 @@
         '<h2>' + esc(g.title) + '</h2>' +
         '<p>' + esc(g.blurb) + '</p>' +
         '<span class="card-count">' + n + (n === 1 ? ' item' : ' items') +
-          (fresh ? '<span class="card-fresh">' + fresh + ' new</span>' : '') +
+          (fresh ? '<span class="card-fresh">' + fresh + ' new or updated</span>' : '') +
         '</span>' +
       '</a>';
     }).join('');

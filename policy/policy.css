@@ -140,7 +140,10 @@ button.clear{
 
 /* ================= Home ================= */
 
-.hero{ padding:44px 0 8px; }
+/* The chamber site styles .hero as a two-column navy panel. This one is a
+   single column with real side padding, so text never touches the edges. */
+.hero{ display:block; padding:34px 24px 32px; }
+@media (min-width:680px){ .hero{ padding:44px 44px 40px; } }
 
 .hero h1{
   font-family:"Fraunces",Georgia,serif;
