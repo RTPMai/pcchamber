@@ -15,6 +15,7 @@
 import { COLLECTIONS } from './schema.js';
 import { BENEFITS, TIER_NAMES, benefitsFor, summarize, uptake, describe, thisYear, yearOf } from './benefits.js';
 import { duesYear, money, duesFor, billTo } from './dues.js';
+import { workbook } from './xlsx.js';
 import { HELP, HELP_INTRO, HELP_STUCK } from './help.js';
 
 const $ = sel => document.querySelector(sel);
@@ -195,6 +196,9 @@ function screenHome() {
         el('button', { class: 'card', 'data-season': 'spring', onclick: () => screenDigest() },
           el('strong', {}, 'Quarterly member email'),
           el('span', {}, 'Each member\u2019s listing stats and unused benefits, once a quarter.')),
+        el('button', { class: 'card', 'data-season': 'sun', onclick: () => screenNominations() },
+          el('strong', {}, 'Award nominations'),
+          el('span', {}, 'Everyone nominated on the website this year. Download it all as an Excel file.')),
         el('button', { class: 'card', 'data-season': 'navy', onclick: () => screenWording() },
           el('strong', {}, 'Website wording'),
           el('span', {}, 'The words on the home, About, Membership, Resources and Privacy pages. Change them here, no code.')),
@@ -945,7 +949,11 @@ function csv(rows) {
 }
 
 function download(name, text) {
-  const url = URL.createObjectURL(new Blob(['\ufeff' + text], { type: 'text/csv;charset=utf-8' }));
+  saveBlob(name, new Blob(['\ufeff' + text], { type: 'text/csv;charset=utf-8' }));
+}
+
+function saveBlob(name, blob) {
+  const url = URL.createObjectURL(blob);
   const a = el('a', { href: url, download: name });
   document.body.append(a);
   a.click();
@@ -1121,6 +1129,36 @@ async function screenEvent(id, flash) {
       ? el('ul', { class: 'list checkin' }, rows)
       : el('p', { class: 'help' }, 'Nobody on the list yet.'),
     people.length > 0 && el('div', { class: 'row' }, el('button', { class: 'btn', onclick: exportCsv }, 'Download the list'))));
+}
+
+/* ---------- award nominations ------------------------------------------------ */
+
+async function screenNominations() {
+  mark('nominations');
+  render(el('p', { class: 'loading' }, 'Collecting the nominations. This can take up to a minute the first time.'));
+  let d;
+  try { d = await call({ action: 'nominations' }); } catch (e) { return failScreen(e); }
+
+  const total = d.awards.reduce((t, a) => t + a.rows.length, 0);
+  const when = at => new Date(at).toLocaleString('en-US', { timeZone: 'America/Chicago', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const save = () => saveBlob(`chamber-award-nominations-${d.year}.xlsx`, workbook(d.awards.map(a => ({
+    name: a.name,
+    columns: [...a.fields.map(f => ({ label: f.label, width: f.long ? 60 : 26 })), { label: 'Received', width: 24 }],
+    rows: a.rows.map(r => [...a.fields.map(f => r.values[f.id] || ''), when(r.at)])
+  }))));
+
+  render(el('div', {},
+    el('button', { class: 'back', onclick: goHome }, 'All sections'),
+    el('h1', {}, `${d.year} award nominations`),
+    d.note && el('p', { class: 'note warn' }, `This list may be missing some. ${d.note}`),
+    el('p', { class: 'note' }, 'Only nominations sent through the website form are here. Add any that came by email or on paper to the spreadsheet by hand.'),
+    el('div', { class: 'row' },
+      el('button', { class: 'btn primary', disabled: !total, onclick: save }, 'Download Excel file')),
+    d.awards.map(a => el('div', { class: 'panel' },
+      el('h2', {}, `${a.name} (${a.rows.length})`),
+      a.rows.length
+        ? el('ul', {}, a.rows.map(r => el('li', {}, el('strong', {}, r.values.nominee), ` nominated by ${r.values.contact || r.values.email}, ${when(r.at)}`)))
+        : el('p', {}, 'None yet.')))));
 }
 
 /* ---------- newsletter ------------------------------------------------------ */
@@ -2193,6 +2231,8 @@ async function route(hash) {
       return drawBenefitsMember(sub);
     case 'events':
       return sub ? screenEvent(sub) : screenEvents();
+    case 'nominations':
+      return screenNominations();
     case 'newsletter':
       return screenNewsletter();
     case 'digest':

@@ -47,6 +47,7 @@ import { statsFor } from './_lib/stats.js';
 import { readContent } from './_lib/github.js';
 import { storeReady, storeMissing } from './_lib/store.js';
 import { parseStarters, loadStarters, starterStatus } from './_lib/starters.js';
+import { listNominations } from './_lib/nominations.js';
 import { galleryBlob, gallerySave, galleryDelete } from './_lib/gallery.js';
 
 const COOKIE = 'pcc_admin';
@@ -398,6 +399,16 @@ export default async function handler(req, res) {
       }
       const { data } = await readContent('members.json');
       res.status(200).json({ ok: true, people: await starterStatus(data.members || []) });
+      return;
+    }
+
+    /* Award nominations, for the Excel download. */
+    if (action === 'nominations') {
+      if (!storeReady()) {
+        res.status(503).json({ error: 'not_configured', message: `No credential store. Missing: ${storeMissing().join(', ')}.` });
+        return;
+      }
+      res.status(200).json(await listNominations());
       return;
     }
 

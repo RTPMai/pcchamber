@@ -305,6 +305,18 @@ export const HELP = [
   /* ---------- email ---------- */
 
   {
+    title: 'Download award nominations to Excel',
+    screens: ['', 'nominations'],
+    words: 'award nominations business citizen of the year excel spreadsheet export download',
+    steps: [
+      'From the home screen, open Award nominations.',
+      'Wait for the list to load.',
+      'Press Download Excel file. Each award has its own tab.'
+    ],
+    note: 'Nominations that came by email or on paper are not in it. Type those in.'
+  },
+
+  {
     title: 'Send the newsletter',
     screens: ['', 'newsletter'],
     words: 'newsletter email subscribers send blast',

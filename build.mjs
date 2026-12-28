@@ -3969,7 +3969,7 @@ async function main() {
      disallowed in robots.txt, and it carries noindex. */
   await mkdir(path.join(OUT, 'admin'), { recursive: true });
   await writeFile(path.join(OUT, 'admin', 'index.html'), adminPage());
-  for (const f of ['app.js', 'schema.js', 'help.js', 'admin.css']) {
+  for (const f of ['app.js', 'schema.js', 'help.js', 'xlsx.js', 'admin.css']) {
     await cp(path.join('admin', f), path.join(OUT, 'admin', f));
   }
   /* The benefits tracker counts in the browser with the same code the

@@ -26,6 +26,7 @@ import { JOIN_FORM, EVENT_FORM, BUSINESS_NOMINATION, CITIZEN_NOMINATION, NOMINAT
 import { SITE } from '../../data/site.js';
 import { sendMail, mailMissing } from './mail.js';
 import { kvBump, storeReady } from './store.js';
+import { saveNomination, nominationSubject } from './nominations.js';
 import { visitorKey } from './adminauth.js';
 
 const FORMS = {
@@ -86,6 +87,7 @@ export async function handleForm(req, res, raw) {
   }
 
   const answers = [];
+  const values = {};
   for (const f of form.fields) {
     let v = f.type === 'checkbox' ? (body[f.id] ? 'Yes' : 'No') : clean(body[f.id], f.type === 'textarea' ? 3000 : 300);
     if (f.type !== 'textarea') v = oneLine(v);
@@ -94,7 +96,7 @@ export async function handleForm(req, res, raw) {
       res.status(400).json({ error: 'missing', message: `${f.label} is required.` });
       return;
     }
-    if (v) answers.push({ label: f.label, value: v });
+    if (v) { answers.push({ label: f.label, value: v }); values[f.id] = v; }
   }
 
   const email = oneLine(clean(body.email, 120)).toLowerCase();
@@ -113,12 +115,16 @@ export async function handleForm(req, res, raw) {
   const intro = `Someone filled in the ${form.subject.toLowerCase()} form on the chamber website.\n`
     + `Hit Reply and your answer goes straight to them${who ? ', ' + who.value : ''} at ${email}.\n`;
 
-  await sendMail({
+  /* api/_lib/nominations.js reads nominations back out of this email, so
+     keep the subject, the "Label: answer" lines and the last line as is. */
+  const sent = await sendMail({
     to: formsTo(),
-    subject: 'Website form: ' + subject,
+    subject: nominationSubject({ subject }),
     text: `${intro}\n${listed}\n\nSent automatically by ${SITE.url}.`,
     headers: { 'Reply-To': email }
   });
+
+  if (NOMINATION_KEYS.has(form.key)) await saveNomination(form, values, sent && sent.id);
 
   /* Their copy is a nicety. If it fails, the chamber still has it. */
   try {
