@@ -15,7 +15,8 @@
 import { COLLECTIONS } from './schema.js';
 import { BENEFITS, TIER_NAMES, benefitsFor, summarize, uptake, describe, thisYear, yearOf } from './benefits.js';
 import { duesYear, money, duesFor, billTo } from './dues.js';
-import { workbook } from './xlsx.js';
+import { workbook, zip } from './xlsx.js';
+import { nominationPdf } from './nompdf.js';
 import { HELP, HELP_INTRO, HELP_STUCK } from './help.js';
 
 const $ = sel => document.querySelector(sel);
@@ -1147,17 +1148,53 @@ async function screenNominations() {
     rows: a.rows.map(r => [...a.fields.map(f => r.values[f.id] || ''), when(r.at)])
   }))));
 
+  /* One page each. What was typed in the short boxes goes up top, the
+     long answers fill the page. */
+  const pdf = (a, r) => nominationPdf({
+    key: a.key, award: a.name, year: d.year, nominee: r.values.nominee,
+    by: [['Nominated by', r.values.contact], ['Received', when(r.at)], ['Email', r.values.email], ['Phone', r.values.phone]],
+    sections: a.fields.filter(f => f.long).map(f => [f.label, r.values[f.id]])
+  });
+  const slug = s => String(s || '').normalize('NFD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'nomination';
+  const status = el('p', { class: 'msg', role: 'status' });
+  const work = async (btn, fn) => {
+    btn.disabled = true;
+    status.textContent = '';
+    try { await fn(); } catch (e) { status.textContent = `The PDF could not be made. ${e.message}`; }
+    btn.disabled = false;
+  };
+  const savePdf = (a, r) => e => work(e.currentTarget, async () =>
+    saveBlob(`${slug(a.name)}-${slug(r.values.nominee)}.pdf`, new Blob([await pdf(a, r)], { type: 'application/pdf' })));
+  const saveAll = e => work(e.currentTarget, async () => {
+    const files = [], used = new Set();
+    for (const a of d.awards) for (const r of a.rows) {
+      status.textContent = `Making ${files.length + 1} of ${total}`;
+      /* Two people can nominate the same business. */
+      const base = `${slug(a.name)}/${slug(r.values.nominee)}-from-${slug(r.values.contact)}`;
+      let name = base;
+      for (let i = 2; used.has(name); i++) name = `${base}-${i}`;
+      used.add(name);
+      files.push([name + '.pdf', await pdf(a, r)]);
+    }
+    saveBlob(`chamber-award-nominations-${d.year}-pdfs.zip`, zip(files));
+    status.textContent = '';
+  });
+
   render(el('div', {},
     el('button', { class: 'back', onclick: goHome }, 'All sections'),
     el('h1', {}, `${d.year} award nominations`),
     d.note && el('p', { class: 'note warn' }, `This list may be missing some. ${d.note}`),
     el('p', { class: 'note' }, 'Only nominations sent through the website form are here. Add any that came by email or on paper to the spreadsheet by hand.'),
     el('div', { class: 'row' },
-      el('button', { class: 'btn primary', disabled: !total, onclick: save }, 'Download Excel file')),
+      el('button', { class: 'btn primary', disabled: !total, onclick: save }, 'Download Excel file'),
+      el('button', { class: 'btn', disabled: !total, onclick: saveAll }, 'Download all PDFs')),
+    status,
     d.awards.map(a => el('div', { class: 'panel' },
       el('h2', {}, `${a.name} (${a.rows.length})`),
       a.rows.length
-        ? el('ul', {}, a.rows.map(r => el('li', {}, el('strong', {}, r.values.nominee), ` nominated by ${r.values.contact || r.values.email}, ${when(r.at)}`)))
+        ? el('ul', { class: 'nomlist' }, a.rows.map(r => el('li', {},
+          el('span', {}, el('strong', {}, r.values.nominee), ` nominated by ${r.values.contact || r.values.email}, ${when(r.at)}`),
+          el('button', { class: 'btn', 'aria-label': `Download PDF for ${r.values.nominee}`, onclick: savePdf(a, r) }, 'PDF'))))
         : el('p', {}, 'None yet.')))));
 }
 

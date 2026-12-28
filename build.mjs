@@ -3969,9 +3969,11 @@ async function main() {
      disallowed in robots.txt, and it carries noindex. */
   await mkdir(path.join(OUT, 'admin'), { recursive: true });
   await writeFile(path.join(OUT, 'admin', 'index.html'), adminPage());
-  for (const f of ['app.js', 'schema.js', 'help.js', 'xlsx.js', 'admin.css']) {
+  for (const f of ['app.js', 'schema.js', 'help.js', 'xlsx.js', 'nompdf.js', 'admin.css']) {
     await cp(path.join('admin', f), path.join(OUT, 'admin', f));
   }
+  /* PDF tools and fonts for the award nominations. */
+  await cp(path.join('admin', 'vendor'), path.join(OUT, 'admin', 'vendor'), { recursive: true });
   /* The benefits tracker counts in the browser with the same code the
      member account uses on the server. Both files are plain modules with
      nothing in them the public membership page does not already say. */

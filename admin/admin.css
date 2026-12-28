@@ -328,3 +328,9 @@ details summary{ cursor:pointer; font-weight:600; margin-top:10px; }
 .field .sp-line .sp-amt, .field.check .sp-amt, .field input.sp-amt{ width:110px; height:auto; flex:0 0 110px; }
 .field.check .sp-amt{ order:1; }
 .sp-total{ font-weight:600; font-size:1.05rem; margin:6px 0 12px; }
+
+/* Award nominations: the person on the left, their PDF on the right. */
+.nomlist{ list-style:none; margin:0; padding:0; }
+.nomlist li{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 0; border-top:1px solid #E1DED7; }
+.nomlist li:first-child{ border-top:0; }
+.nomlist .btn{ flex:none; }

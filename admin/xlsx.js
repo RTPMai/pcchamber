@@ -52,8 +52,9 @@ const crc32 = b => {
   return (c ^ 0xffffffff) >>> 0;
 };
 
-/* A plain zip, nothing compressed. The files are small. */
-function zip(files) {
+/* A plain zip, nothing compressed. The files are small. Each file is
+   [name, text or bytes]. Also used for the nomination PDFs. */
+export function zip(files, type = 'application/zip') {
   const parts = [], dir = [];
   let at = 0;
   const record = (sig, size, fill) => {
@@ -63,7 +64,7 @@ function zip(files) {
     return new Uint8Array(v.buffer);
   };
   for (const [name, text] of files) {
-    const n = enc.encode(name), d = enc.encode(text), crc = crc32(d), start = at;
+    const n = enc.encode(name), d = typeof text === 'string' ? enc.encode(text) : text, crc = crc32(d), start = at;
     const common = (v, o) => {
       v.setUint16(o, 20, true); v.setUint16(o + 2, 0x0800, true);
       v.setUint16(o + 8, 0x21, true);              // 1 January 1980
@@ -79,7 +80,7 @@ function zip(files) {
     v.setUint16(8, files.length, true); v.setUint16(10, files.length, true);
     v.setUint32(12, size, true); v.setUint32(16, at, true);
   });
-  return new Blob([...parts, ...dir, end], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  return new Blob([...parts, ...dir, end], { type });
 }
 
 export function workbook(sheets) {
@@ -92,5 +93,5 @@ export function workbook(sheets) {
     ['xl/_rels/workbook.xml.rels', `${HEAD}<Relationships xmlns="${PKG}/relationships">${n.map(i => `<Relationship Id="rId${i}" Type="${REL}/worksheet" Target="worksheets/sheet${i}.xml"/>`).join('')}<Relationship Id="rId${n.length + 1}" Type="${REL}/styles" Target="styles.xml"/></Relationships>`],
     ['xl/styles.xml', STYLES],
     ...sheets.map((s, i) => [`xl/worksheets/sheet${i + 1}.xml`, sheetXml(s)])
-  ]);
+  ], 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 }

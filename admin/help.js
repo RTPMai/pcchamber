@@ -305,15 +305,17 @@ export const HELP = [
   /* ---------- email ---------- */
 
   {
-    title: 'Download award nominations to Excel',
+    title: 'Download award nominations as Excel or PDF',
     screens: ['', 'nominations'],
-    words: 'award nominations business citizen of the year excel spreadsheet export download',
+    words: 'award nominations business citizen of the year pdf print excel spreadsheet export download',
     steps: [
       'From the home screen, open Award nominations.',
       'Wait for the list to load.',
-      'Press Download Excel file. Each award has its own tab.'
+      'Press Download Excel file. Each award has its own tab.',
+      'For a one-page PDF of a single nomination, press PDF next to it.',
+      'For every PDF at once, press Download all PDFs. It saves one zip file with a folder for each award.'
     ],
-    note: 'Nominations that came by email or on paper are not in it. Type those in.'
+    note: 'Nominations that came by email or on paper are not here. Type those into the spreadsheet.'
   },
 
   {
